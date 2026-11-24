@@ -591,7 +591,7 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
         }
       }}
     >
-      <div className="relative aspect-square overflow-hidden bg-gray-50">
+      <div className="relative aspect-[16/10] overflow-hidden bg-gray-50">
         <div className="block w-full h-full">
           <img 
             src={product.image} 
@@ -609,21 +609,21 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
         </div>
       </div>
       
-      <div className="p-12 flex flex-col flex-grow">
-        <div className="mb-8 block group/title">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-3 block group-hover/title:underline underline-offset-4">
+      <div className="p-8 flex flex-col flex-grow">
+        <div className="mb-5 block group/title">
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-3 block">
             {product.subtitle}
           </span>
-          <h3 className="text-4xl font-bold text-secondary tracking-tighter group-hover/title:text-primary transition-colors duration-300">
+          <h3 className="text-3xl font-bold text-secondary tracking-tighter group-hover/title:text-primary transition-colors duration-300">
             {product.title}
           </h3>
         </div>
         
-        <p className="text-gray-600 font-light leading-relaxed mb-10 line-clamp-3">
+        <p className="text-gray-600 font-light leading-relaxed mb-6 line-clamp-3">
           {product.description}
         </p>
 
-        <div className="space-y-8 mb-12">
+        <div className="space-y-5 mb-6">
           <div className="grid grid-cols-2 gap-8">
             <div>
               <h4 className="text-[9px] font-bold uppercase tracking-widest text-gray-400 mb-3">{labels.destined}</h4>
@@ -634,8 +634,8 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
               <p className="text-xs text-secondary font-medium leading-tight">{product.covers}</p>
             </div>
           </div>
-          <div className="pt-8 border-t border-gray-100">
-            <ul className="space-y-4">
+          <div className="pt-5 border-t border-gray-100">
+            <ul className="space-y-2.5">
               {product.advantages.map((adv: string, idx: number) => (
                 <li key={idx} className="flex items-start gap-3 text-xs text-gray-500 group/adv cursor-default">
                   <div className="w-1.5 h-1.5 bg-primary mt-1.5 flex-shrink-0 group-hover/adv:scale-150 group-hover/adv:rotate-45 transition-transform duration-300" />
@@ -646,9 +646,9 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
           </div>
         </div>
 
-        <div className="mt-auto pt-6">
-          <a 
-            href={product.link} 
+        <div className="mt-auto pt-2">
+          <a
+            href={product.link}
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] text-secondary group/btn hover:text-primary transition-colors"
@@ -914,17 +914,17 @@ const FAQSection = ({ lang }: { lang: Language }) => {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-4xl mx-auto px-6">
-        <div className="text-left mb-16">
+        <div className="text-left mb-8">
           <h2 className="text-4xl font-bold text-secondary tracking-tighter mb-4">{t.title}</h2>
           <p className="text-gray-500 font-light">{t.subtitle}</p>
         </div>
 
-        <div className="space-y-2">
+        <div>
           {faqs.map((faq, i) => (
             <div key={i} className={`border-b border-gray-100 transition-all duration-500 ${activeIdx === i ? 'bg-gray-50/50 px-4 -mx-4 shadow-inner' : 'hover:bg-gray-50/30'}`}>
               <button 
                 onClick={() => setActiveIdx(activeIdx === i ? null : i)}
-                className="w-full py-7 flex justify-between items-center text-left group"
+                className="w-full py-4 flex justify-between items-center text-left group"
               >
                 <span className={`text-lg font-bold tracking-tight transition-all duration-500 ${activeIdx === i ? 'text-primary translate-x-4' : 'text-secondary group-hover:text-primary group-hover:translate-x-2'}`}>
                   {faq.q}
@@ -956,7 +956,7 @@ const FAQSection = ({ lang }: { lang: Language }) => {
                     }}
                     className="overflow-hidden"
                   >
-                    <div className={`pb-8 text-gray-500 leading-relaxed font-light max-w-3xl transition-all duration-700 ${activeIdx === i ? 'translate-x-2' : ''}`}>
+                    <div className={`pb-5 text-gray-500 leading-relaxed font-light max-w-3xl transition-all duration-700 ${activeIdx === i ? 'translate-x-2' : ''}`}>
                       {faq.a}
                     </div>
                   </motion.div>
@@ -1298,7 +1298,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                           />
                         </div>
                         <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2 block">{insightsT.category}</span>
-                        <h4 className="text-xl font-bold text-secondary mb-4 group-hover:underline decoration-1 underline-offset-4 hover:text-primary transition-colors">{article.title}</h4>
+                        <h4 className="text-xl font-bold text-secondary mb-4 group-hover:text-primary transition-colors">{article.title}</h4>
                         <p className="text-sm text-gray-500 font-light leading-relaxed">{article.desc}</p>
                       </a>
                     ))}

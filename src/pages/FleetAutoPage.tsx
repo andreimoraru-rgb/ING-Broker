@@ -496,7 +496,7 @@ export const FleetAutoPage: React.FC<FleetAutoPageProps> = ({ lang }) => {
                     href="https://easigurari.com/ro/green-card"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary hover:underline mt-1"
+                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary hover:text-secondary transition-colors mt-1"
                   >
                     Calculator Carte Verde <ArrowRight size={10} />
                   </a>
