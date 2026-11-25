@@ -18,7 +18,7 @@ const ro = {
     title: 'Asigurare erori și omisiuni pentru companii IT',
     lead: 'Un client care pierde bani din cauza unei erori în software poate cere despăgubiri. Polița acoperă aceste pretenții și costul apărării, în condițiile și limitele ei.',
     cta: 'Solicită o ofertă',
-    imageAlt: 'Stație de lucru a unui programator, cu monitor curbat, laptop și două tastaturi',
+    imageAlt: 'Laptop cu cod sursă deschis pe un birou întunecat, lângă o cană și un caiet',
     facts: [
       { label: 'Pentru', value: 'Dezvoltare software, SaaS, integrare și servicii IT' },
       { label: 'Acoperă, în limitele poliței', value: 'Pretențiile clienților pentru pierderi financiare cauzate de o eroare profesională' },
@@ -175,7 +175,7 @@ const ru: PiLandingContent = {
     title: 'Страхование ошибок и упущений для IT-компаний',
     lead: 'Клиент, потерявший деньги из-за ошибки в программе, может потребовать возмещения. Полис покрывает такие претензии и расходы на защиту на своих условиях и в своих пределах.',
     cta: 'Запросить предложение',
-    imageAlt: 'Рабочее место программиста с изогнутым монитором, ноутбуком и двумя клавиатурами',
+    imageAlt: 'Ноутбук с исходным кодом на тёмном столе рядом с кружкой и блокнотом',
     facts: [
       { label: 'Для кого', value: 'Разработка ПО, SaaS, интеграция и IT-услуги' },
       { label: 'Покрывает, в пределах полиса', value: 'Претензии клиентов о финансовых убытках из-за профессиональной ошибки' },
@@ -328,7 +328,7 @@ const en: PiLandingContent = {
     title: 'Errors and omissions insurance for IT companies',
     lead: 'A client who loses money because of a software error can claim compensation. The policy covers such claims and the cost of defence, within its terms and limits.',
     cta: 'Request a quote',
-    imageAlt: 'Software developer workstation with a curved monitor, a laptop and two keyboards',
+    imageAlt: 'Laptop with source code on a dark desk next to a mug and a notebook',
     facts: [
       { label: 'For', value: 'Software development, SaaS, integration and IT services' },
       { label: 'Covers, within policy limits', value: 'Client claims for financial losses caused by a professional error' },
