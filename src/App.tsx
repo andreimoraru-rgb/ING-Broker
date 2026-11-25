@@ -187,7 +187,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isPiLanding = lang === 'ro' && location.pathname === '/servicii/asigurare-raspundere-profesionala';
+  const isPiLanding = location.pathname === '/servicii/asigurare-raspundere-profesionala';
   const isDarkHero = !isEditorialArticle && !isPiLanding && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname);
 
   const articleSlug = location.pathname.startsWith('/news/') ? location.pathname.slice(6) : null;

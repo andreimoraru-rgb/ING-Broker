@@ -12,11 +12,11 @@ const ro = {
     keywords: 'asigurare erori și omisiuni IT, Professional Indemnity IT, Tech E&O Moldova, asigurare companii IT, răspundere profesională software, SaaS',
     schemaName: 'Asigurare erori și omisiuni pentru companii IT',
   },
-  ui: { navLabel: 'Secțiunile paginii' },
+  ui: { navLabel: 'Secțiunile paginii', relatedTitle: 'Ghiduri conexe', sourcesTitle: 'Temei legal' },
   hero: {
     eyebrow: 'Professional Indemnity pentru IT',
     title: 'Asigurare erori și omisiuni pentru companii IT',
-    lead: 'Când un client pierde bani din cauza unei erori în software sau în serviciul IT livrat, poate cere despăgubiri firmei. Polița de erori și omisiuni acoperă aceste pretenții și costul apărării, în condițiile și limitele poliței. ING Broker pregătește dosarul și compară ofertele asigurătorilor.',
+    lead: 'Un client care pierde bani din cauza unei erori în software poate cere despăgubiri. Polița acoperă aceste pretenții și costul apărării, în condițiile și limitele ei.',
     cta: 'Solicită o ofertă',
     imageAlt: 'Stație de lucru a unui programator, cu monitor curbat, laptop și două tastaturi',
     facts: [
@@ -144,10 +144,9 @@ const ro = {
     ],
   },
   final: {
-    title: 'Oferta pornește de la contractul firmei IT',
-    text: 'Pentru prima analiză ajung descrierea serviciilor și clauza de asigurare din contract.',
+    title: 'Ofertă de asigurare erori și omisiuni pentru firma IT',
+    text: 'ING Broker compară ofertele asigurătorilor pe aceleași criterii. Diferențele dintre ele se explică înainte de semnare.',
     cta: 'Solicită o ofertă',
-    legal: 'Broker de Asigurare-Reasigurare „INSURANCE ING BROKER” SRL. Activitate supravegheată de Banca Națională a Moldovei. Brokerul pregătește dosarul, compară ofertele și asistă la notificarea daunei; acceptarea riscului, condițiile și decizia de plată aparțin asigurătorului. Materialul are caracter general și nu înlocuiește analiza contractului.',
   },
   related: [
     { href: '/news/asigurare-raspundere-civila-it', label: 'Răspunderea firmelor IT față de clienți' },
@@ -170,11 +169,11 @@ const ru: PiLandingContent = {
     keywords: 'страхование ошибок и упущений IT, Professional Indemnity IT, Tech E&O Молдова, страхование IT-компаний, профессиональная ответственность разработчиков, SaaS',
     schemaName: 'Страхование ошибок и упущений для IT-компаний',
   },
-  ui: { navLabel: 'Разделы страницы' },
+  ui: { navLabel: 'Разделы страницы', relatedTitle: 'Связанные материалы', sourcesTitle: 'Правовая основа' },
   hero: {
     eyebrow: 'Professional Indemnity для IT',
     title: 'Страхование ошибок и упущений для IT-компаний',
-    lead: 'Если клиент теряет деньги из-за ошибки в программе или IT-услуге, он может потребовать возмещение от компании-исполнителя. Полис ошибок и упущений покрывает такие претензии и расходы на защиту на условиях и в пределах полиса. ING Broker готовит досье компании и сравнивает предложения страховщиков.',
+    lead: 'Клиент, потерявший деньги из-за ошибки в программе, может потребовать возмещения. Полис покрывает такие претензии и расходы на защиту на своих условиях и в своих пределах.',
     cta: 'Запросить предложение',
     imageAlt: 'Рабочее место программиста с изогнутым монитором, ноутбуком и двумя клавиатурами',
     facts: [
@@ -302,10 +301,9 @@ const ru: PiLandingContent = {
     ],
   },
   final: {
-    title: 'Предложение начинается с договора IT-компании',
-    text: 'Для первого анализа достаточно описания услуг и условия о страховании из договора.',
+    title: 'Предложение по страхованию ошибок и упущений для IT-компании',
+    text: 'ING Broker сравнивает предложения страховщиков по одним критериям. Различия между ними объясняются до подписания.',
     cta: 'Запросить предложение',
-    legal: 'Брокер по страхованию и перестрахованию «INSURANCE ING BROKER» SRL. Деятельность под надзором Национального банка Молдовы. Брокер готовит досье, сравнивает предложения и помогает при уведомлении об убытке; принятие риска, условия и решение о выплате принадлежат страховщику. Материал носит общий характер и не заменяет анализ договора.',
   },
   related: [
     { href: '/servicii/asigurare-cyber-moldova', label: 'Киберстрахование для компаний' },
@@ -324,11 +322,11 @@ const en: PiLandingContent = {
     keywords: 'errors and omissions insurance IT, Professional Indemnity IT, Tech E&O Moldova, IT company insurance, software liability, SaaS',
     schemaName: 'Errors and omissions insurance for IT companies',
   },
-  ui: { navLabel: 'Page sections' },
+  ui: { navLabel: 'Page sections', relatedTitle: 'Related guides', sourcesTitle: 'Legal basis' },
   hero: {
     eyebrow: 'Professional Indemnity for IT',
     title: 'Errors and omissions insurance for IT companies',
-    lead: 'When a client loses money because of a fault in software or an IT service, it can claim compensation from the supplier. An errors and omissions policy covers such claims and the cost of defence, within the terms and limits of the policy. ING Broker prepares the company file and compares insurer quotes.',
+    lead: 'A client who loses money because of a software error can claim compensation. The policy covers such claims and the cost of defence, within its terms and limits.',
     cta: 'Request a quote',
     imageAlt: 'Software developer workstation with a curved monitor, a laptop and two keyboards',
     facts: [
@@ -456,10 +454,9 @@ const en: PiLandingContent = {
     ],
   },
   final: {
-    title: 'A quote starts from the IT company’s contract',
-    text: 'For a first review, a description of the services and the insurance clause from the contract are enough.',
+    title: 'An errors and omissions quote for the IT company',
+    text: 'ING Broker compares insurer quotes on the same criteria. The differences between them are explained before signing.',
     cta: 'Request a quote',
-    legal: 'Insurance and Reinsurance Broker “INSURANCE ING BROKER” SRL. Supervised by the National Bank of Moldova. The broker prepares the file, compares quotes and assists with claim notification; risk acceptance, terms and payment decisions belong to the insurer. This material is general and does not replace a review of the contract.',
   },
   related: [
     { href: '/servicii/asigurare-cyber-moldova', label: 'Cyber insurance for companies' },
