@@ -1,3 +1,5 @@
+/* Google Sans (Google Fonts, licență OFL), ales de Andrei pe 26.11.2026 după blocul hero-68 de pe shadcnspace.com; doar pe acest landing. */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap');
 /* Landingul E&O IT, varianta compactă (26.11.2026), după pagina de drone de pe ingbroker.md:
    hero cu fotografie pe toată lățimea, titluri scurte, carduri albe, un card bleumarin pentru excluderi,
    iconițe 3D (3dicons.co, gratuite) recolorate în roșul și bleumarinul ING Broker. Spațieri după skill-ul landing-page-design. */
@@ -10,7 +12,7 @@
   --pi-red: #e31e24;
   --pi-red-dark: #c4161c;
   --pi-red-soft: #fdecec;
-  --pi-head: 'Manrope', Arial, Helvetica, sans-serif;
+  --pi-head: 'Google Sans', Arial, Helvetica, sans-serif;
   --pi-ease: cubic-bezier(.22, 1, .36, 1);
   background: #fff;
   color: var(--pi-ink);
@@ -56,7 +58,7 @@
 .pi-hero .pi-eyebrow { color: #fff; }
 .pi-hero .pi-eyebrow::before { background: var(--pi-red); }
 .pi-hero h1 { max-width: 760px; color: #fff; }
-.pi-lead { margin-top: 20px; max-width: 560px; color: rgb(255 255 255 / .86); font-size: 1.25rem; line-height: 1.75rem; }
+.pi-lead { margin-top: 20px; max-width: 560px; color: rgb(255 255 255 / .86); font-family: var(--pi-head); font-size: 1.25rem; line-height: 1.75rem; }
 .pi-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin-top: 48px; }
 .pi-facts > div { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border: 1px solid rgb(255 255 255 / .18); border-radius: 16px; background: rgb(255 255 255 / .08); backdrop-filter: blur(10px); }
 .pi-facts .pi-3d { padding: 4px; border-radius: 12px; background: #fff; }
