@@ -12,7 +12,7 @@ const hero = `${img}/moldova/pi-landing-laptop-2026.webp`;
 const basePath = '/servicii/asigurare-raspundere-profesionala';
 // Iconițe 3D de pe 3dicons.co (gratuite pentru uz comercial, fără atribuire), recolorate în roșul și bleumarinul ING Broker.
 const icon = (name: string) => `/images/icons3d/${name}.webp`;
-const factIcons = ['file-text', 'shield', 'folder'];
+const factIcons = ['file-text-color', 'shield-color', 'medal-color'];
 const demandIcons = ['folder', 'map-pin', 'file-text', 'money'];
 const stepIcons = ['chat', 'notebook', 'zoom', 'tick'];
 
@@ -90,7 +90,7 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
           <div className="pi-actions">{quote(c.hero.cta)}{phone('pi-btn-ghost')}</div>
           <dl className="pi-facts">
             {c.hero.facts.map((fact, i) => (
-              <div key={fact.label}><Icon3d name={factIcons[i]} size={48} /><span><dt>{fact.label}</dt><dd>{fact.value}</dd></span></div>
+              <div key={fact.label}><Icon3d name={factIcons[i]} size={56} /><span><dt>{fact.label}</dt><dd>{fact.value}</dd></span></div>
             ))}
           </dl>
         </div>
