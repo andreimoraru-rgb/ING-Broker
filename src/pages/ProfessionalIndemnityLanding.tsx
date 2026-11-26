@@ -8,8 +8,8 @@ import { localizedPath } from '../utils/localizedRoutes';
 import './pi-landing.css';
 
 const img = '/images/articles';
-// Unsplash aPI1XJ7wJts (licența Unsplash, uz comercial gratuit): birou însorit cu laptop și lampă roșie, fără oameni.
-const hero = `${img}/moldova/pi-hero-birou-2026.webp`;
+// Unsplash KxiADIMgVqE (licența Unsplash, uz comercial gratuit): biroul unei firme de software, stații de lucru cu două monitoare, fără oameni.
+const hero = `${img}/moldova/pi-hero-echipa-it-2026.webp`;
 const basePath = '/servicii/asigurare-raspundere-profesionala';
 // Iconițe 3D de pe 3dicons.co (gratuite pentru uz comercial, fără atribuire), recolorate în roșul și bleumarinul ING Broker.
 const icon = (name: string) => `/images/icons3d/${name}.webp`;
@@ -24,8 +24,9 @@ const Eyebrow = ({ children }: { children: string }) => <p className="pi-eyebrow
 const Icon3d = ({ name, size = 72 }: { name: string; size?: number }) => (
   <img className="pi-3d" src={icon(name)} width={size} height={size} alt="" loading="lazy" decoding="async" />
 );
-const Head = ({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: string }) => (
-  <div className="pi-head">{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}<h2>{title}</h2>{intro && <p><Lines text={intro} /></p>}</div>
+// Fără etichete deasupra titlurilor (auditul taste-skill din 27.11.2026): titlul spune singur despre ce e secțiunea.
+const Head = ({ title, intro }: { title: string; intro?: string }) => (
+  <div className="pi-head"><h2>{title}</h2>{intro && <p><Lines text={intro} /></p>}</div>
 );
 
 // Secțiunile apar la derulare, iar cuvintele frazei mari se aprind pe rând; fără JavaScript totul rămâne vizibil.
@@ -81,14 +82,13 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       <header className="pi-hero">
         <div className="pi-wrap pi-hero-grid">
           <div className="pi-hero-in">
-            <Eyebrow>{c.hero.eyebrow}</Eyebrow>
             <h1>{c.hero.title}</h1>
             <p className="pi-lead">{c.hero.lead}</p>
             <div className="pi-actions">{quote(c.hero.cta)}{phone()}</div>
           </div>
           <picture className="pi-hero-media">
-            <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-hero-birou-2026-720.webp`} width={720} height={405} />
-            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-hero-birou-2026-1280.webp`} width={1280} height={720} />
+            <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-hero-echipa-it-2026-720.webp`} width={720} height={405} />
+            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-hero-echipa-it-2026-1280.webp`} width={1280} height={720} />
             <img src={hero} width={1600} height={900} alt={c.hero.imageAlt} fetchPriority="high" decoding="async" />
           </picture>
         </div>
@@ -109,7 +109,7 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       </nav>
 
       <section id="cerere" className="pi-section pi-wrap" data-reveal>
-        <Head eyebrow={c.demand.eyebrow} title={c.demand.title} intro={c.demand.intro} />
+        <Head title={c.demand.title} intro={c.demand.intro} />
         <ul className="pi-cards">
           {c.demand.rows.map((row, i) => <li key={row.who} className="pi-card"><Icon3d name={demandIcons[i]} /><span className="pi-title">{row.who}</span><p>{row.rule}</p></li>)}
         </ul>
@@ -119,7 +119,7 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
         <div className="pi-wrap" data-reveal>
           <div className="pi-duo">
             <article className="pi-duo-card pi-duo-yes">
-              <div className="pi-duo-top"><Icon3d name="shield" size={64} /><div><Eyebrow>{c.coverage.eyebrow}</Eyebrow><h2>{c.coverage.title}</h2></div></div>
+              <div className="pi-duo-top"><Icon3d name="shield" size={64} /><h2>{c.coverage.title}</h2></div>
               <ul className="pi-duo-list">
                 {c.coverage.core.map((item) => <li key={item.title}><Check size={20} aria-hidden="true" /><div><strong>{item.title}</strong><p><Lines text={item.text} /></p></div></li>)}
               </ul>
@@ -129,13 +129,14 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
               </ul>
             </article>
             <article id="excluderi" className="pi-duo-card pi-duo-no">
-              <div className="pi-duo-top"><Icon3d name="lock" size={64} /><div><Eyebrow>{c.exclusions.eyebrow}</Eyebrow><h2>{c.exclusions.title}</h2></div></div>
+              <div className="pi-duo-top"><Icon3d name="lock" size={64} /><h2>{c.exclusions.title}</h2></div>
               <ul className="pi-duo-list">
                 {c.exclusions.items.map((item, i) => <li key={item}><X size={20} aria-hidden="true" /><div><strong>{c.exclusions.labels[i]}</strong><p>{item}</p></div></li>)}
               </ul>
               <p className="pi-duo-note">
-                {c.exclusions.intro}{' '}
-                {cyber.slice(0, -1).join(' ')} {cyber[cyber.length - 1]}<Link to="/servicii/asigurare-cyber-moldova">{c.exclusions.cyberLink}</Link>.
+                <Lines text={c.exclusions.intro} />
+                {cyber.slice(0, -1).map((s) => <span key={s} className="pi-line">{s}</span>)}
+                <span className="pi-line">{cyber[cyber.length - 1]}<Link to="/servicii/asigurare-cyber-moldova">{c.exclusions.cyberLink}</Link>.</span>
               </p>
             </article>
           </div>
@@ -143,11 +144,10 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       </section>
 
       <section id="riscuri" className="pi-section pi-wrap" data-reveal>
-        <Head eyebrow={c.risks.eyebrow} title={c.risks.title} intro={c.risks.intro} />
+        <Head title={c.risks.title} intro={c.risks.intro} />
         <ul className="pi-risks">
-          {c.risks.rows.map(([who, what, claim], i) => (
+          {c.risks.rows.map(([who, what, claim]) => (
             <li key={who} className="pi-card">
-              <span className="pi-step">{String(i + 1).padStart(2, '0')}</span>
               <span className="pi-title">{who}</span>
               <dl>
                 <div><dt>{c.risks.head[1]}</dt><dd>{what}</dd></div>
@@ -160,7 +160,6 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
 
       <section className="pi-section pi-band pi-tag-section" aria-label={c.tagline.eyebrow}>
         <div className="pi-wrap">
-          <Eyebrow>{c.tagline.eyebrow}</Eyebrow>
           <p className="pi-tagline">
             {c.tagline.accent.split(' ').map((w, i) => <span key={`a${i}`} className="pi-accent">{w} </span>)}
             {c.tagline.text.split(' ').map((w, i) => <span key={`t${i}`}>{w} </span>)}
@@ -169,15 +168,15 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       </section>
 
       <section id="conditii" className="pi-section pi-wrap" data-reveal>
-        <Head eyebrow={c.terms.eyebrow} title={c.terms.title} />
+        <Head title={c.terms.title} />
         <dl className="pi-sheet">
-          {c.terms.rows.map((row, i) => <div key={row.label}><dt><span>{String(i + 1).padStart(2, '0')}</span>{row.label}</dt><dd><Lines text={row.text} /></dd></div>)}
+          {c.terms.rows.map((row) => <div key={row.label}><dt>{row.label}</dt><dd><Lines text={row.text} /></dd></div>)}
         </dl>
       </section>
 
       <section id="oferta" className="pi-section pi-band">
         <div className="pi-wrap" data-reveal>
-          <Head eyebrow={c.offer.eyebrow} title={c.offer.title} />
+          <Head title={c.offer.title} />
           <ol className="pi-cards">
             {c.offer.steps.map((step, i) => <li key={step.title} className="pi-card"><Icon3d name={stepIcons[i]} /><span className="pi-step">{String(i + 1).padStart(2, '0')}</span><span className="pi-title">{step.title}</span><p><Lines text={step.text} /></p></li>)}
           </ol>
@@ -211,13 +210,17 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       </section>
 
       <section className="pi-final" aria-labelledby="pi-final-title">
-        <div className="pi-final-photo">
-          <img src={`${img}/moldova/pi-landing-lampa-2026.webp`} width={1600} height={800} alt="" loading="lazy" decoding="async" />
-          <div className="pi-wrap pi-final-in" data-reveal>
+        {/* Unsplash DAjAgQBs9AY (licența Unsplash): birou open-space cu stații de lucru, fără oameni. */}
+        <div className="pi-wrap pi-final-photo" data-reveal>
+          <div className="pi-final-in">
             <h2 id="pi-final-title">{c.final.title}</h2>
             <p className="pi-final-text"><Lines text={c.final.text} /></p>
-            <div className="pi-actions">{quote(c.final.cta)}{phone('pi-btn-ghost')}</div>
+            <div className="pi-actions">{quote(c.final.cta)}{phone()}</div>
           </div>
+          <picture className="pi-hero-media">
+            <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-final-birou-it-2026-720.webp`} width={720} height={405} />
+            <img src={`${img}/moldova/pi-final-birou-it-2026.webp`} width={1600} height={900} alt="" loading="lazy" decoding="async" />
+          </picture>
         </div>
         <div className="pi-wrap pi-final-info">
           <address className="pi-contacts">
