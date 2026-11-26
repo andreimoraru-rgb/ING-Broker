@@ -219,6 +219,7 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
           </div>
           <picture className="pi-hero-media">
             <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-final-birou-it-2026-720.webp`} width={720} height={405} />
+            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-final-birou-it-2026-1280.webp`} width={1280} height={720} />
             <img src={`${img}/moldova/pi-final-birou-it-2026.webp`} width={1600} height={900} alt="" loading="lazy" decoding="async" />
           </picture>
         </div>

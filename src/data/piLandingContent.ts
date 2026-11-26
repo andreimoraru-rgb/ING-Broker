@@ -28,9 +28,9 @@ const ro = {
   },
   nav: [
     { id: 'cerere', label: 'Când e cerută' },
-    { id: 'riscuri', label: 'Riscuri' },
     { id: 'acoperiri', label: 'Ce acoperă' },
     { id: 'excluderi', label: 'Ce nu acoperă' },
+    { id: 'riscuri', label: 'Riscuri' },
     { id: 'conditii', label: 'De verificat' },
     { id: 'oferta', label: 'Ofertă' },
     { id: 'intrebari', label: 'Întrebări' },
@@ -187,9 +187,9 @@ const ru: PiLandingContent = {
   },
   nav: [
     { id: 'cerere', label: 'Когда требуют' },
-    { id: 'riscuri', label: 'Риски' },
     { id: 'acoperiri', label: 'Что покрывает' },
     { id: 'excluderi', label: 'Исключения' },
+    { id: 'riscuri', label: 'Риски' },
     { id: 'conditii', label: 'Что проверить' },
     { id: 'oferta', label: 'Предложение' },
     { id: 'intrebari', label: 'Вопросы' },
@@ -342,9 +342,9 @@ const en: PiLandingContent = {
   },
   nav: [
     { id: 'cerere', label: 'When required' },
-    { id: 'riscuri', label: 'Risks' },
     { id: 'acoperiri', label: 'Coverage' },
     { id: 'excluderi', label: 'Exclusions' },
+    { id: 'riscuri', label: 'Risks' },
     { id: 'conditii', label: 'What to check' },
     { id: 'oferta', label: 'Quote' },
     { id: 'intrebari', label: 'FAQ' },
