@@ -19,7 +19,7 @@ const ro = {
     title: 'Asigurare erori și omisiuni pentru companii IT',
     lead: 'Polița plătește pretențiile clienților pentru erori în serviciile IT și costul apărării, în condițiile și limitele ei.',
     cta: 'Solicită o ofertă',
-    imageAlt: 'Laptop cu cod sursă deschis pe un birou întunecat, lângă o cană și un caiet',
+    imageAlt: 'Birou luminat de soare, cu laptop deschis, documente, notițe și o lampă roșie lângă fereastră',
     facts: [
       { label: 'Pentru', value: 'Software, SaaS, integrare, servicii IT' },
       { label: 'Acoperă', value: 'Pretenții ale clienților și costul apărării' },
@@ -178,7 +178,7 @@ const ru: PiLandingContent = {
     title: 'Страхование ошибок и упущений для IT-компаний',
     lead: 'Полис оплачивает претензии клиентов за ошибки в IT-услугах и расходы на защиту, на своих условиях и в своих пределах.',
     cta: 'Запросить предложение',
-    imageAlt: 'Ноутбук с исходным кодом на тёмном столе рядом с кружкой и блокнотом',
+    imageAlt: 'Освещённый солнцем рабочий стол с открытым ноутбуком, документами, заметками и красной лампой у окна',
     facts: [
       { label: 'Для кого', value: 'ПО, SaaS, интеграция, IT-услуги' },
       { label: 'Покрывает', value: 'Претензии клиентов и расходы на защиту' },
@@ -333,7 +333,7 @@ const en: PiLandingContent = {
     title: 'Errors and omissions insurance for IT companies',
     lead: 'The policy pays client claims for errors in IT services and the cost of defence, within its terms and limits.',
     cta: 'Request a quote',
-    imageAlt: 'Laptop with source code on a dark desk next to a mug and a notebook',
+    imageAlt: 'Sunlit desk with an open laptop, documents, notes and a red lamp by the window',
     facts: [
       { label: 'For', value: 'Software, SaaS, integration, IT services' },
       { label: 'Covers', value: 'Client claims and defence costs' },

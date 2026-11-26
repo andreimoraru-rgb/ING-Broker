@@ -8,7 +8,8 @@ import { localizedPath } from '../utils/localizedRoutes';
 import './pi-landing.css';
 
 const img = '/images/articles';
-const hero = `${img}/moldova/pi-landing-laptop-2026.webp`;
+// Unsplash aPI1XJ7wJts (licența Unsplash, uz comercial gratuit): birou însorit cu laptop și lampă roșie, fără oameni.
+const hero = `${img}/moldova/pi-hero-birou-2026.webp`;
 const basePath = '/servicii/asigurare-raspundere-profesionala';
 // Iconițe 3D de pe 3dicons.co (gratuite pentru uz comercial, fără atribuire), recolorate în roșul și bleumarinul ING Broker.
 const icon = (name: string) => `/images/icons3d/${name}.webp`;
@@ -78,16 +79,20 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       <SEO title={c.seo.title} description={c.seo.description} lang={lang} keywords={c.seo.keywords} schema={schema} image={`https://www.ingbroker.md${hero}`} />
 
       <header className="pi-hero">
-        <picture className="pi-hero-bg">
-          <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-landing-laptop-2026-720.webp`} width={720} height={900} />
-          <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-landing-laptop-2026-1280.webp`} width={1280} height={960} />
-          <img src={hero} width={1920} height={960} alt={c.hero.imageAlt} fetchPriority="high" decoding="async" />
-        </picture>
-        <div className="pi-wrap pi-hero-in">
-          <Eyebrow>{c.hero.eyebrow}</Eyebrow>
-          <h1>{c.hero.title}</h1>
-          <p className="pi-lead">{c.hero.lead}</p>
-          <div className="pi-actions">{quote(c.hero.cta)}{phone('pi-btn-ghost')}</div>
+        <div className="pi-wrap pi-hero-grid">
+          <div className="pi-hero-in">
+            <Eyebrow>{c.hero.eyebrow}</Eyebrow>
+            <h1>{c.hero.title}</h1>
+            <p className="pi-lead">{c.hero.lead}</p>
+            <div className="pi-actions">{quote(c.hero.cta)}{phone()}</div>
+          </div>
+          <picture className="pi-hero-media">
+            <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-hero-birou-2026-720.webp`} width={720} height={405} />
+            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-hero-birou-2026-1280.webp`} width={1280} height={720} />
+            <img src={hero} width={1600} height={900} alt={c.hero.imageAlt} fetchPriority="high" decoding="async" />
+          </picture>
+        </div>
+        <div className="pi-wrap">
           <dl className="pi-facts">
             {c.hero.facts.map((fact, i) => (
               <div key={fact.label}><Icon3d name={factIcons[i]} size={56} /><span><dt>{fact.label}</dt><dd>{fact.value}</dd></span></div>

@@ -47,23 +47,17 @@
 .pi-btn-line { border-color: var(--pi-line); background: #fff; color: var(--pi-ink); }
 .pi-btn-ghost { border-color: rgb(255 255 255 / .55); background: rgb(255 255 255 / .06); color: #fff; backdrop-filter: blur(6px); }
 
-/* Hero: fotografia pe toată lățimea, textul alb peste un voal închis doar în stânga */
-.pi-hero { position: relative; display: flex; align-items: flex-end; min-height: min(820px, 100svh); padding-block: 144px 48px; overflow: hidden; color: #fff; background: #12151c; isolation: isolate; }
-.pi-hero-bg, .pi-hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pi-hero-bg { z-index: -2; }
-/* Fotografia a fost luminată pentru varianta albă; aici e întunecată, ca petele de lumină de sus să nu acopere logo-ul și titlul. */
-.pi-hero-bg img { object-fit: cover; object-position: 70% center; filter: brightness(.85); }
-.pi-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(14 18 26 / .75) 0%, transparent 22%), linear-gradient(90deg, rgb(14 18 26 / .9) 0%, rgb(14 18 26 / .72) 40%, rgb(14 18 26 / .15) 70%, transparent 100%); }
-.pi-hero-in { position: relative; }
-.pi-hero .pi-eyebrow { color: #fff; }
-.pi-hero .pi-eyebrow::before { background: var(--pi-red); }
-.pi-hero h1 { max-width: 760px; color: #fff; }
-.pi-lead { margin-top: 20px; max-width: 560px; color: rgb(255 255 255 / .86); font-family: var(--pi-head); font-size: 1.25rem; line-height: 1.75rem; }
-.pi-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin-top: 48px; }
-.pi-facts > div { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border: 1px solid rgb(255 255 255 / .18); border-radius: 16px; background: rgb(255 255 255 / .08); backdrop-filter: blur(10px); }
-.pi-facts .pi-3d { margin-block: -8px; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .45)); }
-.pi-facts dt { color: rgb(255 255 255 / .7); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .12em; text-transform: uppercase; }
-.pi-facts dd { margin-top: 2px; font-family: var(--pi-head); font-size: .875rem; font-weight: 600; line-height: 1.25rem; }
+/* Hero luminos (27.11.2026, la cererea lui Andrei: „de ce il faci asa de intunecat”): text închis pe alb în stânga, fotografia însorită în dreapta. */
+.pi-hero { padding-block: 128px 56px; background: #fff; color: var(--pi-ink); }
+.pi-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.pi-hero h1 { max-width: 640px; color: var(--pi-ink); }
+.pi-lead { margin-top: 20px; max-width: 560px; color: #45454d; font-family: var(--pi-head); font-size: 1.25rem; line-height: 1.75rem; }
+.pi-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 62% center; border-radius: 16px; }
+.pi-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.pi-facts > div { display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px; border-radius: 16px; background: var(--pi-band); }
+.pi-facts .pi-3d { margin-block: -8px; filter: drop-shadow(0 8px 10px rgb(43 42 41 / .18)); }
+.pi-facts dt { color: var(--pi-muted); font-family: var(--pi-head); font-size: .875rem; font-weight: 500; line-height: 1.25rem; }
+.pi-facts dd { margin-top: 2px; font-family: var(--pi-head); font-size: 1rem; font-weight: 600; line-height: 1.5rem; }
 
 /* Navigarea paginii */
 .pi-subnav { position: sticky; top: 57px; z-index: 30; border-bottom: 1px solid var(--pi-line); background: rgb(255 255 255 / .92); backdrop-filter: blur(12px); }
@@ -193,15 +187,16 @@
 }
 @media (max-width: 960px) {
   .pi-duo, .pi-docs, .pi-dir { grid-template-columns: 1fr; }
-  .pi-facts { grid-template-columns: 1fr; max-width: 420px; }
+  .pi-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .pi-hero-media img { aspect-ratio: 16 / 10; }
+  .pi-facts { grid-template-columns: 1fr; }
   .pi-contacts { grid-template-columns: 1fr; }
   .pi-tagline { font-size: 2.25rem; line-height: 2.5rem; }
 }
 @media (max-width: 640px) {
   .pi-section { padding-block: 48px; }
-  .pi-hero { min-height: 0; padding-top: 112px; }
-  .pi-hero::before { background: linear-gradient(0deg, rgb(14 18 26 / .92) 0%, rgb(14 18 26 / .78) 55%, rgb(14 18 26 / .45) 100%); }
-  .pi-landing h1 { font-size: 2.25rem; line-height: 2.5rem; }
+  .pi-hero { padding-block: 96px 40px; }
+  .pi-landing h1 { font-size: 2rem; line-height: 2.25rem; }
   .pi-landing h2 { font-size: 1.875rem; line-height: 2.25rem; }
   .pi-tagline { font-size: 1.875rem; line-height: 2.25rem; }
   .pi-lead { font-size: 1.125rem; }
@@ -222,5 +217,5 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   .pi-subnav { background: #fff; backdrop-filter: none; }
-  .pi-facts > div, .pi-btn-ghost { background: rgb(14 18 26 / .85); backdrop-filter: none; }
+  .pi-btn-ghost { background: rgb(14 18 26 / .85); backdrop-filter: none; }
 }
