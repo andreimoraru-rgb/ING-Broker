@@ -13,6 +13,7 @@ const ro = {
     schemaName: 'Asigurare erori și omisiuni pentru companii IT',
   },
   ui: { navLabel: 'Secțiunile paginii', relatedTitle: 'Ghiduri conexe', sourcesTitle: 'Temei legal' },
+  tagline: { eyebrow: 'Rolul brokerului', accent: 'ING Broker', text: 'compară ofertele asigurătorilor pe aceleași criterii, ca firma IT să știe exact ce semnează.' },
   hero: {
     eyebrow: 'Professional Indemnity pentru IT',
     title: 'Asigurare erori și omisiuni pentru companii IT',
@@ -170,6 +171,7 @@ const ru: PiLandingContent = {
     schemaName: 'Страхование ошибок и упущений для IT-компаний',
   },
   ui: { navLabel: 'Разделы страницы', relatedTitle: 'Связанные материалы', sourcesTitle: 'Правовая основа' },
+  tagline: { eyebrow: 'Роль брокера', accent: 'ING Broker', text: 'сравнивает предложения страховщиков по одним критериям, чтобы IT-компания точно знала, что подписывает.' },
   hero: {
     eyebrow: 'Professional Indemnity для IT',
     title: 'Страхование ошибок и упущений для IT-компаний',
@@ -323,6 +325,7 @@ const en: PiLandingContent = {
     schemaName: 'Errors and omissions insurance for IT companies',
   },
   ui: { navLabel: 'Page sections', relatedTitle: 'Related guides', sourcesTitle: 'Legal basis' },
+  tagline: { eyebrow: 'The broker’s role', accent: 'ING Broker', text: 'compares insurer quotes on the same criteria, so the IT company knows exactly what it signs.' },
   hero: {
     eyebrow: 'Professional Indemnity for IT',
     title: 'Errors and omissions insurance for IT companies',
