@@ -1,5 +1,5 @@
 // Textul landingului E&O pentru companii IT, în română, rusă și engleză.
-// Versiunea simplificată din 24.11.2026: limbaj pentru client, articolele de lege rămân doar la surse.
+// Versiunea compactă din 26.11.2026, după landingul de drone: limbaj pentru client, articolele de lege rămân doar la surse.
 import type { Language } from '../translations';
 
 const legisUrl = 'https://www.legis.md/cautare/getResults?doc_id=150498&lang=ro';
@@ -17,13 +17,13 @@ const ro = {
   hero: {
     eyebrow: 'Professional Indemnity pentru IT',
     title: 'Asigurare erori și omisiuni pentru companii IT',
-    lead: 'Un client care pierde bani din cauza unei erori în software poate cere despăgubiri. Polița acoperă aceste pretenții și costul apărării, în condițiile și limitele ei.',
+    lead: 'Polița plătește pretențiile clienților pentru erori în serviciile IT și costul apărării, în condițiile și limitele ei.',
     cta: 'Solicită o ofertă',
     imageAlt: 'Laptop cu cod sursă deschis pe un birou întunecat, lângă o cană și un caiet',
     facts: [
-      { label: 'Pentru', value: 'Dezvoltare software, SaaS, integrare și servicii IT' },
-      { label: 'Acoperă, în limitele poliței', value: 'Pretențiile clienților pentru pierderi financiare cauzate de o eroare profesională' },
-      { label: 'Poate fi cerută de', value: 'Clienți corporativi, parteneri din alte țări, licitații' },
+      { label: 'Pentru', value: 'Software, SaaS, integrare, servicii IT' },
+      { label: 'Acoperă', value: 'Pretenții ale clienților și costul apărării' },
+      { label: 'Cerută de', value: 'Clienți mari, parteneri străini, licitații' },
     ],
   },
   nav: [
@@ -37,7 +37,7 @@ const ro = {
   ],
   demand: {
     eyebrow: 'Cerința din contract',
-    title: 'Clienții mari pot cere polița în contract',
+    title: 'Când o cer clienții',
     intro: 'Legea din Moldova nu obligă, în general, firmele IT să aibă această asigurare. Cerința vine de regulă din contract, care stabilește suma asigurată și perioada.',
     rows: [
       { who: 'Clienți corporativi', rule: 'Pot cere polița în contractul de servicii, cu o sumă minimă.' },
@@ -48,7 +48,7 @@ const ro = {
   },
   risks: {
     eyebrow: 'Riscuri în IT',
-    title: 'O eroare în cod poate deveni o pretenție',
+    title: 'De la eroare la pretenție',
     intro: 'Exemplele sunt ipotetice și arată cum ajunge o greșeală tehnică la o cerere de despăgubire.',
     head: ['Activitate', 'Ce poate merge prost', 'Ce cere clientul'],
     rows: [
@@ -62,7 +62,7 @@ const ro = {
   },
   coverage: {
     eyebrow: 'Ce acoperă',
-    title: 'Ce poate include polița',
+    title: 'Ce acoperă polița',
     coreTitle: 'Acoperirea de bază',
     core: [
       { title: 'Despăgubirea clientului', text: 'Suma datorată clientului sau altei persoane pentru o eroare, o omisiune sau o neglijență în serviciile IT declarate.' },
@@ -85,7 +85,7 @@ const ro = {
   },
   exclusions: {
     eyebrow: 'Ce nu acoperă',
-    title: 'Ce rămâne de obicei în afara poliței',
+    title: 'Ce nu acoperă',
     intro: 'Fiecare asigurător are lista lui. ING Broker compară aceste clauze înainte ca firma să aleagă.',
     items: [
       'Greșelile făcute intenționat și frauda',
@@ -97,12 +97,13 @@ const ro = {
       'Încălcarea brevetelor și a secretelor comerciale',
       'Rănirea persoanelor și distrugerea bunurilor, dacă polița nu le include',
     ],
+    labels: ['Intenție și fraudă', 'Penalități și garanții din contract', 'Amenzi', 'Probleme cunoscute dinainte', 'Refacerea propriului cod', 'Căderi generale de rețea', 'Brevete și secrete comerciale', 'Vătămări și bunuri distruse'],
     cyberBefore: 'Atacurile informatice și scurgerile de date pot fi excluse din această poliță sau acoperite într-o secțiune separată. Delimitarea se verifică în ofertă, iar pentru aceste riscuri există și ',
     cyberLink: 'asigurarea cyber',
   },
   terms: {
     eyebrow: 'Înainte de semnare',
-    title: 'Ce se verifică în ofertă',
+    title: 'De verificat în ofertă',
     imageAlt: 'Monitoare cu cod sursă și tastaturi pe biroul unui programator',
     rows: [
       { label: 'Suma asigurată', text: 'Cât plătește polița pentru o pretenție și cât în total pe perioada asigurării. Aceeași eroare care afectează mai mulți clienți poate fi tratată ca o singură pretenție. După o daună mare, suma rămasă scade, dacă polița nu prevede refacerea ei.' },
@@ -116,7 +117,7 @@ const ro = {
   },
   offer: {
     eyebrow: 'Ofertă',
-    title: 'De la cerere la poliță, în patru pași',
+    title: 'Patru pași până la poliță',
     steps: [
       { title: 'Cererea', text: 'Firma descrie serviciile IT, clienții și cerința din contract.' },
       { title: 'Dosarul', text: 'ING Broker pregătește chestionarul și documentele pentru asigurători.' },
@@ -175,13 +176,13 @@ const ru: PiLandingContent = {
   hero: {
     eyebrow: 'Professional Indemnity для IT',
     title: 'Страхование ошибок и упущений для IT-компаний',
-    lead: 'Клиент, потерявший деньги из-за ошибки в программе, может потребовать возмещения. Полис покрывает такие претензии и расходы на защиту на своих условиях и в своих пределах.',
+    lead: 'Полис оплачивает претензии клиентов за ошибки в IT-услугах и расходы на защиту, на своих условиях и в своих пределах.',
     cta: 'Запросить предложение',
     imageAlt: 'Ноутбук с исходным кодом на тёмном столе рядом с кружкой и блокнотом',
     facts: [
-      { label: 'Для кого', value: 'Разработка ПО, SaaS, интеграция и IT-услуги' },
-      { label: 'Покрывает, в пределах полиса', value: 'Претензии клиентов о финансовых убытках из-за профессиональной ошибки' },
-      { label: 'Могут потребовать', value: 'Корпоративные клиенты, зарубежные партнёры, тендеры' },
+      { label: 'Для кого', value: 'ПО, SaaS, интеграция, IT-услуги' },
+      { label: 'Покрывает', value: 'Претензии клиентов и расходы на защиту' },
+      { label: 'Могут потребовать', value: 'Крупные клиенты, зарубежные партнёры, тендеры' },
     ],
   },
   nav: [
@@ -195,7 +196,7 @@ const ru: PiLandingContent = {
   ],
   demand: {
     eyebrow: 'Требование в договоре',
-    title: 'Крупные клиенты могут потребовать полис в договоре',
+    title: 'Когда его требуют клиенты',
     intro: 'Закон Молдовы в целом не обязывает IT-компании иметь такую страховку. Требование обычно появляется в договоре, где клиент указывает страховую сумму и срок.',
     rows: [
       { who: 'Корпоративные клиенты', rule: 'Могут потребовать полис в договоре на услуги, с минимальной суммой.' },
@@ -206,7 +207,7 @@ const ru: PiLandingContent = {
   },
   risks: {
     eyebrow: 'Риски в IT',
-    title: 'Ошибка в коде может стать претензией',
+    title: 'От ошибки к претензии',
     intro: 'Примеры условные и показывают, как техническая ошибка приводит к требованию о возмещении.',
     head: ['Деятельность', 'Что может пойти не так', 'Что требует клиент'],
     rows: [
@@ -220,7 +221,7 @@ const ru: PiLandingContent = {
   },
   coverage: {
     eyebrow: 'Что покрывает',
-    title: 'Что может включать полис',
+    title: 'Что покрывает полис',
     coreTitle: 'Базовое покрытие',
     core: [
       { title: 'Возмещение клиенту', text: 'Сумма, которую компания должна клиенту или третьему лицу за ошибку, упущение или небрежность в заявленных IT-услугах.' },
@@ -243,7 +244,7 @@ const ru: PiLandingContent = {
   },
   exclusions: {
     eyebrow: 'Исключения',
-    title: 'Что обычно остаётся вне полиса',
+    title: 'Что не покрывает',
     intro: 'У каждого страховщика свой список. ING Broker сравнивает эти условия до того, как компания сделает выбор.',
     items: [
       'Умышленные ошибки и мошенничество',
@@ -255,12 +256,13 @@ const ru: PiLandingContent = {
       'Нарушение патентов и коммерческой тайны',
       'Вред здоровью людей и повреждение имущества, если полис их не включает',
     ],
+    labels: ['Умысел и мошенничество', 'Договорные штрафы и гарантии', 'Штрафы', 'Известные заранее проблемы', 'Переделка своего кода', 'Общие сбои сети', 'Патенты и коммерческая тайна', 'Вред людям и имуществу'],
     cyberBefore: 'Кибератаки и утечки данных могут быть исключены из этого полиса или покрываться отдельным разделом. Границу покрытия сверяют в предложении, а для этих рисков есть и ',
     cyberLink: 'киберстрахование',
   },
   terms: {
     eyebrow: 'До подписания',
-    title: 'Что проверяется в предложении',
+    title: 'Что проверить в предложении',
     imageAlt: 'Мониторы с исходным кодом и клавиатуры на столе программиста',
     rows: [
       { label: 'Страховая сумма', text: 'Сколько полис платит по одной претензии и сколько в целом за период страхования. Одна и та же ошибка, затронувшая нескольких клиентов, может считаться одной претензией. После крупного убытка оставшаяся сумма уменьшается, если полис не предусматривает её восстановление.' },
@@ -274,7 +276,7 @@ const ru: PiLandingContent = {
   },
   offer: {
     eyebrow: 'Предложение',
-    title: 'От заявки до полиса за четыре шага',
+    title: 'Четыре шага до полиса',
     steps: [
       { title: 'Заявка', text: 'Компания описывает IT-услуги, клиентов и требование из договора.' },
       { title: 'Досье', text: 'ING Broker готовит анкету и документы для страховщиков.' },
@@ -329,13 +331,13 @@ const en: PiLandingContent = {
   hero: {
     eyebrow: 'Professional Indemnity for IT',
     title: 'Errors and omissions insurance for IT companies',
-    lead: 'A client who loses money because of a software error can claim compensation. The policy covers such claims and the cost of defence, within its terms and limits.',
+    lead: 'The policy pays client claims for errors in IT services and the cost of defence, within its terms and limits.',
     cta: 'Request a quote',
     imageAlt: 'Laptop with source code on a dark desk next to a mug and a notebook',
     facts: [
-      { label: 'For', value: 'Software development, SaaS, integration and IT services' },
-      { label: 'Covers, within policy limits', value: 'Client claims for financial losses caused by a professional error' },
-      { label: 'May be required by', value: 'Corporate clients, foreign partners, public tenders' },
+      { label: 'For', value: 'Software, SaaS, integration, IT services' },
+      { label: 'Covers', value: 'Client claims and defence costs' },
+      { label: 'Required by', value: 'Large clients, foreign partners, tenders' },
     ],
   },
   nav: [
@@ -349,7 +351,7 @@ const en: PiLandingContent = {
   ],
   demand: {
     eyebrow: 'Contract requirement',
-    title: 'Large clients may require the policy in the contract',
+    title: 'When clients require it',
     intro: 'Moldovan law does not, as a rule, require IT companies to hold this insurance. The requirement usually comes from the contract, which sets the sum insured and the period.',
     rows: [
       { who: 'Corporate clients', rule: 'May require the policy in the services contract, with a minimum amount.' },
@@ -360,7 +362,7 @@ const en: PiLandingContent = {
   },
   risks: {
     eyebrow: 'IT risks',
-    title: 'A bug in the code can become a claim',
+    title: 'From error to claim',
     intro: 'The examples are hypothetical and show how a technical mistake turns into a compensation claim.',
     head: ['Activity', 'What can go wrong', 'What the client claims'],
     rows: [
@@ -374,7 +376,7 @@ const en: PiLandingContent = {
   },
   coverage: {
     eyebrow: 'Coverage',
-    title: 'What the policy can include',
+    title: 'What the policy covers',
     coreTitle: 'Core cover',
     core: [
       { title: 'Compensation to the client', text: 'The amount owed to a client or another party for an error, omission or negligence in the declared IT services.' },
@@ -397,7 +399,7 @@ const en: PiLandingContent = {
   },
   exclusions: {
     eyebrow: 'Exclusions',
-    title: 'What usually stays outside the policy',
+    title: 'What it does not cover',
     intro: 'Each insurer has its own list. ING Broker compares these clauses before the company chooses.',
     items: [
       'Intentional errors and fraud',
@@ -409,6 +411,7 @@ const en: PiLandingContent = {
       'Patent and trade secret infringement',
       'Bodily injury and property damage, unless the policy includes them',
     ],
+    labels: ['Intent and fraud', 'Contract penalties and guarantees', 'Fines', 'Known prior problems', 'Rewriting own code', 'General network outages', 'Patents and trade secrets', 'Injury and property damage'],
     cyberBefore: 'Cyber attacks and data breaches may be excluded from this policy or covered in a separate section. The boundary is checked in the quote; for these risks there is also ',
     cyberLink: 'cyber insurance',
   },
@@ -428,7 +431,7 @@ const en: PiLandingContent = {
   },
   offer: {
     eyebrow: 'Quote',
-    title: 'From request to policy in four steps',
+    title: 'Four steps to a policy',
     steps: [
       { title: 'Request', text: 'The company describes its IT services, clients and the contract requirement.' },
       { title: 'File', text: 'ING Broker prepares the questionnaire and documents for insurers.' },

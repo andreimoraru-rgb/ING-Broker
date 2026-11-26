@@ -1,11 +1,12 @@
-/* Landingul E&O IT, varianta luminoasă (26.11.2026), în stilul ingbroker.md:
-   alb și gri foarte deschis, carduri albe cu chenar fin, etichete și accente roșii mici,
-   iconițe 3D „clay” de pe 3dicons.co (gratuite, fără atribuire). Valorile urmează skill-ul landing-page-design. */
+/* Landingul E&O IT, varianta compactă (26.11.2026), după pagina de drone de pe ingbroker.md:
+   hero cu fotografie pe toată lățimea, titluri scurte, carduri albe, un card bleumarin pentru excluderi,
+   iconițe 3D (3dicons.co, gratuite) recolorate în roșul și bleumarinul ING Broker. Spațieri după skill-ul landing-page-design. */
 .pi-landing {
   --pi-ink: #2b2a29;
   --pi-muted: #5b5b66;
   --pi-line: #e7e7ea;
   --pi-band: #f7f7f8;
+  --pi-navy: #1b2a41;
   --pi-red: #e31e24;
   --pi-red-dark: #c4161c;
   --pi-red-soft: #fdecec;
@@ -18,8 +19,8 @@
   line-height: 1.5rem;
 }
 .pi-landing h1, .pi-landing h2, .pi-landing h3, .pi-landing .pi-title { font-family: var(--pi-head); font-weight: 600; text-wrap: balance; }
-.pi-landing h1 { font-size: 3.75rem; line-height: 1.05; letter-spacing: -.02em; color: #111; }
-.pi-landing h2 { font-size: 3rem; line-height: 1.08; letter-spacing: -.015em; }
+.pi-landing h1 { font-size: 3.75rem; line-height: 1.05; letter-spacing: -.02em; }
+.pi-landing h2 { font-size: 2.25rem; line-height: 2.5rem; letter-spacing: -.015em; }
 .pi-landing h3 { font-size: 1.25rem; line-height: 1.75rem; }
 .pi-landing p, .pi-line { text-wrap: pretty; }
 .pi-landing a { text-underline-offset: .2em; }
@@ -29,40 +30,41 @@
 .pi-wrap { width: min(100% - 32px, 1232px); margin-inline: auto; }
 .pi-section { padding-block: 64px; scroll-margin-top: 140px; }
 .pi-band { background: var(--pi-band); }
-.pi-head { max-width: 680px; margin-bottom: 40px; }
-.pi-head > p:not(.pi-eyebrow) { margin-top: 16px; color: var(--pi-muted); font-size: 1.125rem; line-height: 1.75rem; }
-.pi-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; color: var(--pi-red); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .2em; text-transform: uppercase; }
-.pi-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--pi-red); }
+.pi-head { max-width: 680px; margin-bottom: 32px; }
+.pi-head > p:not(.pi-eyebrow) { margin-top: 12px; color: var(--pi-muted); }
+.pi-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--pi-red); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .2em; text-transform: uppercase; }
+.pi-eyebrow::before { content: ''; width: 40px; height: 1px; background: currentColor; }
+.pi-3d { display: block; flex: none; object-fit: contain; filter: drop-shadow(0 12px 16px rgb(27 42 65 / .18)); transition: transform .5s var(--pi-ease); }
 
-/* Butoane: colțuri de 8px, ca butoanele din articolele ingbroker.md */
+/* Butoane: colțuri de 8px, ca butoanele de pe ingbroker.md */
 .pi-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .pi-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border: 1px solid transparent; border-radius: 8px; font-family: var(--pi-head); font-size: 1rem; font-weight: 600; line-height: 1.5rem; text-decoration: none; white-space: nowrap; transition: background-color .3s var(--pi-ease), border-color .3s var(--pi-ease), color .3s var(--pi-ease), transform .5s var(--pi-ease), box-shadow .5s var(--pi-ease); }
 .pi-btn:active { transform: scale(.98); }
 .pi-btn svg { transition: transform .5s var(--pi-ease); }
 .pi-btn-red { background: var(--pi-red); color: #fff; box-shadow: 0 8px 24px -12px rgb(227 30 36 / .6); }
 .pi-btn-line { border-color: var(--pi-line); background: #fff; color: var(--pi-ink); }
+.pi-btn-ghost { border-color: rgb(255 255 255 / .55); background: rgb(255 255 255 / .06); color: #fff; backdrop-filter: blur(6px); }
 
-/* Hero luminos: text în stânga, imagine în dreapta */
-.pi-hero { padding-block: 128px 48px; }
-.pi-hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px 64px; align-items: center; }
-.pi-lead { margin-top: 24px; max-width: 560px; color: var(--pi-muted); font-size: 1.125rem; line-height: 1.75rem; }
-.pi-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--pi-line); }
-.pi-facts dt { color: var(--pi-red); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .12em; text-transform: uppercase; }
-.pi-facts dd { margin-top: 8px; font-family: var(--pi-head); font-size: .875rem; font-weight: 600; line-height: 1.25rem; }
-.pi-media { position: relative; margin: 0; }
-.pi-media img.pi-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; background: var(--pi-band); }
-.pi-badge { position: absolute; left: -32px; bottom: 32px; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border: 1px solid var(--pi-line); border-radius: 16px; background: rgb(255 255 255 / .94); backdrop-filter: blur(8px); box-shadow: 0 24px 48px -24px rgb(43 42 41 / .35); font-family: var(--pi-head); font-size: .875rem; font-weight: 600; line-height: 1.25rem; }
-.pi-badge small { display: block; color: var(--pi-muted); font-size: .75rem; font-weight: 500; line-height: 1rem; }
-
-/* Tile cu iconiță 3D pe fond roz deschis */
-.pi-tile { display: grid; flex: none; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--pi-red-soft); }
-/* Iconițele „clay” au fundal alb; multiply îl topește în fondul roz al pătratului. */
-.pi-tile img { width: 56px; height: 56px; mix-blend-mode: multiply; transition: transform .5s var(--pi-ease); }
-.pi-tile-sm { width: 48px; height: 48px; border-radius: 12px; }
-.pi-tile-sm img { width: 44px; height: 44px; }
+/* Hero: fotografia pe toată lățimea, textul alb peste un voal închis doar în stânga */
+.pi-hero { position: relative; display: flex; align-items: flex-end; min-height: min(820px, 100svh); padding-block: 144px 48px; overflow: hidden; color: #fff; background: #12151c; isolation: isolate; }
+.pi-hero-bg, .pi-hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pi-hero-bg { z-index: -2; }
+/* Fotografia a fost luminată pentru varianta albă; aici e întunecată, ca petele de lumină de sus să nu acopere logo-ul și titlul. */
+.pi-hero-bg img { object-fit: cover; object-position: 70% center; filter: brightness(.85); }
+.pi-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(14 18 26 / .75) 0%, transparent 22%), linear-gradient(90deg, rgb(14 18 26 / .9) 0%, rgb(14 18 26 / .72) 40%, rgb(14 18 26 / .15) 70%, transparent 100%); }
+.pi-hero-in { position: relative; }
+.pi-hero .pi-eyebrow { color: #fff; }
+.pi-hero .pi-eyebrow::before { background: var(--pi-red); }
+.pi-hero h1 { max-width: 760px; color: #fff; }
+.pi-lead { margin-top: 20px; max-width: 560px; color: rgb(255 255 255 / .86); font-size: 1.25rem; line-height: 1.75rem; }
+.pi-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin-top: 48px; }
+.pi-facts > div { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px; border: 1px solid rgb(255 255 255 / .18); border-radius: 16px; background: rgb(255 255 255 / .08); backdrop-filter: blur(10px); }
+.pi-facts .pi-3d { padding: 4px; border-radius: 12px; background: #fff; }
+.pi-facts dt { color: rgb(255 255 255 / .7); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+.pi-facts dd { margin-top: 2px; font-family: var(--pi-head); font-size: .875rem; font-weight: 600; line-height: 1.25rem; }
 
 /* Navigarea paginii */
-.pi-subnav { position: sticky; top: 57px; z-index: 30; border-block: 1px solid var(--pi-line); background: rgb(255 255 255 / .92); backdrop-filter: blur(12px); }
+.pi-subnav { position: sticky; top: 57px; z-index: 30; border-bottom: 1px solid var(--pi-line); background: rgb(255 255 255 / .92); backdrop-filter: blur(12px); }
 @media (min-width: 768px) { .pi-subnav { top: 66px; } }
 @media (min-width: 1024px) { .pi-subnav { top: 89px; } }
 .pi-subnav .pi-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; }
@@ -70,23 +72,42 @@
 .pi-subnav ul a { display: block; padding: 12px 16px; border-radius: 8px; color: var(--pi-muted); font-family: var(--pi-head); font-size: .875rem; font-weight: 600; line-height: 1.25rem; text-decoration: none; white-space: nowrap; transition: background-color .3s var(--pi-ease), color .3s var(--pi-ease); }
 .pi-subnav-cta { min-height: 40px; padding: 8px 16px; font-size: .875rem; line-height: 1.25rem; }
 
-/* Carduri albe cu chenar fin */
-.pi-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.pi-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; transition: transform .5s var(--pi-ease), box-shadow .5s var(--pi-ease), border-color .3s var(--pi-ease); }
-.pi-card .pi-title { margin-top: 12px; font-size: 1.25rem; line-height: 1.75rem; }
+/* Carduri albe cu iconiță 3D */
+.pi-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pi-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; transition: transform .5s var(--pi-ease), box-shadow .5s var(--pi-ease), border-color .3s var(--pi-ease); }
+.pi-card .pi-3d { margin: -8px 0 8px -8px; }
+.pi-card .pi-title { font-size: 1.25rem; line-height: 1.75rem; }
 .pi-card p { color: var(--pi-muted); }
 .pi-step { color: var(--pi-red); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .12em; }
 
-/* Tabelul de riscuri */
-.pi-table-card { overflow: hidden; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; }
-.pi-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.pi-table thead th { padding: 16px 24px; background: var(--pi-band); color: var(--pi-muted); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .12em; text-align: left; text-transform: uppercase; }
-.pi-table tbody tr { border-top: 1px solid var(--pi-line); transition: background-color .3s var(--pi-ease); }
-.pi-table tbody th, .pi-table td { padding: 16px 24px; vertical-align: top; text-align: left; }
-.pi-table tbody th { font-family: var(--pi-head); font-weight: 600; }
-.pi-table td { color: var(--pi-muted); }
+/* Ce acoperă și ce nu: două carduri alăturate, ca pe pagina de drone */
+.pi-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.pi-duo-card { padding: 32px; border-radius: 16px; scroll-margin-top: 140px; }
+.pi-duo-yes { border: 2px solid var(--pi-red); background: #fff; }
+.pi-duo-no { border: 2px solid var(--pi-navy); background: var(--pi-navy); color: #fff; }
+.pi-duo-top { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; }
+.pi-duo-top .pi-eyebrow { margin-bottom: 4px; }
+.pi-duo-no .pi-eyebrow { color: #ff8a8e; }
+.pi-duo-no .pi-duo-top .pi-3d { padding: 4px; border-radius: 16px; background: #fff; }
+.pi-duo-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding-block: 12px; border-top: 1px solid var(--pi-line); transition: transform .5s var(--pi-ease); }
+.pi-duo-no .pi-duo-list li { border-color: rgb(255 255 255 / .14); }
+.pi-duo-list svg { margin-top: 2px; color: var(--pi-red); }
+.pi-duo-no .pi-duo-list svg { color: #ff8a8e; }
+.pi-duo-list strong { font-family: var(--pi-head); font-weight: 600; }
+.pi-duo-list p { margin-top: 4px; color: var(--pi-muted); font-size: .875rem; line-height: 1.25rem; }
+.pi-duo-no .pi-duo-list p { color: rgb(255 255 255 / .72); }
+.pi-duo-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .14); color: rgb(255 255 255 / .72); font-size: .875rem; line-height: 1.25rem; }
+.pi-duo-note a { color: #fff; font-weight: 700; }
+.pi-duo-sub { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-block: 16px 12px; border-top: 1px solid var(--pi-line); }
+
+/* Riscuri: șase carduri scurte */
+.pi-risks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pi-risks dl { display: grid; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--pi-line); }
+.pi-risks dt { color: var(--pi-red); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+.pi-risks dd { margin-top: 2px; color: var(--pi-muted); }
 
 /* Textul care se aprinde cuvânt cu cuvânt (secțiunea obligatorie din skill) */
+.pi-tag-section { padding-block: 80px; }
 .pi-tagline { max-width: 960px; font-family: var(--pi-head); font-size: 3rem; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
 .pi-tagline span { color: var(--pi-ink); }
 .pi-js .pi-tagline span { color: rgb(43 42 41 / .28); transition: color .5s var(--pi-ease); }
@@ -94,65 +115,47 @@
 .pi-tagline span.pi-accent.is-on, .pi-tagline span.pi-accent { color: var(--pi-red); }
 .pi-js .pi-tagline span.pi-accent:not(.is-on) { color: rgb(227 30 36 / .28); }
 
-/* Acoperiri */
-.pi-cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.pi-cover-col { padding: 32px; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; }
-.pi-cover-top { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--pi-line); }
-.pi-cover-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--pi-line); transition: transform .5s var(--pi-ease); }
-.pi-cover-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-.pi-cover-list svg { margin-top: 2px; color: var(--pi-red); }
-.pi-cover-list strong { font-family: var(--pi-head); font-weight: 600; }
-.pi-cover-list p { margin-top: 4px; color: var(--pi-muted); }
-
-/* Panoul de ofertă: card alb cu fotografie */
-.pi-offer-card { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: center; margin-top: 24px; padding: 8px; border: 1px solid var(--pi-line); border-radius: 24px; background: #fff; }
-.pi-offer-card img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; border-radius: 16px; }
-.pi-offer-card > div { padding: 24px 32px 24px 0; }
-.pi-offer-card .pi-title { font-size: 1.875rem; line-height: 2.25rem; }
-.pi-offer-card p { margin-top: 12px; color: var(--pi-muted); font-size: 1.125rem; line-height: 1.75rem; }
-.pi-offer-card .pi-actions { margin-top: 24px; }
-
-/* Excluderi */
-.pi-split { display: grid; grid-template-columns: 5fr 7fr; gap: 48px 64px; align-items: start; }
-.pi-split-aside { position: sticky; top: 160px; }
-.pi-split-aside .pi-tile { margin-bottom: 24px; }
-.pi-split-aside > p:not(.pi-eyebrow) { margin-top: 16px; color: var(--pi-muted); }
-.pi-numbered { counter-reset: pi; border-top: 1px solid var(--pi-line); }
-.pi-numbered li { counter-increment: pi; display: grid; grid-template-columns: 48px 1fr; padding-block: 16px; border-bottom: 1px solid var(--pi-line); transition: transform .5s var(--pi-ease); }
-.pi-numbered li::before { content: counter(pi, decimal-leading-zero); color: var(--pi-red); font-family: var(--pi-head); font-weight: 700; }
-.pi-note-link a { color: var(--pi-red); font-weight: 700; }
-
-/* Condiții */
-.pi-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.pi-sheet > div { padding: 24px; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; transition: transform .5s var(--pi-ease), box-shadow .5s var(--pi-ease), border-color .3s var(--pi-ease); }
-.pi-sheet dt { font-family: var(--pi-head); font-size: 1.125rem; font-weight: 600; line-height: 1.75rem; }
+/* Condiții de verificat */
+/* Coloane de tip zidărie: cardurile inegale nu lasă goluri */
+.pi-sheet { columns: 2; column-gap: 16px; }
+.pi-sheet > div { break-inside: avoid; margin-bottom: 16px; padding: 24px; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; transition: transform .5s var(--pi-ease), box-shadow .5s var(--pi-ease), border-color .3s var(--pi-ease); }
+.pi-sheet dt { display: flex; align-items: baseline; gap: 12px; font-family: var(--pi-head); font-size: 1.125rem; font-weight: 600; line-height: 1.75rem; }
+.pi-sheet dt span { color: var(--pi-red); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
 .pi-sheet dd { margin-top: 8px; color: var(--pi-muted); }
 
-/* Documente */
-.pi-docs { margin-top: 24px; padding: 32px; border-radius: 16px; background: var(--pi-band); }
-.pi-docs ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin-top: 16px; }
+/* Documente și butonul intermediar */
+.pi-docs { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; margin-top: 16px; }
+.pi-docs > div { padding: 32px; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; }
+.pi-docs ul { display: grid; gap: 12px; margin-top: 16px; }
 .pi-docs li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; }
 .pi-docs svg { margin-top: 2px; color: var(--pi-red); }
 .pi-note { margin-top: 24px; color: var(--pi-muted); font-size: .875rem; line-height: 1.25rem; }
+.pi-docs-cta { display: flex; flex-direction: column; justify-content: center; padding: 32px; border-radius: 16px; background: var(--pi-red); color: #fff; }
+.pi-docs-cta .pi-title { font-size: 1.5rem; line-height: 2rem; }
+.pi-docs-cta p:not(.pi-title) { margin-top: 12px; color: rgb(255 255 255 / .88); }
+.pi-docs-cta .pi-actions { margin-top: 24px; }
+.pi-docs-cta .pi-btn-red { background: #fff; color: var(--pi-red); box-shadow: none; }
 
 /* Întrebări: tiparul FAQSection de pe ingbroker.md */
 .pi-faq-list { max-width: 960px; }
 .pi-faq details { border-bottom: 1px solid var(--pi-line); transition: background-color .5s var(--pi-ease); }
 .pi-faq details[open] { margin-inline: -16px; padding-inline: 16px; border-radius: 8px; background: var(--pi-band); }
-.pi-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 24px; font-family: var(--pi-head); font-size: 1.125rem; font-weight: 700; line-height: 1.75rem; cursor: pointer; list-style: none; }
+.pi-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 20px; font-family: var(--pi-head); font-size: 1.125rem; font-weight: 700; line-height: 1.75rem; cursor: pointer; list-style: none; }
 .pi-faq summary::-webkit-details-marker { display: none; }
 .pi-faq summary > span:first-child { transition: transform .5s var(--pi-ease), color .3s var(--pi-ease); }
 .pi-faq-icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border: 1px solid var(--pi-line); border-radius: 50%; color: #9a9aa3; transition: transform .5s var(--pi-ease), background-color .3s, border-color .3s, color .3s; }
 .pi-faq details[open] summary > span:first-child { color: var(--pi-red); transform: translateX(8px); }
 .pi-faq details[open] .pi-faq-icon { transform: rotate(180deg); border-color: var(--pi-red); background: var(--pi-red); color: #fff; box-shadow: 0 8px 20px -8px rgb(227 30 36 / .6); }
-.pi-faq details > div { max-width: 720px; padding: 0 0 24px 8px; color: var(--pi-muted); }
+.pi-faq details > div { max-width: 720px; padding: 0 0 20px 8px; color: var(--pi-muted); }
 
-/* Final luminos */
-.pi-final-card { padding: 48px; border: 1px solid var(--pi-line); border-radius: 24px; background: #fff; }
-.pi-final-main { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 64px; align-items: end; padding-bottom: 40px; }
-.pi-final-text { color: var(--pi-muted); font-size: 1.125rem; line-height: 1.75rem; }
-.pi-final .pi-actions { margin-top: 24px; }
-.pi-contacts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 32px; padding-block: 24px; border-block: 1px solid var(--pi-line); font-style: normal; }
+/* Final: fotografie pe toată lățimea, apoi contactele pe alb */
+.pi-final-photo { position: relative; display: flex; align-items: center; min-height: 480px; padding-block: 80px; overflow: hidden; color: #fff; background: #12151c; isolation: isolate; }
+.pi-final-photo > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.pi-final-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(14 18 26 / .88) 0%, rgb(14 18 26 / .6) 50%, rgb(14 18 26 / .15) 100%); }
+.pi-final-in h2 { max-width: 720px; color: #fff; }
+.pi-final-text { margin-top: 16px; max-width: 560px; color: rgb(255 255 255 / .86); font-size: 1.125rem; line-height: 1.75rem; }
+.pi-final-info { padding-block: 32px 64px; }
+.pi-contacts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 32px; padding-bottom: 24px; border-bottom: 1px solid var(--pi-line); font-style: normal; }
 .pi-contacts a, .pi-contacts span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--pi-ink); text-decoration: none; overflow-wrap: anywhere; }
 .pi-contacts svg { color: var(--pi-red); }
 .pi-dir { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; padding-top: 32px; }
@@ -167,13 +170,15 @@
 /* Mișcare la trecerea cursorului */
 @media (hover: hover) {
   .pi-btn-red:hover { background: var(--pi-red-dark); transform: translateY(-2px); box-shadow: 0 16px 32px -16px rgb(227 30 36 / .7); }
+  .pi-docs-cta .pi-btn-red:hover { background: #fff; color: var(--pi-red-dark); }
   .pi-btn-line:hover { border-color: var(--pi-ink); transform: translateY(-2px); }
+  .pi-btn-ghost:hover { border-color: #fff; background: rgb(255 255 255 / .16); transform: translateY(-2px); }
   .pi-btn:hover svg { transform: translateX(4px); }
   .pi-subnav ul a:hover { background: var(--pi-red-soft); color: var(--pi-red); }
   .pi-card:hover, .pi-sheet > div:hover { transform: translateY(-6px); border-color: rgb(227 30 36 / .35); box-shadow: 0 24px 48px -28px rgb(43 42 41 / .35); }
-  .pi-card:hover .pi-tile img { transform: scale(1.1) rotate(-6deg); }
-  .pi-table tbody tr:hover { background: #fff8f8; }
-  .pi-cover-list li:hover, .pi-numbered li:hover { transform: translateX(8px); }
+  .pi-card:hover .pi-3d { transform: scale(1.08) rotate(-6deg); }
+  .pi-duo-card:hover .pi-duo-top .pi-3d { transform: scale(1.08) rotate(-6deg); }
+  .pi-duo-list li:hover { transform: translateX(8px); }
   .pi-faq details:not([open]) summary:hover > span:first-child { color: var(--pi-red); transform: translateX(8px); }
   .pi-faq details:not([open]) summary:hover .pi-faq-icon { border-color: var(--pi-red); color: var(--pi-red); }
   .pi-dir a:hover { color: var(--pi-red); }
@@ -181,40 +186,39 @@
 }
 
 @media (max-width: 1024px) {
-  .pi-cards { grid-template-columns: 1fr 1fr; }
+  .pi-cards, .pi-risks { grid-template-columns: 1fr 1fr; }
   .pi-landing h1 { font-size: 3rem; }
 }
 @media (max-width: 960px) {
-  .pi-hero-grid, .pi-split, .pi-final-main, .pi-cover-grid, .pi-dir, .pi-offer-card { grid-template-columns: 1fr; }
-  .pi-hero { padding-top: 112px; }
-  .pi-media img.pi-photo { aspect-ratio: 16 / 10; }
-  .pi-badge { left: 16px; bottom: 16px; }
-  .pi-split-aside { position: static; }
+  .pi-duo, .pi-docs, .pi-dir { grid-template-columns: 1fr; }
+  .pi-facts { grid-template-columns: 1fr; max-width: 420px; }
   .pi-contacts { grid-template-columns: 1fr; }
-  .pi-offer-card > div { padding: 16px 24px 24px; }
-  .pi-landing h2, .pi-tagline { font-size: 2.25rem; line-height: 2.5rem; }
+  .pi-tagline { font-size: 2.25rem; line-height: 2.5rem; }
 }
 @media (max-width: 640px) {
   .pi-section { padding-block: 48px; }
+  .pi-hero { min-height: 0; padding-top: 112px; }
+  .pi-hero::before { background: linear-gradient(0deg, rgb(14 18 26 / .92) 0%, rgb(14 18 26 / .78) 55%, rgb(14 18 26 / .45) 100%); }
   .pi-landing h1 { font-size: 2.25rem; line-height: 2.5rem; }
-  .pi-landing h2, .pi-tagline { font-size: 1.875rem; line-height: 2.25rem; }
+  .pi-landing h2 { font-size: 1.875rem; line-height: 2.25rem; }
+  .pi-tagline { font-size: 1.875rem; line-height: 2.25rem; }
+  .pi-lead { font-size: 1.125rem; }
   .pi-actions .pi-btn { width: 100%; }
-  .pi-facts { grid-template-columns: 1fr; gap: 16px; }
   .pi-subnav-cta { display: none; }
-  .pi-cards, .pi-sheet, .pi-docs ul { grid-template-columns: 1fr; }
-  .pi-cover-col, .pi-docs, .pi-final-card { padding: 24px; }
-  .pi-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .pi-table, .pi-table tbody, .pi-table tr, .pi-table tbody th, .pi-table td { display: block; width: 100%; }
-  .pi-table tbody tr { padding: 16px 24px; }
-  .pi-table tbody tr:first-child { border-top: 0; }
-  .pi-table tbody th, .pi-table td { padding: 0; }
-  .pi-table td { margin-top: 8px; }
-  .pi-table td::before { content: attr(data-label); display: block; color: var(--pi-red); font-family: var(--pi-head); font-size: .75rem; font-weight: 700; line-height: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+  .pi-cards, .pi-risks { grid-template-columns: 1fr; }
+  .pi-sheet { columns: 1; }
+  .pi-duo-card, .pi-docs > div, .pi-docs-cta { padding: 24px; }
+  .pi-final-photo { min-height: 0; padding-block: 64px; }
+  .pi-final-photo::before { background: rgb(14 18 26 / .78); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pi-js [data-reveal] { transform: none; transition: opacity .3s linear; }
   .pi-js .pi-tagline span { color: var(--pi-ink); transition: none; }
   .pi-js .pi-tagline span.pi-accent { color: var(--pi-red); }
-  .pi-landing :is(.pi-card, .pi-sheet > div, .pi-cover-list li, .pi-numbered li, .pi-btn, .pi-btn svg, .pi-tile img):hover { transform: none; }
+  .pi-landing :is(.pi-card, .pi-sheet > div, .pi-duo-list li, .pi-btn, .pi-btn svg, .pi-3d):hover { transform: none; }
+  .pi-card:hover .pi-3d, .pi-duo-card:hover .pi-duo-top .pi-3d { transform: none; }
 }
-@media (prefers-reduced-transparency: reduce) { .pi-subnav, .pi-badge { background: #fff; backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  .pi-subnav { background: #fff; backdrop-filter: none; }
+  .pi-facts > div, .pi-btn-ghost { background: rgb(14 18 26 / .85); backdrop-filter: none; }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronDown, Mail, MapPin, Phone, Plus } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Mail, MapPin, Phone, Plus, X } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { piLanding } from '../data/piLandingContent';
 import type { Language } from '../translations';
@@ -10,8 +10,9 @@ import './pi-landing.css';
 const img = '/images/articles';
 const hero = `${img}/moldova/pi-landing-laptop-2026.webp`;
 const basePath = '/servicii/asigurare-raspundere-profesionala';
-// Iconițe 3D „clay” de pe 3dicons.co, gratuite pentru uz comercial, fără atribuire.
+// Iconițe 3D de pe 3dicons.co (gratuite pentru uz comercial, fără atribuire), recolorate în roșul și bleumarinul ING Broker.
 const icon = (name: string) => `/images/icons3d/${name}.webp`;
+const factIcons = ['file-text', 'shield', 'folder'];
 const demandIcons = ['folder', 'map-pin', 'file-text', 'money'];
 const stepIcons = ['chat', 'notebook', 'zoom', 'tick'];
 
@@ -19,8 +20,8 @@ const stepIcons = ['chat', 'notebook', 'zoom', 'tick'];
 const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-ZĂÂÎȘȚА-ЯЁ„«“])/u);
 const Lines = ({ text }: { text: string }) => <>{sentences(text).map((s) => <span key={s} className="pi-line">{s}</span>)}</>;
 const Eyebrow = ({ children }: { children: string }) => <p className="pi-eyebrow">{children}</p>;
-const Tile = ({ name, small }: { name: string; small?: boolean }) => (
-  <span className={small ? 'pi-tile pi-tile-sm' : 'pi-tile'}><img src={icon(name)} width={small ? 36 : 48} height={small ? 36 : 48} alt="" loading="lazy" decoding="async" /></span>
+const Icon3d = ({ name, size = 72 }: { name: string; size?: number }) => (
+  <img className="pi-3d" src={icon(name)} width={size} height={size} alt="" loading="lazy" decoding="async" />
 );
 const Head = ({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: string }) => (
   <div className="pi-head">{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}<h2>{title}</h2>{intro && <p><Lines text={intro} /></p>}</div>
@@ -70,30 +71,28 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
     ],
   };
   const quote = (label: string) => <Link to="/contact" className="pi-btn pi-btn-red">{label} <ArrowRight size={18} aria-hidden="true" /></Link>;
-  const phone = <a href="tel:+37369526003" className="pi-btn pi-btn-line"><Phone size={17} aria-hidden="true" /> +373 69 526 003</a>;
+  const phone = (cls = 'pi-btn-line') => <a href="tel:+37369526003" className={`pi-btn ${cls}`}><Phone size={17} aria-hidden="true" /> +373 69 526 003</a>;
 
   return (
     <main ref={root} className="pi-landing" lang={lang}>
       <SEO title={c.seo.title} description={c.seo.description} lang={lang} keywords={c.seo.keywords} schema={schema} image={`https://www.ingbroker.md${hero}`} />
 
-      <header className="pi-hero pi-wrap">
-        <div className="pi-hero-grid">
-          <div>
-            <Eyebrow>{c.hero.eyebrow}</Eyebrow>
-            <h1>{c.hero.title}</h1>
-            <p className="pi-lead"><Lines text={c.hero.lead} /></p>
-            <div className="pi-actions">{quote(c.hero.cta)}{phone}</div>
-            <dl className="pi-facts">
-              {c.hero.facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
-            </dl>
-          </div>
-          <figure className="pi-media">
-            <picture>
-              <source media="(max-width: 960px)" srcSet={`${img}/responsive/pi-landing-laptop-2026-1280.webp`} width={1280} height={960} />
-              <img className="pi-photo" src={`${img}/responsive/pi-landing-laptop-2026-720.webp`} width={720} height={900} alt={c.hero.imageAlt} fetchPriority="high" decoding="async" />
-            </picture>
-            <figcaption className="pi-badge"><Tile name="shield" small /><span>Tech E&amp;O<small>Professional Indemnity</small></span></figcaption>
-          </figure>
+      <header className="pi-hero">
+        <picture className="pi-hero-bg">
+          <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-landing-laptop-2026-720.webp`} width={720} height={900} />
+          <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-landing-laptop-2026-1280.webp`} width={1280} height={960} />
+          <img src={hero} width={1920} height={960} alt={c.hero.imageAlt} fetchPriority="high" decoding="async" />
+        </picture>
+        <div className="pi-wrap pi-hero-in">
+          <Eyebrow>{c.hero.eyebrow}</Eyebrow>
+          <h1>{c.hero.title}</h1>
+          <p className="pi-lead">{c.hero.lead}</p>
+          <div className="pi-actions">{quote(c.hero.cta)}{phone('pi-btn-ghost')}</div>
+          <dl className="pi-facts">
+            {c.hero.facts.map((fact, i) => (
+              <div key={fact.label}><Icon3d name={factIcons[i]} size={48} /><span><dt>{fact.label}</dt><dd>{fact.value}</dd></span></div>
+            ))}
+          </dl>
         </div>
       </header>
 
@@ -104,104 +103,95 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
         </div>
       </nav>
 
-      <section id="cerere" className="pi-section pi-band">
+      <section id="cerere" className="pi-section pi-wrap" data-reveal>
+        <Head eyebrow={c.demand.eyebrow} title={c.demand.title} intro={c.demand.intro} />
+        <ul className="pi-cards">
+          {c.demand.rows.map((row, i) => <li key={row.who} className="pi-card"><Icon3d name={demandIcons[i]} /><span className="pi-title">{row.who}</span><p>{row.rule}</p></li>)}
+        </ul>
+      </section>
+
+      <section id="acoperiri" className="pi-section pi-band">
         <div className="pi-wrap" data-reveal>
-          <Head eyebrow={c.demand.eyebrow} title={c.demand.title} intro={c.demand.intro} />
-          <ul className="pi-cards">
-            {c.demand.rows.map((row, i) => <li key={row.who} className="pi-card"><Tile name={demandIcons[i]} /><span className="pi-title">{row.who}</span><p>{row.rule}</p></li>)}
-          </ul>
+          <div className="pi-duo">
+            <article className="pi-duo-card pi-duo-yes">
+              <div className="pi-duo-top"><Icon3d name="shield" size={64} /><div><Eyebrow>{c.coverage.eyebrow}</Eyebrow><h2>{c.coverage.title}</h2></div></div>
+              <ul className="pi-duo-list">
+                {c.coverage.core.map((item) => <li key={item.title}><Check size={20} aria-hidden="true" /><div><strong>{item.title}</strong><p><Lines text={item.text} /></p></div></li>)}
+              </ul>
+              <h3 className="pi-duo-sub"><Icon3d name="key" size={40} />{c.coverage.optionsTitle}</h3>
+              <ul className="pi-duo-list">
+                {c.coverage.options.map((item) => <li key={item.title}><Plus size={20} aria-hidden="true" /><div><strong>{item.title}</strong><p><Lines text={item.text} /></p></div></li>)}
+              </ul>
+            </article>
+            <article id="excluderi" className="pi-duo-card pi-duo-no">
+              <div className="pi-duo-top"><Icon3d name="lock" size={64} /><div><Eyebrow>{c.exclusions.eyebrow}</Eyebrow><h2>{c.exclusions.title}</h2></div></div>
+              <ul className="pi-duo-list">
+                {c.exclusions.items.map((item, i) => <li key={item}><X size={20} aria-hidden="true" /><div><strong>{c.exclusions.labels[i]}</strong><p>{item}</p></div></li>)}
+              </ul>
+              <p className="pi-duo-note">
+                {c.exclusions.intro}{' '}
+                {cyber.slice(0, -1).join(' ')} {cyber[cyber.length - 1]}<Link to="/servicii/asigurare-cyber-moldova">{c.exclusions.cyberLink}</Link>.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="riscuri" className="pi-section pi-wrap" data-reveal>
         <Head eyebrow={c.risks.eyebrow} title={c.risks.title} intro={c.risks.intro} />
-        <div className="pi-table-card">
-          <table className="pi-table">
-            <thead><tr>{c.risks.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
-            <tbody>
-              {c.risks.rows.map((row) => (
-                <tr key={row[0]}>
-                  <th scope="row">{row[0]}</th>
-                  {row.slice(1).map((cell, i) => <td key={cell} data-label={c.risks.head[i + 1]}>{cell}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <ul className="pi-risks">
+          {c.risks.rows.map(([who, what, claim], i) => (
+            <li key={who} className="pi-card">
+              <span className="pi-step">{String(i + 1).padStart(2, '0')}</span>
+              <span className="pi-title">{who}</span>
+              <dl>
+                <div><dt>{c.risks.head[1]}</dt><dd>{what}</dd></div>
+                <div><dt>{c.risks.head[2]}</dt><dd>{claim}</dd></div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="pi-section pi-band pi-tag-section" aria-label={c.tagline.eyebrow}>
+        <div className="pi-wrap">
+          <Eyebrow>{c.tagline.eyebrow}</Eyebrow>
+          <p className="pi-tagline">
+            {c.tagline.accent.split(' ').map((w, i) => <span key={`a${i}`} className="pi-accent">{w} </span>)}
+            {c.tagline.text.split(' ').map((w, i) => <span key={`t${i}`}>{w} </span>)}
+          </p>
         </div>
       </section>
 
-      <section className="pi-section pi-wrap" aria-label={c.tagline.eyebrow}>
-        <Eyebrow>{c.tagline.eyebrow}</Eyebrow>
-        <p className="pi-tagline">
-          {c.tagline.accent.split(' ').map((w, i) => <span key={`a${i}`} className="pi-accent">{w} </span>)}
-          {c.tagline.text.split(' ').map((w, i) => <span key={`t${i}`}>{w} </span>)}
-        </p>
+      <section id="conditii" className="pi-section pi-wrap" data-reveal>
+        <Head eyebrow={c.terms.eyebrow} title={c.terms.title} />
+        <dl className="pi-sheet">
+          {c.terms.rows.map((row, i) => <div key={row.label}><dt><span>{String(i + 1).padStart(2, '0')}</span>{row.label}</dt><dd><Lines text={row.text} /></dd></div>)}
+        </dl>
       </section>
 
-      <section id="acoperiri" className="pi-section pi-band">
+      <section id="oferta" className="pi-section pi-band">
         <div className="pi-wrap" data-reveal>
-          <Head eyebrow={c.coverage.eyebrow} title={c.coverage.title} />
-          <div className="pi-cover-grid">
-            <div className="pi-cover-col">
-              <div className="pi-cover-top"><Tile name="shield" /><h3>{c.coverage.coreTitle}</h3></div>
-              <ul className="pi-cover-list">
-                {c.coverage.core.map((item) => <li key={item.title}><Check size={20} aria-hidden="true" /><div><strong>{item.title}</strong><p><Lines text={item.text} /></p></div></li>)}
-              </ul>
-            </div>
-            <div className="pi-cover-col">
-              <div className="pi-cover-top"><Tile name="key" /><h3>{c.coverage.optionsTitle}</h3></div>
-              <ul className="pi-cover-list">
-                {c.coverage.options.map((item) => <li key={item.title}><Plus size={20} aria-hidden="true" /><div><strong>{item.title}</strong><p><Lines text={item.text} /></p></div></li>)}
-              </ul>
-            </div>
-          </div>
-          <aside className="pi-offer-card" aria-label={c.midCta.title}>
-            <img src={`${img}/responsive/pi-landing-lampa-2026-800.webp`} width={800} height={600} alt="" loading="lazy" decoding="async" />
+          <Head eyebrow={c.offer.eyebrow} title={c.offer.title} />
+          <ol className="pi-cards">
+            {c.offer.steps.map((step, i) => <li key={step.title} className="pi-card"><Icon3d name={stepIcons[i]} /><span className="pi-step">{String(i + 1).padStart(2, '0')}</span><span className="pi-title">{step.title}</span><p><Lines text={step.text} /></p></li>)}
+          </ol>
+          <div className="pi-docs">
             <div>
+              <h3>{c.offer.docsTitle}</h3>
+              <ul>{c.offer.docs.map((doc) => <li key={doc}><Check size={18} aria-hidden="true" />{doc}</li>)}</ul>
+              <p className="pi-note"><Lines text={c.offer.note} /></p>
+            </div>
+            <aside className="pi-docs-cta" aria-label={c.midCta.title}>
               <p className="pi-title">{c.midCta.title}</p>
               <p><Lines text={c.midCta.text} /></p>
               <div className="pi-actions">{quote(c.midCta.cta)}</div>
-            </div>
-          </aside>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section id="excluderi" className="pi-section pi-wrap pi-split" data-reveal>
-        <div className="pi-split-aside">
-          <Tile name="lock" />
-          <Eyebrow>{c.exclusions.eyebrow}</Eyebrow>
-          <h2>{c.exclusions.title}</h2>
-          <p><Lines text={c.exclusions.intro} /></p>
-          <p className="pi-note-link">
-            {cyber.slice(0, -1).map((s) => <span key={s} className="pi-line">{s}</span>)}
-            <span className="pi-line">{cyber[cyber.length - 1]}<Link to="/servicii/asigurare-cyber-moldova">{c.exclusions.cyberLink}</Link>.</span>
-          </p>
-        </div>
-        <ol className="pi-numbered">{c.exclusions.items.map((item) => <li key={item}>{item}</li>)}</ol>
-      </section>
-
-      <section id="conditii" className="pi-section pi-band">
-        <div className="pi-wrap" data-reveal>
-          <Head eyebrow={c.terms.eyebrow} title={c.terms.title} />
-          <dl className="pi-sheet">
-            {c.terms.rows.map((row) => <div key={row.label}><dt>{row.label}</dt><dd><Lines text={row.text} /></dd></div>)}
-          </dl>
-        </div>
-      </section>
-
-      <section id="oferta" className="pi-section pi-wrap" data-reveal>
-        <Head eyebrow={c.offer.eyebrow} title={c.offer.title} />
-        <ol className="pi-cards">
-          {c.offer.steps.map((step, i) => <li key={step.title} className="pi-card"><Tile name={stepIcons[i]} /><span className="pi-step">{String(i + 1).padStart(2, '0')}</span><span className="pi-title">{step.title}</span><p><Lines text={step.text} /></p></li>)}
-        </ol>
-        <div className="pi-docs">
-          <h3>{c.offer.docsTitle}</h3>
-          <ul>{c.offer.docs.map((doc) => <li key={doc}><Check size={18} aria-hidden="true" />{doc}</li>)}</ul>
-          <p className="pi-note"><Lines text={c.offer.note} /></p>
-        </div>
-      </section>
-
-      <section id="intrebari" className="pi-section pi-band pi-faq">
+      <section id="intrebari" className="pi-section pi-faq">
         <div className="pi-wrap" data-reveal>
           <Head title={c.faq.title} />
           <div className="pi-faq-list">
@@ -215,15 +205,16 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
         </div>
       </section>
 
-      <section className="pi-section pi-wrap pi-final" aria-labelledby="pi-final-title">
-        <div className="pi-final-card" data-reveal>
-          <div className="pi-final-main">
+      <section className="pi-final" aria-labelledby="pi-final-title">
+        <div className="pi-final-photo">
+          <img src={`${img}/moldova/pi-landing-lampa-2026.webp`} width={1600} height={800} alt="" loading="lazy" decoding="async" />
+          <div className="pi-wrap pi-final-in" data-reveal>
             <h2 id="pi-final-title">{c.final.title}</h2>
-            <div>
-              <p className="pi-final-text"><Lines text={c.final.text} /></p>
-              <div className="pi-actions">{quote(c.final.cta)}{phone}</div>
-            </div>
+            <p className="pi-final-text"><Lines text={c.final.text} /></p>
+            <div className="pi-actions">{quote(c.final.cta)}{phone('pi-btn-ghost')}</div>
           </div>
+        </div>
+        <div className="pi-wrap pi-final-info">
           <address className="pi-contacts">
             <a href="tel:+37379526003"><Phone size={17} aria-hidden="true" /> +373 79 526 003</a>
             <a href="mailto:andrei.moraru@ingbroker.md"><Mail size={17} aria-hidden="true" /> andrei.moraru@ingbroker.md</a>
