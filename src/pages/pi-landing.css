@@ -88,7 +88,7 @@
 .pi-duo-list strong { font-family: var(--pi-head); font-weight: 600; }
 .pi-duo-list p { margin-top: 4px; color: var(--pi-muted); font-size: .875rem; line-height: 1.25rem; }
 .pi-duo-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--pi-line); color: var(--pi-muted); font-size: .875rem; line-height: 1.25rem; }
-.pi-duo-note a { color: var(--pi-red); font-weight: 700; }
+.pi-duo-note a { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--pi-red-dark); font-weight: 700; }
 .pi-duo-sub { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-block: 16px 12px; border-top: 1px solid var(--pi-line); }
 
 /* Riscuri: șase carduri scurte */
@@ -109,6 +109,7 @@
 /* Condiții de verificat */
 /* Coloane de tip zidărie: cardurile inegale nu lasă goluri */
 .pi-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pi-sheet > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pi-sheet > div { padding: 24px; border: 1px solid var(--pi-line); border-radius: 16px; background: #fff; transition: transform .5s var(--pi-ease), box-shadow .5s var(--pi-ease), border-color .3s var(--pi-ease); }
 .pi-sheet dt { font-family: var(--pi-head); font-size: 1.125rem; font-weight: 600; line-height: 1.75rem; }
 .pi-sheet dd { margin-top: 8px; color: var(--pi-muted); }
@@ -193,8 +194,9 @@
   .pi-tagline { font-size: 1.875rem; line-height: 2.25rem; }
   .pi-lead { font-size: 1.125rem; }
   .pi-actions .pi-btn { width: 100%; }
-  /* Butonul de ofertă rămâne în bara fixă și pe telefon, ca cererea să fie la un gest distanță. */
-  .pi-subnav-cta { flex: none; padding-inline: 12px; }
+  /* Pe telefon bara fixă păstrează doar butonul de ofertă, pe toată lățimea: cererea rămâne la un gest distanță. */
+  .pi-subnav ul { display: none; }
+  .pi-subnav-cta { flex: 1; min-height: 44px; }
   .pi-cards, .pi-risks { grid-template-columns: 1fr; }
   .pi-sheet { grid-template-columns: 1fr; }
   .pi-duo-card, .pi-docs > div, .pi-docs-cta { padding: 24px; }
