@@ -18,7 +18,7 @@ for(const lang of ['ro','ru','en'] as const){
 const page=readFileSync('src/pages/CyberInsurancePage.tsx','utf8');
 assert.equal((page.match(/<CyberQuoteForm /g)||[]).length,1);
 assert.ok(!page.includes('<footer'), 'The page contact strip must not add a second site footer');
-assert.ok(page.includes('cyber-contact-strip'));
+assert.ok(!page.includes('cyber-contact-strip'));
 assert.ok(page.includes('className="cyber-faq__question"'));
 for(const lang of ['ro','ru','en']){
  const file=`dist/_pages/${lang}/servicii/asigurare-cyber-moldova.html`,html=readFileSync(file,'utf8');

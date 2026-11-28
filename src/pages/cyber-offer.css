@@ -48,7 +48,6 @@
 .cyber-page .cyber-faq__icon{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex-shrink:0;border:1px solid #94a3b8;border-radius:50%;color:#475569;transition:transform .18s}
 .cyber-page .cyber-faq__question[aria-expanded=true] .cyber-faq__icon{transform:rotate(180deg);background:var(--cyber-red);border-color:var(--cyber-red);color:#fff}
 .cyber-page .cyber-faq__answer{padding:0 40px 16px 0;font-size:14px;line-height:1.75;color:var(--cyber-muted)}
-.cyber-page .cyber-contact-strip a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.cyber-page .cyber-quote__layout{gap:36px}.cyber-page .cyber-quote__fields{grid-template-columns:1fr;gap:0}}
 @media(max-width:640px){.cyber-page .cyber-quote{padding:48px 24px}.cyber-page .cyber-quote__layout{grid-template-columns:1fr;gap:30px}.cyber-page .cyber-quote__form{padding:24px 20px}.cyber-page .cyber-quote__intro h2{font-size:34px}.cyber-page .cyber-quote__phone{width:100%;margin-top:22px}.cyber-page .cyber-action{gap:10px;padding:14px 20px}.cyber-page .cyber-faq{padding:48px 24px}.cyber-page .cyber-faq__question{gap:12px}.cyber-page .cyber-faq__answer{padding-right:0}}
 @media(prefers-reduced-motion:reduce){.cyber-page .cyber-action,.cyber-page .cyber-action__label:after,.cyber-page .cyber-faq__icon{transition:none}}
