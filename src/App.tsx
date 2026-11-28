@@ -187,7 +187,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname);
+  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate', '/servicii/asigurare-raspundere-profesionala'].includes(location.pathname);
 
   const articleSlug = location.pathname.startsWith('/news/') ? location.pathname.slice(6) : null;
   const romanianOnlyCommercial = ['/oferte/flote-auto', '/business/transport-logistica', '/servicii/asigurari-constructii-car-ear', '/servicii/asigurari-corporative-moldova'].includes(location.pathname);
