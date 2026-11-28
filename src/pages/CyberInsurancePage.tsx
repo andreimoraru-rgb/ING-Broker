@@ -12,8 +12,6 @@ import {
   Globe,
   ChevronDown,
   Phone,
-  Mail,
-  MapPin,
   ArrowLeft,
   Eye,
   Wifi
@@ -352,25 +350,6 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       {/* CTA */}
       <CyberQuoteForm lang={lang} title={c.ctaTitle} description={c.ctaDesc} />
 
-      {/* Footer info */}
-      <div className="cyber-contact-strip py-12 bg-slate-900 border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-12 text-white/70 text-xs">
-            <div className="flex items-center gap-3">
-              <MapPin size={18} className="text-primary" />
-              9, str. Pan Halippa, Chișinău, R. Moldova
-            </div>
-            <div className="flex items-center gap-3">
-              <Mail size={18} className="text-primary" />
-              andrei.moraru@ingbroker.md
-            </div>
-            <div className="flex items-center gap-3">
-              <Phone size={18} className="text-primary" />
-              <a href="tel:+37369526003">+37369526003</a>
-            </div>
-          </div>
-        </div>
-      </div>
     </main>
   );
 };
