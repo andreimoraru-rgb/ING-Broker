@@ -668,15 +668,9 @@ const MethodologySection = ({ lang }: { lang: Language }) => {
   if (!t) return null;
 
   return (
-    <section className="py-40 bg-secondary relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-5">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white to-transparent" />
-      </div>
-
+    <section className="py-20 bg-stone-100 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-24 items-end mb-32">
+        <div className="grid lg:grid-cols-12 gap-12 items-end mb-12">
           <div className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -693,7 +687,7 @@ const MethodologySection = ({ lang }: { lang: Language }) => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-5xl md:text-7xl font-heading font-bold text-white tracking-tighter leading-[0.85] cursor-default"
+              className="text-5xl md:text-[56px] font-heading font-bold text-secondary tracking-tighter leading-[0.85] cursor-default"
             >
               {t.title} <br />
               <span className="text-primary italic font-serif normal-case">{t.titleItalic}</span>
@@ -705,30 +699,30 @@ const MethodologySection = ({ lang }: { lang: Language }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="text-xl md:text-2xl text-white/40 font-display font-light leading-relaxed"
+              className="text-xl md:text-2xl text-stone-600 font-display font-light leading-relaxed"
             >
               {t.subtitle}
             </motion.p>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-px bg-white/10">
+        <div className="grid md:grid-cols-3 gap-px bg-stone-200">
           {t.steps.map((step, i) => (
-            <motion.div 
+            <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-secondary p-16 group hover:bg-white/5 transition-colors duration-500"
+              className="bg-white p-8 md:p-10"
             >
-              <div className="text-6xl font-heading font-bold text-white/5 mb-12 group-hover:text-primary/20 transition-colors duration-500">
+              <div className="text-4xl font-heading font-bold text-primary mb-5">
                 {step.number}
               </div>
-              <h3 className="text-3xl font-bold text-white mb-6 tracking-tight group-hover:text-primary transition-colors duration-300">
+              <h3 className="text-2xl font-bold text-secondary mb-3 tracking-tight">
                 {step.title}
               </h3>
-              <p className="text-white/40 font-display font-light leading-relaxed text-lg">
+              <p className="text-stone-600 font-display font-light leading-relaxed text-[17px]">
                 {step.desc}
               </p>
             </motion.div>
