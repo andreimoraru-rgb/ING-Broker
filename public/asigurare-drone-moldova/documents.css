@@ -109,3 +109,35 @@ button,summary,input[type="button"],input[type="submit"],input[type="reset"],.bu
 
 /* Keep the long Russian statement heading within the mobile grid. */
 @media(max-width:700px){html[lang="ru"] .statement .split{grid-template-columns:minmax(0,1fr)}html[lang="ru"] .statement h2{font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere}}
+
+/* Photo framing: show the complete composition instead of cutting away the subject. */
+.risk-stage{background:#041626}
+.risk-stage>img{object-fit:contain;object-position:right center}
+.risk-overlay{background:linear-gradient(90deg,#041626fa 0%,#041626f0 26%,#041626b0 42%,#04162640 70%,#04162618 100%)}
+.selector-result>img{object-fit:contain;object-position:center;background:#f4f6f8;align-self:center;height:auto;aspect-ratio:1672/941;max-height:480px}
+.business-image{width:min(100%,960px);margin-inline:auto}
+.business-image>img{width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;object-position:center}
+.business-image:hover>img{transform:none}
+@media(max-width:700px){
+ .hero-image img{object-fit:contain;object-position:center top}
+ .risk-stage{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+ .risk-stage>img{position:relative;inset:auto;z-index:0;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;object-position:center}
+ .risk-overlay{display:none}
+ .risk-copy.wrap{width:calc(100% - 40px);padding-block:28px 34px}
+ .selector-result>img{height:auto;max-height:none}
+ .business-image>img{height:auto}
+}
+/* Equal-width, balanced drone type labels. Informational labels retain hover/touch feedback. */
+.type-tags{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:stretch}
+.type-tags>span{grid-column:span 2;min-width:0;min-height:52px;justify-content:center;text-align:center;line-height:1.35;white-space:normal;overflow-wrap:anywhere;padding:10px 9px;border-radius:3px}
+.type-tags>span:nth-last-child(2){grid-column:2/span 2}
+.type-tags>span:last-child{grid-column:4/span 2}
+@media(max-width:1000px){
+ .type-tags{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .type-tags>span:nth-last-child(2){grid-column:span 2}
+ .type-tags>span:last-child{grid-column:2/span 2}
+}
+@media(max-width:380px){
+ .type-tags{grid-template-columns:1fr}
+ .type-tags>span,.type-tags>span:nth-last-child(2),.type-tags>span:last-child{grid-column:1;min-height:44px}
+}
