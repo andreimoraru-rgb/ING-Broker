@@ -121,7 +121,7 @@ body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization 
  body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization .source-links a,.price-highlights a,.drone-contact .contact-card,.drone-footer-social a,.drone-contact .btn.secondary,.hero .text-link.light,.final-cta .text-link.light,.why .text-link):hover{transform:translateY(-2px)}
 }
 body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization .source-links a,.price-highlights a,.drone-contact .contact-card,.drone-footer-social a,.drone-contact .btn.secondary,.hero .text-link.light,.final-cta .text-link.light,.why .text-link):focus-visible{outline:2px solid #e31e24;outline-offset:3px}
-body :is(.choice,.risk-tabs button)[aria-pressed="true"]{background:#fff4f4;border-color:#e31e24;color:#141414;box-shadow:none}
+body :is(.selector-buttons .choice,.risk-tabs button.active)[aria-pressed="true"]{background:#fff4f4;border-color:#e31e24;color:#141414;box-shadow:none}
 body .risk-tabs button::after{display:none}
 .risk-tabs{gap:8px}
 body .text-link{padding:14px 20px;justify-content:center;text-align:center}
@@ -134,3 +134,5 @@ body .coverage-columns summary:is(:hover,:focus-visible){background:#fff;border-
 
 body a.text-link:not(.light):not(.why .text-link):not(.authorization .text-link){border:1px solid var(--control-border)}
 body a.text-link:not(.light):not(.why .text-link):not(.authorization .text-link):is(:hover,:focus-visible){border-color:var(--control-hover-border);color:var(--control-ink)}
+
+body :is(.selector-buttons .choice,.risk-tabs button.active)[aria-pressed="true"]:is(:hover,:focus-visible){background:#fff4f4;border-color:#e31e24;color:#141414}
