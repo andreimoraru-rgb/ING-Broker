@@ -79,3 +79,6 @@ main .button,main .text-link{font-size:15px;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.drone-contact .btn,.drone-contact .contact-card,.drone-footer-social a{transition:none;transform:none!important}}
 
 .drone-footer-social a:nth-child(1):hover{color:#229ed9;border-color:#229ed9}.drone-footer-social a:nth-child(2):hover{color:#25d366;border-color:#25d366}.drone-footer-social a:nth-child(3):hover{color:#0a66c2;border-color:#0a66c2}.drone-footer-social a:nth-child(4):hover{color:#e4405f;border-color:#e4405f}
+
+/* Preserve small-screen breathing room and the reference's understated disclaimer. */
+.drone-contact{scroll-margin-top:96px}.drone-contact>.wrap{width:100%}.drone-contact .broking-note p{font:inherit;color:inherit;line-height:inherit}.drone-site-footer>.wrap{width:100%}@media(max-width:700px){.drone-contact .contact-value{font-size:17px}.drone-contact .contact-card{padding:16px 14px}}
