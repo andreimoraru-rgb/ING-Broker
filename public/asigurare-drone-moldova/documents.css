@@ -103,3 +103,6 @@ main .button,main .text-link{font-size:15px;letter-spacing:0}
 
 /* Keep natural word separation and the original two-line desktop selector labels. */
 @media(min-width:701px){.choice strong br{display:initial}}@media(max-width:700px){.choice strong br{display:none}}
+
+/* Uniform 5% corner rounding for all actionable controls in RO/RU/EN. */
+button,summary,input[type="button"],input[type="submit"],input[type="reset"],.button,.button:not(.mobile-sticky),.btn,.header-cta,.header nav a,.language-switch a,.offers-back,.hero .text-link.light,.final-cta .text-link.light,.why .text-link,.authorization .source-links a,.authorization .text-link,.price-highlights a,.choice,.risk-tabs button,.drone-contact .btn,.drone-contact .contact-card,.drone-footer-social a,.faq details,.faq summary,.coverage-columns summary{border-radius:5%}
