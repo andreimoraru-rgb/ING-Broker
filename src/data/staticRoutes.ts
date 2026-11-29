@@ -36,6 +36,9 @@ export const romanianRouteRedirects: Record<string, string> = {
 
 export const canonicalCommercialRoutes = ['/oferte/flote-auto', '/saloane-auto'];
 
+// Paginile de produs /business/* au dicționare RU și EN complete, deci primesc HTML inițial și în aceste limbi.
+export const localeBusinessRoutes = additionalRoRenderedRoutes.filter(path => path.startsWith('/business/'));
+
 export function renderedRoutesFor(lang: string) {
-  return lang === 'ro' ? [...renderedRoutes, ...additionalRoRenderedRoutes] : renderedRoutes;
+  return lang === 'ro' ? [...renderedRoutes, ...additionalRoRenderedRoutes] : [...renderedRoutes, ...localeBusinessRoutes];
 }
