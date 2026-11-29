@@ -110,16 +110,22 @@ export const translations = {
       cta: 'Vezi toate articolele',
       articles: [
         {
-          title: 'RCA pentru șoferi tineri: riscuri financiare și costuri ascunse în Moldova',
-          desc: 'Află totul despre provocările și costurile asigurării auto pentru tinerii șoferi din Republica Moldova.',
+          title: 'Prima mașină: RCA și bugetul unui șofer tânăr',
+          desc: 'Prima poliță RCA, actele necesare și cum verifici calculul pentru un șofer tânăr din Moldova.',
           link: '/news/rca-pentru-soferi-tineri-riscuri-financiare-si-costuri-ascunse-in-moldova',
-          image: 'https://images.unsplash.com/photo-1517672651691-24622a91b550?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-sofer-tanar-search-corner-20261109.webp'
         },
         {
-          title: 'Cum se determină prețul unei asigurări RCA? Ghid pentru un preț RCA accesibil',
+          title: 'Prețul RCA în Moldova: cum verifici calculul și oferta',
           desc: "Vezi ce date influențează calculul RCA și cum verifici prețul și condițiile unei propuneri.",
           link: '/news/cum-se-determin%C4%83-pre%C8%9Bul-unei-asigur%C4%83ri-rca-ghid-pentru-un-pre%C8%9B-rca-accesibil',
-          image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-calcul-search-corner-20261109.webp'
+        },
+        {
+          title: 'Carte Verde: verificări înainte de plecare',
+          desc: 'Ce verifici înainte să pleci cu mașina peste hotare: țările, perioada și documentele.',
+          link: '/news/asigurare-carte-verde',
+          image: '/images/articles/moldova/carte-verde-mobility-20261112-corner.webp'
         }
       ]
     },
@@ -609,13 +615,19 @@ export const translations = {
           title: 'ОСАГО для молодых водителей: финансовые риски и скрытые расходы в Молдове',
           desc: 'Узнайте все о проблемах и стоимости автострахования для молодых водителей в Республике Молдова.',
           link: '/news/rca-pentru-soferi-tineri-riscuri-financiare-si-costuri-ascunse-in-moldova',
-          image: 'https://images.unsplash.com/photo-1517672651691-24622a91b550?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-sofer-tanar-search-corner-20261109.webp'
         },
         {
           title: 'Как определяется цена страховки ОСАГО? Руководство по доступной цене ОСАГО',
           desc: "Узнайте, какие данные влияют на расчет RCA и как проверить цену и условия предложения.",
           link: '/news/cum-se-determin%C4%83-pre%C8%9Bul-unei-asigur%C4%83ri-rca-ghid-pentru-un-pre%C8%9B-rca-accesibil',
-          image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-calcul-search-corner-20261109.webp'
+        },
+        {
+          title: 'Зеленая карта: проверки перед поездкой',
+          desc: 'Что проверить перед поездкой на автомобиле за границу: страны, период и документы.',
+          link: '/ru/news/asigurare-carte-verde',
+          image: '/images/articles/moldova/carte-verde-mobility-20261112-corner.webp'
         }
       ]
     },
@@ -1003,13 +1015,19 @@ export const translations = {
           title: 'RCA for young drivers: financial risks and hidden costs in Moldova',
           desc: 'Learn all about the challenges and costs of car insurance for young drivers in the Republic of Moldova.',
           link: '/news/rca-pentru-soferi-tineri-riscuri-financiare-si-costuri-ascunse-in-moldova',
-          image: 'https://images.unsplash.com/photo-1517672651691-24622a91b550?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-sofer-tanar-search-corner-20261109.webp'
         },
         {
           title: 'How is the price of RCA insurance determined? Guide for an affordable RCA price',
           desc: "See which details affect an RCA calculation and how to check the price and conditions of a proposal.",
           link: '/news/cum-se-determin%C4%83-pre%C8%9Bul-unei-asigur%C4%83ri-rca-ghid-pentru-un-pre%C8%9B-rca-accesibil',
-          image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-calcul-search-corner-20261109.webp'
+        },
+        {
+          title: 'Green Card insurance: checks before travelling',
+          desc: 'What to check before driving abroad: the countries, the period and the documents.',
+          link: '/en/news/asigurare-carte-verde',
+          image: '/images/articles/moldova/carte-verde-mobility-20261112-corner.webp'
         }
       ]
     },
