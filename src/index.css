@@ -40,3 +40,12 @@
     @apply border-r border-b border-dashboard-line p-8 transition-all duration-300;
   }
 }
+
+/* Brand link standard: no decorative underlines; preserve accessible focus. */
+a:any-link { text-decoration-line: none !important; }
+a:any-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.article-reading a:not(.uas-drone-cta):not([class*="bg-"]):not([class*="btn"]):not([class*="button"]), .editorial-body a:not([class*="btn"]):not([class*="button"]) { color: #b5161b; font-weight: 600; transition: color .2s ease; }
+.article-reading a:not(.uas-drone-cta):not([class*="bg-"]):not([class*="btn"]):not([class*="button"]):hover, .editorial-body a:not([class*="btn"]):not([class*="button"]):hover { color: #141414; }
+
+.editorial-read { border-bottom: 0; color: #b5161b; transition: color .2s ease; }
+.editorial-read:hover { color: #141414; }
