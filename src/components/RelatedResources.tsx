@@ -13,7 +13,7 @@ export function RelatedResources({ lang, topic }: { lang: Language; topic: Resou
       <ul className="space-y-3 text-base leading-relaxed">
         {links.map(link => (
           <li key={link.path}>
-            <a href={link.path} className="text-primary underline underline-offset-4 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4">{link.label}</a>
+            <a href={link.path} className="text-primary-dark font-semibold no-underline transition-colors hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4">{link.label}</a>
           </li>
         ))}
       </ul>
