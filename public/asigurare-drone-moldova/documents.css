@@ -104,35 +104,8 @@ main .button,main .text-link{font-size:15px;letter-spacing:0}
 /* Keep natural word separation and the original two-line desktop selector labels. */
 @media(min-width:701px){.choice strong br{display:initial}}@media(max-width:700px){.choice strong br{display:none}}
 
+/* Uniform 5% corner rounding for all actionable controls in RO/RU/EN. */
+button,summary,input[type="button"],input[type="submit"],input[type="reset"],.button,.button:not(.mobile-sticky),.btn,.header-cta,.header nav a,.language-switch a,.offers-back,.hero .text-link.light,.final-cta .text-link.light,.why .text-link,.authorization .source-links a,.authorization .text-link,.price-highlights a,.choice,.risk-tabs button,.drone-contact .btn,.drone-contact .contact-card,.drone-footer-social a,.faq details,.faq summary,.coverage-columns summary{border-radius:5%}
 
 /* Keep the long Russian statement heading within the mobile grid. */
 @media(max-width:700px){html[lang="ru"] .statement .split{grid-template-columns:minmax(0,1fr)}html[lang="ru"] .statement h2{font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere}}
-
-/* Shared card-button design: matches the approved Professional Indemnity contact card. */
-:root{--control-radius:11px;--control-bg:#f7f8fa;--control-border:#e9edf0;--control-hover-border:#e31e2455;--control-ink:#141414}
-body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization .source-links a,.price-highlights a,.drone-contact .contact-card,.drone-footer-social a,.drone-contact .btn.secondary,.hero .text-link.light,.final-cta .text-link.light,.why .text-link){
-  border-radius:var(--control-radius);border:1px solid var(--control-border);background:var(--control-bg);color:var(--control-ink);box-shadow:none;text-decoration:none;transition:border-color .2s,background .2s,transform .2s,color .2s;
-}
-body :is(.button.red,.drone-contact .btn:not(.secondary),.header-cta){color:#b5161b;font-weight:800}
-body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization .source-links a,.price-highlights a,.drone-contact .contact-card,.drone-footer-social a,.drone-contact .btn.secondary,.hero .text-link.light,.final-cta .text-link.light,.why .text-link):is(:hover,:focus-visible){
-  border-color:var(--control-hover-border);background:#fff;color:var(--control-ink);box-shadow:none;text-decoration:none;
-}
-@media(hover:hover) and (pointer:fine){
- body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization .source-links a,.price-highlights a,.drone-contact .contact-card,.drone-footer-social a,.drone-contact .btn.secondary,.hero .text-link.light,.final-cta .text-link.light,.why .text-link):hover{transform:translateY(-2px)}
-}
-body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization .source-links a,.price-highlights a,.drone-contact .contact-card,.drone-footer-social a,.drone-contact .btn.secondary,.hero .text-link.light,.final-cta .text-link.light,.why .text-link):focus-visible{outline:2px solid #e31e24;outline-offset:3px}
-body :is(.selector-buttons .choice,.risk-tabs button.active)[aria-pressed="true"]{background:#fff4f4;border-color:#e31e24;color:#141414;box-shadow:none}
-body .risk-tabs button::after{display:none}
-.risk-tabs{gap:8px}
-body .text-link{padding:14px 20px;justify-content:center;text-align:center}
-body .faq details{border:1px solid var(--control-border);border-radius:var(--control-radius);background:var(--control-bg)}
-body .faq details:is(:hover,[open],:focus-within){border-color:var(--control-hover-border);background:#fff}
-body .faq summary{border-radius:var(--control-radius)}
-body .coverage-columns summary{border:1px solid var(--control-border);border-radius:var(--control-radius);background:var(--control-bg);padding:12px}
-body .coverage-columns summary:is(:hover,:focus-visible){background:#fff;border-color:var(--control-hover-border);color:var(--control-ink)}
-@media(prefers-reduced-motion:reduce){body :is(button,.button,.btn,.header-cta,.offers-back,.text-link,.authorization .source-links a,.price-highlights a,.drone-contact .contact-card,.drone-footer-social a){transform:none!important;transition:none!important}}
-
-body a.text-link:not(.light):not(.why .text-link):not(.authorization .text-link){border:1px solid var(--control-border)}
-body a.text-link:not(.light):not(.why .text-link):not(.authorization .text-link):is(:hover,:focus-visible){border-color:var(--control-hover-border);color:var(--control-ink)}
-
-body :is(.selector-buttons .choice,.risk-tabs button.active)[aria-pressed="true"]:is(:hover,:focus-visible){background:#fff4f4;border-color:#e31e24;color:#141414}
