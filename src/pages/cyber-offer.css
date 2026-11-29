@@ -8,13 +8,9 @@
 .cyber-page .cyber-action--on-dark:hover{background:#ffffff14;border-color:#fff}
 .cyber-page .cyber-action--block{width:100%}
 .cyber-page .cyber-action__label{position:relative}
-.cyber-page .cyber-action__label:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .18s}
-.cyber-page .cyber-action:hover .cyber-action__label:after,.cyber-page .cyber-action:focus-visible .cyber-action__label:after{transform:scaleX(1)}
 .cyber-page .cyber-action:focus-visible,.cyber-page .cyber-faq button:focus-visible{outline:3px solid var(--cyber-red);outline-offset:4px}
 .cyber-page .cyber-action--on-dark:focus-visible{outline-color:#fff}
 .cyber-page .cyber-action:disabled{background:#e2e8f0;border-color:#cbd5e1;color:#334155;cursor:default}
-.cyber-page .cyber-action:disabled .cyber-action__label:after{transform:scaleX(0)}
-.cyber-page .cyber-heading-rule{height:2px;width:52px;background:var(--cyber-red);margin:22px 0}
 .cyber-page .cyber-quote{padding:80px 24px;background:#f4f5f6;scroll-margin-top:115px}
 .cyber-page .cyber-quote__layout{max-width:1152px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .cyber-page .cyber-quote__intro{min-width:0}
@@ -34,11 +30,11 @@
 .cyber-page .cyber-quote__error{display:block;min-height:26px;padding:4px 0;font-size:12px;line-height:1.5;color:#b42318}
 .cyber-page .cyber-quote__submit{width:100%}
 .cyber-page .cyber-quote__help,.cyber-page .cyber-quote__privacy{font-size:12px;line-height:1.65;color:var(--cyber-muted);margin:12px 0 0}
-.cyber-page .cyber-quote__privacy a{text-decoration:underline;text-underline-offset:3px}
+.cyber-page .cyber-quote__privacy a{text-decoration:none;text-underline-offset:3px}
 .cyber-page .cyber-quote__status{font-size:13px;line-height:1.6;color:#334155}
 .cyber-page .cyber-quote__status:not(:empty){margin-top:16px;padding-top:14px;border-top:1px solid #dce1e7}
 .cyber-page .cyber-quote__status p{margin:0 0 8px}
-.cyber-page .cyber-quote__status a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#b5161b;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.cyber-page .cyber-quote__status a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#b5161b;text-decoration:none;text-underline-offset:4px;font-weight:600}
 .cyber-page .cyber-faq{padding:80px 24px}
 .cyber-page .cyber-faq__inner{max-width:896px;margin:auto}
 .cyber-page .cyber-faq h2{margin-bottom:28px}
@@ -46,8 +42,38 @@
 .cyber-page .cyber-faq__question{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;min-height:56px;padding:14px 0;background:transparent;text-align:left;cursor:pointer}
 .cyber-page .cyber-faq__question span{font-size:16px;line-height:1.5;font-weight:600;color:var(--cyber-ink)}
 .cyber-page .cyber-faq__icon{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex-shrink:0;border:1px solid #94a3b8;border-radius:50%;color:#475569;transition:transform .18s}
-.cyber-page .cyber-faq__question[aria-expanded=true] .cyber-faq__icon{transform:rotate(180deg);background:var(--cyber-red);border-color:var(--cyber-red);color:#fff}
+.cyber-page .cyber-faq__question[aria-expanded=true] .cyber-faq__icon{transform:rotate(45deg);background:var(--cyber-red);border-color:var(--cyber-red);color:#fff}
 .cyber-page .cyber-faq__answer{padding:0 40px 16px 0;font-size:14px;line-height:1.75;color:var(--cyber-muted)}
 @media(max-width:900px){.cyber-page .cyber-quote__layout{gap:36px}.cyber-page .cyber-quote__fields{grid-template-columns:1fr;gap:0}}
 @media(max-width:640px){.cyber-page .cyber-quote{padding:48px 24px}.cyber-page .cyber-quote__layout{grid-template-columns:1fr;gap:30px}.cyber-page .cyber-quote__form{padding:24px 20px}.cyber-page .cyber-quote__intro h2{font-size:34px}.cyber-page .cyber-quote__phone{width:100%;margin-top:22px}.cyber-page .cyber-action{gap:10px;padding:14px 20px}.cyber-page .cyber-faq{padding:48px 24px}.cyber-page .cyber-faq__question{gap:12px}.cyber-page .cyber-faq__answer{padding-right:0}}
-@media(prefers-reduced-motion:reduce){.cyber-page .cyber-action,.cyber-page .cyber-action__label:after,.cyber-page .cyber-faq__icon{transition:none}}
+
+/* Shared visual language of the approved professional indemnity page. */
+.cyber-page .cyber-action{display:inline-flex;min-height:54px;align-items:center;justify-content:center;gap:12px;padding:16px 26px;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;line-height:1.35;text-align:center;text-decoration:none;border:1px solid #d51b22;border-radius:5px;background:linear-gradient(180deg,#e31e24,#d71920);box-shadow:0 3px 0 #a91419,0 8px 17px #e31e2425,inset 0 1px 0 #ffffff35;color:white;transition:transform .24s ease,box-shadow .24s ease,background .24s ease;cursor:pointer}.cyber-page .cyber-action:hover{transform:translateY(-3px);background:linear-gradient(180deg,#d51b22,#c4191f);box-shadow:0 4px 0 #a91419,0 14px 25px #e31e2435}.cyber-page .cyber-action:active{transform:translateY(2px);box-shadow:0 1px 0 #a91419,0 3px 6px #e31e2420}
+.cyber-page .cyber-action--secondary{background:#fff;color:#c4191f;border-color:#e8b6b8;box-shadow:0 3px 0 #e9d9dd,0 5px 13px #1414140a}
+.cyber-page .cyber-action--secondary:hover{background:#fff7f7;border-color:#e31e24;box-shadow:0 4px 0 #e9d9dd,0 13px 23px #14141412}
+.cyber-page .cyber-action--on-dark{background:#ffffff0d;border-color:#ffffff8c;color:#fff;box-shadow:0 3px 0 #ffffff15,inset 0 1px 0 #ffffff12}
+.cyber-page .cyber-action--on-dark:hover{background:#ffffff1f;border-color:#fff;box-shadow:0 4px 0 #ffffff20}
+.cyber-page .cyber-action:disabled{background:#e2e8f0;color:#334155;border-color:#cbd5e1;box-shadow:none;transform:none}
+.cyber-page .cyber-quote{background:#f4f6f8;padding:100px 24px 76px}
+.cyber-page .cyber-quote__layout{display:block;max-width:930px}
+.cyber-page .cyber-quote__intro{text-align:center;margin:0 auto 36px}
+.cyber-page .cyber-quote__intro h2{font-family:Outfit,Arial,sans-serif;font-size:clamp(38px,5vw,64px);line-height:1.05;color:#141414;max-width:930px;margin:0 auto 24px}
+.cyber-page .cyber-quote__intro p{max-width:700px;margin:auto;color:#3f4b58}
+.cyber-page .cyber-quote__actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:28px}
+.cyber-page .cyber-quote__phone{margin-top:0}
+.cyber-page .cyber-quote__form{max-width:760px;margin:auto;border-radius:5px;box-shadow:0 3px 0 #e7edf2}
+.cyber-page .cyber-quote__fields{grid-template-columns:1fr 1fr}
+.cyber-page .cyber-quote__privacy a{color:#a91419;font-weight:600}
+.cyber-page .cyber-quote__privacy a:hover,.cyber-page .cyber-quote__status a:hover{color:#821015;background:#fce9ea}
+.cyber-page .cyber-icon-tile{display:grid;place-items:center;flex:none;width:58px;height:58px;color:#c4191f;background:linear-gradient(145deg,#fff,#dce5ee);border:1px solid #d5dfe8;border-radius:12px;box-shadow:0 4px 0 #8fa3b8,0 8px 16px #0003,inset 0 1px 0 #fff;transform:perspective(280px) rotateX(13deg) rotateZ(-4deg);transition:transform .25s,box-shadow .25s}
+.cyber-page .cyber-icon-tile svg{width:29px;height:29px;stroke-width:1.8;color:inherit}
+.cyber-page .cyber-risk-card:hover .cyber-icon-tile{transform:translateY(-3px) perspective(280px) rotateX(5deg) rotateZ(0);box-shadow:0 6px 0 #8fa3b8,0 12px 20px #0003}
+@media(max-width:640px){.cyber-page .cyber-quote{padding:64px 24px 49px}.cyber-page .cyber-quote__fields{grid-template-columns:1fr}.cyber-page .cyber-quote__actions>*{width:100%}.cyber-page .cyber-icon-tile{width:46px;height:46px}.cyber-page .cyber-risk-card{padding:24px}.cyber-page .cyber-risk-card>div{gap:16px}.cyber-page .cyber-icon-tile svg{width:25px;height:25px}.cyber-page section:first-of-type .grid-cols-3 .text-3xl{font-size:24px;overflow-wrap:normal}}
+@media(prefers-reduced-motion:reduce){.cyber-page .cyber-icon-tile,.cyber-page .cyber-action,.cyber-page .cyber-faq__icon{transition:none}.cyber-page .cyber-action:hover,.cyber-page .cyber-action:active,.cyber-page .cyber-risk-card:hover .cyber-icon-tile{transform:none}}
+
+/* Keep the shared scroll action usable without an arrow on the Cyber page. */
+body:has(.cyber-page) button:is([aria-label="Înapoi sus"],[aria-label="Наверх"],[aria-label="Back to top"]){color:#334155;background:#fff;border-color:#dce4eb;box-shadow:0 3px 10px #14141414;font-size:11px;font-weight:600}
+body:has(.cyber-page) button:is([aria-label="Înapoi sus"],[aria-label="Наверх"],[aria-label="Back to top"]) svg{display:none}
+body:has(.cyber-page) button[aria-label="Înapoi sus"]::after{content:"Sus"}
+body:has(.cyber-page) button[aria-label="Наверх"]::after{content:"Наверх"}
+body:has(.cyber-page) button[aria-label="Back to top"]::after{content:"Top"}

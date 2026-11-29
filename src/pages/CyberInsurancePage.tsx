@@ -4,15 +4,13 @@ import { useNavigate } from 'react-router-dom';
 import {
   Shield,
   CheckCircle2,
-  ArrowRight,
   Lock,
   AlertTriangle,
   Server,
   Database,
   Globe,
-  ChevronDown,
+  Plus,
   Phone,
-  ArrowLeft,
   Eye,
   Wifi
 } from 'lucide-react';
@@ -98,9 +96,6 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
               : 'cyber-action--on-dark'
           }`}
         >
-          <div className="p-1 group-hover:-translate-x-1 transition-transform text-primary">
-            <ArrowLeft size={16} strokeWidth={3} />
-          </div>
           <span className="cyber-action__label">{lang === 'ro' ? 'Înapoi la Acasă' : lang === 'ru' ? 'Назад на Главную' : 'Back to Home'}</span>
         </motion.button>
       </div>
@@ -141,7 +136,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
                 onClick={requestQuote}
                 className="cyber-action cyber-action--primary"
               >
-                <span className="cyber-action__label">{c.cta}</span><ArrowRight size={18} aria-hidden="true" />
+                <span className="cyber-action__label">{c.cta}</span>
               </button>
               <a
                 href="tel:+37369526003"
@@ -150,7 +145,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
                 <Phone size={18} aria-hidden="true" /><span className="cyber-action__label">+37369526003</span>
               </a>
             </div>
-            <div className="grid grid-cols-3 gap-8 border-t border-white/10 pt-10">
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 border-t border-white/10 pt-10">
               {c.stats.map((stat, i) => (
                 <div key={i}>
                   <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.val}</div>
@@ -173,17 +168,16 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             {c.whyItems.map((item, i) => (
               <motion.div
                 key={i}
-                whileHover={{ y: -4 }}
-                className="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/8 hover:border-primary/30 transition-all"
+                className="cyber-risk-card bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/8 hover:border-primary/30 transition-all"
               >
                 <div className="flex items-start gap-6">
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="cyber-icon-tile" aria-hidden="true">
                     {iconMap[item.icon]}
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-primary mb-2">{item.stat}</div>
                     <h3 className="text-lg font-bold text-white mb-3">{item.title}</h3>
-                    <p className="text-white/50 text-sm leading-relaxed">{item.desc}</p>
+                    <p className="text-white/70 text-sm leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </motion.div>
@@ -246,7 +240,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
                 onClick={requestQuote}
                 className="cyber-action cyber-action--primary"
               >
-                <span className="cyber-action__label">{c.cta}</span><ArrowRight size={18} aria-hidden="true" />
+                <span className="cyber-action__label">{c.cta}</span>
               </button>
             </div>
             <div className="grid sm:grid-cols-2 gap-6">
@@ -296,7 +290,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
                 onClick={requestQuote}
                   className={`cyber-action cyber-action--block ${plan.popular ? 'cyber-action--primary' : 'cyber-action--secondary'}`}
                 >
-                  <span className="cyber-action__label">{c.cta}</span><ArrowRight size={18} aria-hidden="true" />
+                  <span className="cyber-action__label">{c.cta}</span>
                 </button>
               </div>
             ))}
@@ -337,7 +331,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
                     {faq.q}
                   </span>
                   <div className="cyber-faq__icon" aria-hidden="true">
-                    <ChevronDown size={16} />
+                    <Plus size={16} />
                   </div>
                 </button>
                 <div id={`cyber-answer-${i}`} role="region" aria-labelledby={`cyber-question-${i}`} hidden={activeIdx !== i} className="cyber-faq__answer">{faq.a}</div>
