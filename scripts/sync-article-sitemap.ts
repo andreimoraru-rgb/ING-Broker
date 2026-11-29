@@ -24,7 +24,8 @@ const generated = Object.entries(resolved).flatMap(([lang, list]) => list.filter
   return `<url>\n    <loc>${loc}</loc>${lastmod}${alternates}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
 }));
 const reviewedLocaleRoutes = (['ru', 'en'] as const).flatMap(lang => renderedRoutesFor(lang).map(path => localizedPath(path, lang)));
-const extraRoutes = [...serviceRoutes, ...canonicalCommercialRoutes, ...translations.ro.business.lines.map(p => businessRouteAliases[`/business/${p.id}`] || `/business/${p.id}`), ...reviewedLocaleRoutes];
+const standaloneDroneRoutes = ['/asigurare-drone-moldova/', '/ru/asigurare-drone-moldova/', '/en/asigurare-drone-moldova/'];
+const extraRoutes = [...serviceRoutes, ...canonicalCommercialRoutes, ...standaloneDroneRoutes, ...translations.ro.business.lines.map(p => businessRouteAliases[`/business/${p.id}`] || `/business/${p.id}`), ...reviewedLocaleRoutes];
 for (const path of extraRoutes) {
   const loc = `https://www.ingbroker.md${path}`;
   if (!retained.some(entry => entry.includes(`<loc>${loc}</loc>`))) retained.push(`<url><loc>${loc}</loc></url>`);
