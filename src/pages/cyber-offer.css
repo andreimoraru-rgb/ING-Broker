@@ -70,3 +70,10 @@
 .cyber-page .cyber-risk-card:hover .cyber-icon-tile{transform:translateY(-3px) perspective(280px) rotateX(5deg) rotateZ(0);box-shadow:0 6px 0 #8fa3b8,0 12px 20px #0003}
 @media(max-width:640px){.cyber-page .cyber-quote{padding:64px 24px 49px}.cyber-page .cyber-quote__fields{grid-template-columns:1fr}.cyber-page .cyber-quote__actions>*{width:100%}.cyber-page .cyber-icon-tile{width:46px;height:46px}.cyber-page .cyber-risk-card{padding:24px}.cyber-page .cyber-risk-card>div{gap:16px}.cyber-page .cyber-icon-tile svg{width:25px;height:25px}.cyber-page section:first-of-type .grid-cols-3 .text-3xl{font-size:24px;overflow-wrap:normal}}
 @media(prefers-reduced-motion:reduce){.cyber-page .cyber-icon-tile,.cyber-page .cyber-action,.cyber-page .cyber-faq__icon{transition:none}.cyber-page .cyber-action:hover,.cyber-page .cyber-action:active,.cyber-page .cyber-risk-card:hover .cyber-icon-tile{transform:none}}
+
+/* Keep the shared scroll action usable without an arrow on the Cyber page. */
+body:has(.cyber-page) button:is([aria-label="Înapoi sus"],[aria-label="Наверх"],[aria-label="Back to top"]){color:#334155;background:#fff;border-color:#dce4eb;box-shadow:0 3px 10px #14141414;font-size:11px;font-weight:600}
+body:has(.cyber-page) button:is([aria-label="Înapoi sus"],[aria-label="Наверх"],[aria-label="Back to top"]) svg{display:none}
+body:has(.cyber-page) button[aria-label="Înapoi sus"]::after{content:"Sus"}
+body:has(.cyber-page) button[aria-label="Наверх"]::after{content:"Наверх"}
+body:has(.cyber-page) button[aria-label="Back to top"]::after{content:"Top"}
