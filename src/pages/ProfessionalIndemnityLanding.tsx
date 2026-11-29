@@ -2,15 +2,32 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, Mail, MapPin, Phone, Plus, X } from 'lucide-react';
 import { SEO } from '../components/SEO';
-import { piLanding } from '../data/piLandingContent';
+import { piLanding, type PiLandingContent } from '../data/piLandingContent';
 import type { Language } from '../translations';
 import { localizedPath } from '../utils/localizedRoutes';
 import './pi-landing.css';
 
 const img = '/images/articles';
-// Unsplash KxiADIMgVqE (licența Unsplash, uz comercial gratuit): biroul unei firme de software, stații de lucru cu două monitoare, fără oameni.
-const hero = `${img}/moldova/pi-hero-echipa-it-2026.webp`;
-const basePath = '/servicii/asigurare-raspundere-profesionala';
+
+// Același șablon servește mai multe landinguri de nișă (E&O IT, D&O): se schimbă doar textul, pozele și adresa.
+export type NicheLandingConfig = {
+  basePath: string;
+  serviceType: string;
+  heroImage: string;
+  finalImage: string;
+  crossHref: string;
+  content: Record<Language, PiLandingContent>;
+};
+
+// Unsplash KxiADIMgVqE și DAjAgQBs9AY (licența Unsplash, uz comercial gratuit): birouri de firme de software, fără oameni.
+const piConfig: NicheLandingConfig = {
+  basePath: '/servicii/asigurare-raspundere-profesionala',
+  serviceType: 'Professional Indemnity Insurance',
+  heroImage: 'pi-hero-echipa-it-2026',
+  finalImage: 'pi-final-birou-it-2026',
+  crossHref: '/servicii/asigurare-cyber-moldova',
+  content: piLanding,
+};
 // Iconițe 3D de pe 3dicons.co (gratuite pentru uz comercial, fără atribuire), recolorate în roșul și bleumarinul ING Broker.
 const icon = (name: string) => `/images/icons3d/${name}.webp`;
 const factIcons = ['file-text-color', 'shield-color', 'medal-color'];
@@ -47,8 +64,12 @@ const useReveal = (root: RefObject<HTMLElement | null>, lang: Language) => {
   }, [root, lang]);
 };
 
-export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
-  const c = piLanding[lang];
+export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => <NicheLanding lang={lang} config={piConfig} />;
+
+export const NicheLanding = ({ lang, config }: { lang: Language; config: NicheLandingConfig }) => {
+  const { basePath, serviceType, heroImage, finalImage, crossHref } = config;
+  const c = config.content[lang];
+  const hero = `${img}/moldova/${heroImage}.webp`;
   const root = useRef<HTMLElement>(null);
   useReveal(root, lang);
   // Routerul adaugă singur prefixul limbii (/ru, /en), deci linkurile interne rămân fără prefix.
@@ -60,7 +81,7 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       {
         '@type': 'Service',
         name: c.seo.schemaName,
-        serviceType: 'Professional Indemnity Insurance',
+        serviceType,
         areaServed: { '@type': 'Country', name: 'Moldova' },
         url: pageUrl,
         provider: { '@type': 'InsuranceAgency', name: 'Insurance ING Broker SRL', url: 'https://www.ingbroker.md', telephone: '+37369526003' },
@@ -87,8 +108,8 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
             <div className="pi-actions">{quote(c.hero.cta)}{phone()}</div>
           </div>
           <picture className="pi-hero-media">
-            <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-hero-echipa-it-2026-720.webp`} width={720} height={405} />
-            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-hero-echipa-it-2026-1280.webp`} width={1280} height={720} />
+            <source media="(max-width: 640px)" srcSet={`${img}/responsive/${heroImage}-720.webp`} width={720} height={405} />
+            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/${heroImage}-1280.webp`} width={1280} height={720} />
             <img src={hero} width={1600} height={900} alt={c.hero.imageAlt} fetchPriority="high" decoding="async" />
           </picture>
         </div>
@@ -136,7 +157,7 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
               <p className="pi-duo-note">
                 <Lines text={c.exclusions.intro} />
                 {cyber.slice(0, -1).map((s) => <span key={s} className="pi-line">{s}</span>)}
-                <span className="pi-line">{cyber[cyber.length - 1]}<Link to="/servicii/asigurare-cyber-moldova">{c.exclusions.cyberLink}</Link>.</span>
+                <span className="pi-line">{cyber[cyber.length - 1]}<Link to={crossHref}>{c.exclusions.cyberLink}</Link>.</span>
               </p>
             </article>
           </div>
@@ -210,7 +231,6 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
       </section>
 
       <section className="pi-final" aria-labelledby="pi-final-title">
-        {/* Unsplash DAjAgQBs9AY (licența Unsplash): birou open-space cu stații de lucru, fără oameni. */}
         <div className="pi-wrap pi-final-photo" data-reveal>
           <div className="pi-final-in">
             <h2 id="pi-final-title">{c.final.title}</h2>
@@ -218,9 +238,9 @@ export const ProfessionalIndemnityLanding = ({ lang }: { lang: Language }) => {
             <div className="pi-actions">{quote(c.final.cta)}{phone()}</div>
           </div>
           <picture className="pi-hero-media">
-            <source media="(max-width: 640px)" srcSet={`${img}/responsive/pi-final-birou-it-2026-720.webp`} width={720} height={405} />
-            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/pi-final-birou-it-2026-1280.webp`} width={1280} height={720} />
-            <img src={`${img}/moldova/pi-final-birou-it-2026.webp`} width={1600} height={900} alt="" loading="lazy" decoding="async" />
+            <source media="(max-width: 640px)" srcSet={`${img}/responsive/${finalImage}-720.webp`} width={720} height={405} />
+            <source media="(max-width: 1280px)" srcSet={`${img}/responsive/${finalImage}-1280.webp`} width={1280} height={720} />
+            <img src={`${img}/moldova/${finalImage}.webp`} width={1600} height={900} alt="" loading="lazy" decoding="async" />
           </picture>
         </div>
         <div className="pi-wrap pi-final-info">

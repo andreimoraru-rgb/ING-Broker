@@ -48,6 +48,7 @@ import { CarEarPage } from './pages/CarEarPage';
 import { CorporatePage } from './pages/CorporatePage';
 import { ProfessionalIndemnityLanding } from './pages/ProfessionalIndemnityLanding';
 import { CyberInsurancePage } from './pages/CyberInsurancePage';
+import { DirectorsOfficersLanding } from './pages/DirectorsOfficersLanding';
 import AboutPage from './components/AboutPage';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -188,7 +189,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
   // Landingul E&O IT are hero luminos (27.11.2026), deci meniul rămâne alb, cu logo închis.
-  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !location.pathname.endsWith('/servicii/asigurare-raspundere-profesionala');
+  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori'].some((p) => location.pathname.endsWith(p));
 
   const articleSlug = location.pathname.startsWith('/news/') ? location.pathname.slice(6) : null;
   const romanianOnlyCommercial = ['/oferte/flote-auto', '/business/transport-logistica', '/servicii/asigurari-constructii-car-ear', '/servicii/asigurari-corporative-moldova'].includes(location.pathname);
@@ -1326,6 +1327,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <Route path="/servicii/asigurari-corporative-moldova" element={<CorporatePage lang={lang} />} />
           <Route path="/servicii/asigurare-raspundere-profesionala" element={<ProfessionalIndemnityLanding lang={lang} />} />
           <Route path="/servicii/asigurare-cyber-moldova" element={<CyberInsurancePage lang={lang} />} />
+          <Route path="/servicii/asigurare-do-directori-administratori" element={<DirectorsOfficersLanding lang={lang} />} />
           <Route path="*" element={<NotFoundPage lang={lang} />} />
         </Routes>
 
