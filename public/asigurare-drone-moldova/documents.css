@@ -82,3 +82,6 @@ main .button,main .text-link{font-size:15px;letter-spacing:0}
 
 /* Preserve small-screen breathing room and the reference's understated disclaimer. */
 .drone-contact{scroll-margin-top:96px}.drone-contact>.wrap{width:100%}.drone-contact .broking-note p{font:inherit;color:inherit;line-height:inherit}.drone-site-footer>.wrap{width:100%}@media(max-width:700px){.drone-contact .contact-value{font-size:17px}.drone-contact .contact-card{padding:16px 14px}}
+
+/* Compact final enquiry and site footer, preview for owner approval. */
+.drone-contact{padding:80px 0 56px}.drone-contact h2{font-size:clamp(38px,4.8vw,64px)}.drone-contact .contact-info{margin-top:42px}.drone-contact .broking-note{margin-top:24px}.drone-site-footer{padding:72px 0 40px}.drone-footer-grid{margin-bottom:48px}.drone-footer-bottom{padding-top:28px}@media(max-width:700px){.drone-contact{padding:56px 0 38px}.drone-contact h2{font-size:clamp(35px,9vw,48px)}.drone-contact .contact-info{margin-top:32px}.drone-site-footer{padding:52px 0 32px}.drone-footer-grid{margin-bottom:34px}}
