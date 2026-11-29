@@ -24,7 +24,7 @@ const ro: PiLandingContent = {
     title: 'Asigurare D&O pentru directori și administratori',
     lead: 'Polița D&O plătește pretențiile îndreptate personal împotriva conducerii pentru deciziile de gestiune și costul apărării, în condițiile și limitele ei.',
     cta: 'Solicită o ofertă',
-    imageAlt: 'Patru manageri discută la o masă de ședință într-un birou luminos, cu o tabletă și documente pe masă',
+    imageAlt: 'Trei manageri la o masă de ședință, unul dintre ei semnează un document',
     facts: [
       { label: 'Pentru', value: 'Directori, administratori, membri ai consiliului' },
       { label: 'Acoperă', value: 'Pretenții personale și costul apărării' },
@@ -109,7 +109,7 @@ const ro: PiLandingContent = {
   terms: {
     eyebrow: 'Înainte de semnare',
     title: 'De verificat în ofertă',
-    imageAlt: 'Sală de consiliu cu o masă lungă și ferestre mari',
+    imageAlt: 'Patru manageri discută la o masă de ședință într-un birou luminos',
     rows: [
       { label: 'Suma asigurată', text: 'De regulă este comună pentru toate secțiunile și pentru toate persoanele. Costul apărării se scade din ea, deci un proces lung poate consuma limita.' },
       { label: 'Franșiza', text: 'Partea din daună pe care o plătește firma. De obicei se aplică la Side B și Side C, nu la Side A.' },
@@ -184,7 +184,7 @@ const ru: PiLandingContent = {
     title: 'Страхование D&O для директоров и администраторов',
     lead: 'Полис D&O оплачивает претензии, предъявленные лично руководителям за управленческие решения, и расходы на защиту, на условиях и в пределах полиса.',
     cta: 'Запросить предложение',
-    imageAlt: 'Четыре руководителя обсуждают вопросы за столом переговоров в светлом офисе, на столе планшет и документы',
+    imageAlt: 'Три руководителя за столом переговоров, один из них подписывает документ',
     facts: [
       { label: 'Для кого', value: 'Директора, администраторы, члены совета' },
       { label: 'Покрывает', value: 'Личные претензии и расходы на защиту' },
@@ -269,7 +269,7 @@ const ru: PiLandingContent = {
   terms: {
     eyebrow: 'До подписания',
     title: 'Что проверить в предложении',
-    imageAlt: 'Зал заседаний с длинным столом и большими окнами',
+    imageAlt: 'Четыре руководителя обсуждают вопросы за столом переговоров в светлом офисе',
     rows: [
       { label: 'Страховая сумма', text: 'Обычно она общая для всех секций и всех лиц. Расходы на защиту вычитаются из неё, поэтому долгий процесс может исчерпать лимит.' },
       { label: 'Франшиза', text: 'Часть убытка, которую платит компания. Обычно применяется к Side B и Side C, но не к Side A.' },
@@ -344,7 +344,7 @@ const en: PiLandingContent = {
     title: 'D&O insurance for directors and officers',
     lead: 'A D&O policy pays claims made personally against management for business decisions, plus defence costs, within its terms and limits.',
     cta: 'Request a quote',
-    imageAlt: 'Four managers in discussion at a meeting table in a bright office, with a tablet and papers on the table',
+    imageAlt: 'Three managers at a meeting table, one of them signing a document',
     facts: [
       { label: 'For', value: 'Directors, managers, board members' },
       { label: 'Covers', value: 'Personal claims and defence costs' },
@@ -429,7 +429,7 @@ const en: PiLandingContent = {
   terms: {
     eyebrow: 'Before signing',
     title: 'What to check in a quote',
-    imageAlt: 'Boardroom with a long table and large windows',
+    imageAlt: 'Four managers in discussion at a meeting table in a bright office',
     rows: [
       { label: 'Sum insured', text: 'It is usually shared by all sections and all persons. Defence costs reduce it, so a long case can exhaust the limit.' },
       { label: 'Deductible', text: 'The part of a loss the company pays. It usually applies to Side B and Side C, not to Side A.' },

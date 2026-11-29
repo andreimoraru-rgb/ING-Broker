@@ -3,7 +3,7 @@ import type { Language } from '../translations';
 import { NicheLanding, type NicheLandingConfig } from './ProfessionalIndemnityLanding';
 
 // Landingul D&O folosește șablonul paginii E&O IT, cu text, poze și adresă proprii.
-// Unsplash _4tpElFQemQ, Vitaly Gariev (patru manageri la o ședință, birou luminos) și 0sT9YhNgSEs (sală de consiliu goală), licența Unsplash, uz comercial gratuit.
+// Unsplash iPheGw7_UaI (semnarea unui contract) și ob1oe1CGQ1s (masă de consiliu), ambele de Vitaly Gariev, licența Unsplash, uz comercial gratuit. Alese de Andrei pe 30.11.2026.
 const doConfig: NicheLandingConfig = {
   basePath: '/servicii/asigurare-do-directori-administratori',
   serviceType: 'Directors and Officers Liability Insurance',
