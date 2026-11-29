@@ -592,16 +592,15 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
         }
       }}
     >
-      <div className="relative aspect-[2/1] overflow-hidden bg-gray-50">
-        <div className="block w-full h-full">
-          <img 
-            src={product.image} 
-            alt={product.title} 
-            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-          />
-        </div>
+      <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+        {/* Imaginea întreagă, fără tăiere: se văd textul și obiectul din ea */}
+        <img
+          src={product.image}
+          alt={product.title}
+          className="w-full h-full object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+        />
         <div className="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
         <div className="absolute top-4 left-4 pointer-events-none">
           <span className="px-3 py-1 bg-white/90 backdrop-blur-md text-secondary text-[10px] font-bold uppercase tracking-[0.15em] shadow-sm">
