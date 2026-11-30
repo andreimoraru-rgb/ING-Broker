@@ -161,6 +161,16 @@ const products: Product[] = [
   }
 ];
 
+// Punctul de focalizare al imaginii din cardul de produs (object-position).
+// Imaginile sunt verticale; valorile țin în cadrul 6:5 titlul de pe broșură și obiectul (mașina, avionul, piciorul).
+const productImageFocus: Record<string, string> = {
+  rca: '50% 38%',
+  'carte-verde': '50% 39%',
+  casco: '50% 39%',
+  medicala: '50% 50%',
+  accidente: '50% 77%',
+};
+
 const faqs = [
   { q: 'Cum pot încheia o asigurare RCA online?', a: 'Procesul este simplu: accesați link-ul de calcul, introduceți datele vehiculului și ale proprietarului, alegeți perioada și achitați online. Polița va fi emisă instantaneu.' },
   { q: 'Ce documente sunt necesare pentru Cartea Verde?', a: 'Aveți nevoie de certificatul de înmatriculare al vehiculului și actul de identitate al persoanei care încheie asigurarea.' },
@@ -592,21 +602,17 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
         }
       }}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
-        {/* Imaginea întreagă, fără tăiere: se văd textul și obiectul din ea */}
+      <div className="relative aspect-[6/5] overflow-hidden bg-gray-100">
+        {/* Imaginea umple blocul; punctul de focalizare per card ține în cadru titlul de pe broșură și obiectul */}
         <img
           src={product.image}
           alt={product.title}
-          className="w-full h-full object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          style={{ objectPosition: productImageFocus[product.id] ?? '50% 50%' }}
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           referrerPolicy="no-referrer"
           loading="lazy"
         />
         <div className="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-        <div className="absolute top-4 left-4 pointer-events-none">
-          <span className="px-3 py-1 bg-white/90 backdrop-blur-md text-secondary text-[10px] font-bold uppercase tracking-[0.15em] shadow-sm">
-            {product.id}
-          </span>
-        </div>
       </div>
       
       <div className="p-6 flex flex-col flex-grow">
