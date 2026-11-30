@@ -1,6 +1,6 @@
 .cyber-page .cyber-final{background:#f4f6f8;text-align:center;padding:100px 24px 76px;scroll-margin-top:100px}
 .cyber-final__inner{max-width:1232px;margin:auto}
-.cyber-final__eyebrow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.25em;line-height:1.65;color:#687685}
+.cyber-final__eyebrow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.25em;line-height:1.65;color:#526071}
 .cyber-final__eyebrow:before{content:'';width:39px;height:1px;background:#e31e24;flex:none}
 .cyber-page .cyber-final h2{font-family:Outfit,Arial,sans-serif;font-size:clamp(38px,5.5vw,69px);font-weight:600;letter-spacing:-.035em;line-height:1.03;max-width:930px;margin:19px auto 24px;color:#141414}
 .cyber-final h2 span{display:block;color:#6c7a8a}
