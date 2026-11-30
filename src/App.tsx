@@ -198,7 +198,10 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname);
+  const isPiLanding = location.pathname === '/servicii/asigurare-raspundere-profesionala';
+  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !isPiLanding;
+  const desktopNav = isPiLanding ? (lang === 'ru' ? 'hidden min-[1360px]:flex' : 'hidden min-[1200px]:flex') : 'hidden lg:flex';
+  const mobileNav = isPiLanding ? (lang === 'ru' ? 'min-[1360px]:hidden' : 'min-[1200px]:hidden') : 'lg:hidden';
 
   const articleSlug = location.pathname.startsWith('/news/') ? location.pathname.slice(6) : null;
   const romanianOnlyCommercial = ['/oferte/flote-auto', '/business/transport-logistica', '/servicii/asigurari-constructii-car-ear', '/servicii/asigurari-corporative-moldova'].includes(location.pathname);
@@ -227,7 +230,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
         </div>
 
         {/* Center: Navigation */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap mx-auto">
+        <div className={`${desktopNav} items-center gap-4 xl:gap-6 whitespace-nowrap mx-auto`}>
           {t.nav.map((item, idx) => {
             const getAboutLink = (l: Language) => {
               return '/despre-noi';
@@ -264,7 +267,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
         </div>
 
         {/* Right: Language + CTA */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className={`${desktopNav} items-center gap-8`}>
           <div className="flex items-center gap-4 border-r pr-8 border-gray-100/20">
             {(['ro', 'ru', 'en'] as Language[]).map((l) => (
               <a
@@ -295,7 +298,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
           </motion.button>
         </div>
 
-        <button className="md:hidden ml-auto" aria-label={lang === 'ro' ? 'Meniu' : lang === 'ru' ? 'Меню' : 'Menu'} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+        <button className={`${mobileNav} ml-auto`} aria-label={lang === 'ro' ? 'Meniu' : lang === 'ru' ? 'Меню' : 'Menu'} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X size={24} className={scrolled || !isDarkHero ? 'text-secondary' : 'text-white'} /> : <Menu size={24} className={scrolled || !isDarkHero ? 'text-secondary' : 'text-white'} />}
         </button>
       </div>
@@ -306,7 +309,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-white shadow-2xl p-8 flex flex-col gap-6 md:hidden"
+            className={`absolute top-full left-0 w-full bg-white shadow-2xl p-8 flex flex-col gap-6 ${mobileNav}`}
           >
             <div className="flex gap-4 mb-4 border-b border-gray-100 pb-4">
               {(['ro', 'ru', 'en'] as Language[]).map((l) => (
