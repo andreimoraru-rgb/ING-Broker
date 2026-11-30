@@ -26,7 +26,8 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
   
   // Get SEO data if it exists, otherwise fallback to generic business SEO
   // @ts-ignore
-  const seo = businessProductSeo(lang, productId || '', productLine?.title || t?.title || 'ING Broker');
+  // Titlul în limba paginii întâi; cel românesc doar dacă lipsesc ambele.
+  const seo = businessProductSeo(lang, productId || '', translations[lang].business.lines.find(p => p.id === productId)?.title || t?.title || productLine?.title || 'ING Broker');
 
   useEffect(() => {
     window.scrollTo(0, 0);
