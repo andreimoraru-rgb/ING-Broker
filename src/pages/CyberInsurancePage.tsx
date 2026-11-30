@@ -18,7 +18,7 @@ import { SEO } from '../components/SEO';
 import { Language } from '../translations';
 import { cyberContent, cyberSeo } from '../data/cyberPageContent';
 import { localizedPath } from '../utils/localizedRoutes';
-import { CyberQuoteForm } from '../components/CyberQuoteForm';
+import { CyberContactSection } from '../components/CyberContactSection';
 import './cyber-offer.css';
 
 interface CyberInsurancePageProps {
@@ -47,7 +47,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
   const requestQuote = () => {
     const section = document.getElementById('solicita-oferta');
     section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    document.getElementById('cyber-company')?.focus({ preventScroll: true });
+    document.getElementById('cyber-quote-email')?.focus({ preventScroll: true });
   };
 
   const iconMap: Record<string, React.ReactNode> = {
@@ -342,7 +342,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       </section>
 
       {/* CTA */}
-      <CyberQuoteForm lang={lang} title={c.ctaTitle} description={c.ctaDesc} />
+      <CyberContactSection lang={lang} description={c.ctaDesc} />
 
     </main>
   );
