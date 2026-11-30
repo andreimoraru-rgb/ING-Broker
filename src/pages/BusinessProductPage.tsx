@@ -3,6 +3,7 @@ import { useParams, Navigate, useNavigate } from 'react-router-dom';
 import { translations, Language } from '../translations';
 import { SEO } from '../components/SEO';
 import { businessProductSeo } from '../data/businessProductSeo';
+import { RelatedResources } from '../components/RelatedResources';
 import { motion } from 'motion/react';
 import { ShieldCheck, ArrowRight, ArrowLeft } from 'lucide-react';
 
@@ -25,7 +26,8 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
   
   // Get SEO data if it exists, otherwise fallback to generic business SEO
   // @ts-ignore
-  const seo = businessProductSeo(lang, productId || '', productLine?.title || t?.title || 'ING Broker');
+  // Titlul în limba paginii întâi; cel românesc doar dacă lipsesc ambele.
+  const seo = businessProductSeo(lang, productId || '', translations[lang].business.lines.find(p => p.id === productId)?.title || t?.title || productLine?.title || 'ING Broker');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -83,7 +85,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
       "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=1000"
     ],
     cargo: [
-      "/LOGISTICA.png",
+      "/images/optimized-20261121-v1/logistica.webp",
       "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&q=80&w=1000",
       "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&q=80&w=1000",
       "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=1000"
@@ -103,11 +105,11 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
     construction: [
       "/Constructii-montaj.jpeg",
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1000",
-      "/infrastructura.jpeg",
+      "/images/optimized-20261121-v1/infrastructura.webp",
       "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=1000"
     ],
     benefits: [
-      "/accident.png",
+      "/images/optimized-20261121-v1/accident.webp",
       "/employer.jpg",
       "/employer.jpg",
       "/employer.jpg"
@@ -277,7 +279,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
                 <div className="relative h-48 overflow-hidden">
                   <img 
                     src={item.image || industryImages[i % industryImages.length]} 
-                    alt={item.title} 
+                    alt={item.imageAlt || item.title}
                     className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-110"
                     referrerPolicy="no-referrer"
                     loading="lazy"
@@ -413,6 +415,10 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
           </div>
         </div>
       </section>
+
+      {(productId === 'cargo' || productId === 'professional' || productId === 'construction' || productId === 'liability') && (
+        <RelatedResources lang={lang} topic={productId} />
+      )}
 
       {/* Final CTA */}
       <section className="py-32 bg-gray-50">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Navigate, useNavigate } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
 import { Language } from '../translations';
 import { SEO } from '../components/SEO';
 import { SchemaMarkup } from '../components/SchemaMarkup';
@@ -14,6 +14,8 @@ import './article-reading.css';
 import { ArticlePhotoLogo } from '../components/ArticlePhotoLogo';
 import { articlePhotoSource } from '../data/articlePhotoBranding';
 import { articleResponsiveImages } from '../data/articleResponsiveImages';
+import { RelatedResources } from '../components/RelatedResources';
+import { articleResourceTopics } from '../data/relatedResources';
 
 interface ArticlePageProps {
   lang: Language;
@@ -21,7 +23,6 @@ interface ArticlePageProps {
 
 export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   
   const currentArticles = articles[lang] || articles['ro'];
@@ -80,13 +81,13 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
       }
     },
     "datePublished": publicationDate,
-    "dateModified": article.updatedAt || publicationDate,
+    "dateModified": article.contentUpdatedAt || article.updatedAt || publicationDate,
     "inLanguage": lang === 'ro' ? 'ro-MD' : lang === 'ru' ? 'ru-MD' : 'en'
   };
 
   const faqs = articleFaqs(article.content);
   const articleBreadcrumb = breadcrumbSchema([
-    { name: lang === 'ro' ? 'Acasă' : lang === 'ru' ? 'Главная' : 'Home', url: articleOrigin },
+    { name: lang === 'ro' ? 'Acasă' : lang === 'ru' ? 'Главная' : 'Home', url: `${articleOrigin}${localizedPath('/', lang)}` },
     {
       name: lang === 'ro' ? 'Noutăți & Insights' : lang === 'ru' ? 'Новости & Аналитика' : 'News & Insights',
       url: `${articleOrigin}${localizedPath('/news', lang)}`
@@ -110,12 +111,12 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
 
       {/* Back Button */}
       <div className="absolute top-20 left-6 z-30">
-        <motion.button
+        <motion.a
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          onClick={() => navigate('/news')}
+          href={localizedPath('/news', lang)}
           className={`flex min-h-11 min-w-11 items-center gap-0 lg:gap-4 px-2 lg:px-6 py-3 backdrop-blur-md border rounded-none text-[10px] font-bold uppercase tracking-[0.2em] transition-all shadow-lg hover:shadow-xl group ${
             isScrolled 
               ? 'bg-white border-gray-200 text-secondary hover:bg-gray-50' 
@@ -130,11 +131,11 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
           <span className="sr-only lg:not-sr-only">
             {lang === 'ro' ? 'Înapoi la Noutăți' : lang === 'ru' ? 'Назад к Новостям' : 'Back to News'}
           </span>
-        </motion.button>
+        </motion.a>
       </div>
 
       {/* Hero Section */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-end pb-24 overflow-hidden">
+      <section className="relative min-h-[60vh] flex items-end pt-36 md:pt-44 pb-16 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src={photo}
@@ -156,7 +157,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="flex flex-wrap items-center justify-center gap-6 mb-8 text-white/80 text-sm font-light">
+            <div className={`flex flex-wrap items-center justify-center gap-6 mb-8 text-white/80 text-sm font-light${lang === 'ro' && article.slug === 'asigurari-transport-logistica-cmr-cargo-moldova' ? ' max-md:absolute max-md:left-20 max-md:right-3 max-md:bottom-[calc(100%+12px)] max-md:mb-0 max-md:gap-1.5 max-md:text-xs max-md:leading-4' : ''}`}>
               <div className="flex items-center gap-2">
                 <Calendar size={16} className="text-primary" />
                 {article.updatedAt ? `${lang === 'ro' ? 'Actualizat' : lang === 'ru' ? 'Обновлено' : 'Updated'}: ${new Date(`${article.updatedAt}T00:00:00Z`).toLocaleDateString(lang === 'ro' ? 'ro-MD' : lang === 'ru' ? 'ru-MD' : 'en-GB', { timeZone: 'UTC' })}` : article.date}
@@ -166,7 +167,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
                 {article.author}
               </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter leading-tight mb-8">
+            <h1 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight text-balance mb-0">
               {article.title}
             </h1>
           </motion.div>
@@ -201,6 +202,10 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
                 {lang === 'ru' ? 'Оформить полис на UAS.md' : 'Încheie polița pe UAS.md'}
               </a>
             </section>
+          )}
+
+          {articleResourceTopics[article.slug] && (
+            <RelatedResources lang={lang} topic={articleResourceTopics[article.slug]} />
           )}
 
           <div className="mt-16 pt-8 border-t border-gray-100">

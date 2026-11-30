@@ -20,6 +20,10 @@ for (const host of ['statistica.gov.md','acordgrup.md']) allowed.add(host);
 // 20.11.2026: Swiss Re, ghid tehnic CAR (reasigurător, nu asigurător sau broker concurent pe piața din Moldova).
 // Aprobat explicit de Andrei Moraru pentru articolul CAR; nu acoperă alte afirmații de pe site.
 allowed.add('swissre.com');
+// 21.11.2026: textul autentic CMR (UNECE), starea tratatelor (ONU) și traducerea oficială (ANTA, autoritate din Moldova), pentru articolul CMR.
+for (const host of ['unece.org','treaties.un.org','anta.gov.md']) allowed.add(host);
+// 23.11.2026: Camera Internațională de Comerț, autorul regulilor Incoterms, pentru articolul cargo. Nu este asigurător sau broker.
+allowed.add('academy.iccwbo.org');
 for(const denied of ['marsh.com','allianztiriac.ro','energie.gov.md.evil.example','other-broker.md'])assert.equal(allowed.has(denied),false);
 const links: {lang:string;slug:string;url:string;host:string}[] = [];
 const violations: typeof links = [];

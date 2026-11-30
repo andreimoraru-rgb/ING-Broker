@@ -187,16 +187,18 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname);
+  const isPiLanding = location.pathname === '/servicii/asigurare-raspundere-profesionala';
+  const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !isPiLanding;
+  const desktopNav = isPiLanding ? (lang === 'ru' ? 'hidden min-[1360px]:flex' : 'hidden min-[1200px]:flex') : 'hidden lg:flex';
+  const mobileNav = isPiLanding ? (lang === 'ru' ? 'min-[1360px]:hidden' : 'min-[1200px]:hidden') : 'lg:hidden';
 
   const articleSlug = location.pathname.startsWith('/news/') ? location.pathname.slice(6) : null;
   const romanianOnlyCommercial = ['/oferte/flote-auto', '/business/transport-logistica', '/servicii/asigurari-constructii-car-ear', '/servicii/asigurari-corporative-moldova'].includes(location.pathname);
   const languageAvailable = (l: Language) => (!romanianOnlyCommercial || l === 'ro') && (!articleSlug || articleLocaleIndex[l].some(article => article.slug === articleSlug));
   const unavailableLanguage = lang === 'ro' ? 'Pagina nu este disponibilă în această limbă.' : lang === 'ru' ? 'Страница недоступна на этом языке.' : 'This page is not available in this language.';
-  const changeLanguage = (l: Language) => {
-    if (l === lang || !languageAvailable(l)) return;
-    window.location.assign(localizedPath(location.pathname, l) + location.search + location.hash);
-  };
+  const languageHref = (l: Language) => languageAvailable(l)
+    ? localizedPath(location.pathname, l) + location.search + location.hash
+    : undefined;
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled || !isDarkHero ? 'bg-white shadow-sm py-3 border-b border-gray-100' : 'bg-transparent py-6'}`}>
@@ -217,7 +219,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
         </div>
 
         {/* Center: Navigation */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap mx-auto">
+        <div className={`${desktopNav} items-center gap-4 xl:gap-6 whitespace-nowrap mx-auto`}>
           {t.nav.map((item, idx) => {
             const getAboutLink = (l: Language) => {
               return '/despre-noi';
@@ -254,19 +256,24 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
         </div>
 
         {/* Right: Language + CTA */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className={`${desktopNav} items-center gap-8`}>
           <div className="flex items-center gap-4 border-r pr-8 border-gray-100/20">
             {(['ro', 'ru', 'en'] as Language[]).map((l) => (
-              <button
+              <a
                 key={l}
-                onClick={() => changeLanguage(l)}
-                disabled={!languageAvailable(l)}
+                href={languageHref(l)}
+                hrefLang={l}
+                data-locale-switch={l}
+                onClick={event => { if (l === lang || !languageAvailable(l)) event.preventDefault(); }}
+                aria-current={l === lang ? 'page' : undefined}
+                aria-disabled={!languageAvailable(l) || undefined}
+                tabIndex={!languageAvailable(l) ? -1 : undefined}
                 title={!languageAvailable(l) ? unavailableLanguage : undefined}
                 aria-label={!languageAvailable(l) ? `${l.toUpperCase()}: ${unavailableLanguage}` : undefined}
                 className={`text-[10px] font-display font-bold uppercase tracking-widest transition-all duration-300 hover:text-primary ${lang === l ? 'text-primary' : scrolled || !isDarkHero ? 'text-secondary/60' : 'text-white/60'}`}
               >
                 {l}
-              </button>
+              </a>
             ))}
           </div>
 
@@ -280,7 +287,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
           </motion.button>
         </div>
 
-        <button className="md:hidden ml-auto" aria-label={lang === 'ro' ? 'Meniu' : lang === 'ru' ? 'Меню' : 'Menu'} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+        <button className={`${mobileNav} ml-auto`} aria-label={lang === 'ro' ? 'Meniu' : lang === 'ru' ? 'Меню' : 'Menu'} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X size={24} className={scrolled || !isDarkHero ? 'text-secondary' : 'text-white'} /> : <Menu size={24} className={scrolled || !isDarkHero ? 'text-secondary' : 'text-white'} />}
         </button>
       </div>
@@ -291,20 +298,25 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-white shadow-2xl p-8 flex flex-col gap-6 md:hidden"
+            className={`absolute top-full left-0 w-full bg-white shadow-2xl p-8 flex flex-col gap-6 ${mobileNav}`}
           >
             <div className="flex gap-4 mb-4 border-b border-gray-100 pb-4">
               {(['ro', 'ru', 'en'] as Language[]).map((l) => (
-                <button
+                <a
                   key={l}
-                  onClick={() => { changeLanguage(l); setIsOpen(false); }}
-                  disabled={!languageAvailable(l)}
+                  href={languageHref(l)}
+                  hrefLang={l}
+                  data-locale-switch={l}
+                  onClick={event => { if (l === lang || !languageAvailable(l)) event.preventDefault(); setIsOpen(false); }}
+                  aria-current={l === lang ? 'page' : undefined}
+                  aria-disabled={!languageAvailable(l) || undefined}
+                  tabIndex={!languageAvailable(l) ? -1 : undefined}
                   title={!languageAvailable(l) ? unavailableLanguage : undefined}
                   aria-label={!languageAvailable(l) ? `${l.toUpperCase()}: ${unavailableLanguage}` : undefined}
                   className={`text-xs font-bold uppercase tracking-widest ${lang === l ? 'text-primary' : 'text-secondary'}`}
                 >
                   {l}
-                </button>
+                </a>
               ))}
             </div>
             {t.nav.map((item, idx) => {
@@ -835,7 +847,7 @@ const WhyUsSection = ({ lang }: { lang: Language }) => {
             >
               <div className="overflow-hidden aspect-[4/5] lg:aspect-square">
                 <img 
-                  src="/team4.png" 
+                  src="/images/optimized-20261121-v1/team4.webp"
                   className="w-full h-full object-cover transition-all duration-1000 group-hover:scale-110 group-hover:brightness-110"
                   alt="Team"
                   referrerPolicy="no-referrer"
@@ -864,7 +876,7 @@ const CorporateGatewaySection = ({ lang }: { lang: Language }) => {
     <section className="py-24 bg-secondary text-white relative overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img 
-          src="/building 2.png" 
+          src="/images/optimized-20261121-v1/building-2.webp"
           className="w-full h-auto object-cover opacity-40"
           alt="Corporate Background"
         />
@@ -1318,6 +1330,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <Route path="/renewable-energy" element={<RenewableEnergyPage lang={lang} />} />
           <Route path="/property-assets" element={<PropertyAssetsPage lang={lang} />} />
           <Route path="/oferte/flote-auto" element={<FleetAutoPage lang={lang} />} />
+          <Route path="/oferte/pi-insurance-it" element={lang === 'ro' ? <Navigate to="/servicii/asigurare-raspundere-profesionala" replace /> : <NotFoundPage lang={lang} />} />
           <Route path="/oferte/transportatori-auto" element={<FleetAutoPage lang={lang} />} />
           <Route path="/business/transport-logistica" element={lang === 'ro' ? <Navigate to="/oferte/flote-auto" replace /> : <FleetAutoPage lang={lang} />} />
           <Route path="/servicii/asigurari-constructii-car-ear" element={<CarEarPage lang={lang} />} />

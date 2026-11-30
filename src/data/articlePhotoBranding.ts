@@ -36,6 +36,10 @@ for(const [name,defaultColor] of [['casco-inspectie','white'],['rca-calcul','bla
 
 for(const asset of Object.values(catalogMedia20261112)){articlePhotoBranding[asset.image]={source:asset.source,defaultColor:asset.defaultColor};}
 
+for (const name of ['flota-corporate', 'continuitate-productie']) {
+ articlePhotoBranding[`/images/articles/moldova/${name}-corner-20261121.webp`] = { source: `/images/articles/moldova/${name}-scene-20261121.webp`, defaultColor: 'black' };
+}
+
 // Recovered clean versions keep the existing scene. The logo belongs to the
 // displayed photo box so object-cover cannot cut it off on narrow screens.
 for(const [name,hero] of [
@@ -52,3 +56,17 @@ for(const [name,hero] of [
  articlePhotoBranding[`/images/articles/moldova/${name}.webp`]=item;
  if(hero)articlePhotoBranding[`/images/articles/moldova/${hero}.webp`]=item;
 }
+
+// Imaginea 1200x630 a articolului CMR: pagina afișează aceeași scenă curată, cu logo-ul suprapus.
+articlePhotoBranding['/images/articles/moldova/ing-broker-cmr-transport-international-2026.webp']=articlePhotoBranding['/images/articles/moldova/transportator-cmr-20261107.webp'];
+
+// Imaginile 1200x630 ale articolelor RCG și pierdere de profit: pagina afișează scena curată, cu logo-ul suprapus.
+articlePhotoBranding['/images/articles/moldova/ing-broker-raspundere-civila-generala-2026.webp']=articlePhotoBranding['/images/articles/moldova/raspundere-generala-audit-corner-20261111.webp'];
+articlePhotoBranding['/images/articles/moldova/ing-broker-pierdere-profit-intrerupere-2026.webp']=articlePhotoBranding['/images/articles/moldova/continuitate-productie-corner-20261121.webp'];
+
+// Imaginea 1200x630 a articolului cargo: pagina afișează scena curată, cu logo-ul suprapus.
+articlePhotoBranding['/images/articles/moldova/ing-broker-cargo-marfa-transport-2026.webp']=articlePhotoBranding['/images/articles/moldova/cargo-marfa-audit-corner-20261111.webp'];
+
+// Imaginile 1200x630 ale articolelor medical și D&O: pagina afișează scena curată, cu logo-ul suprapus.
+articlePhotoBranding['/images/articles/moldova/ing-broker-asigurare-medicala-angajati-2026.webp']=articlePhotoBranding['/images/articles/moldova/sanatate-privata-corner-health-20261112.webp'];
+articlePhotoBranding['/images/articles/moldova/ing-broker-asigurare-do-administratori-2026.webp']=articlePhotoBranding['/images/articles/moldova/asigurare-raspundere-directori-do-moldova.webp'];

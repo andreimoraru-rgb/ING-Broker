@@ -25,6 +25,7 @@ import { SEO } from '../components/SEO';
 import { SchemaMarkup } from '../components/SchemaMarkup';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '../utils/schema';
 import { Language } from '../translations';
+import { RelatedResources } from '../components/RelatedResources';
 
 interface ConstructionShieldPageProps {
   lang: Language;
@@ -265,7 +266,7 @@ export const ConstructionShieldPage: React.FC<ConstructionShieldPageProps> = ({ 
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&q=90" 
-            alt="Construction site" 
+            alt={lang === 'ro' ? 'Echipă cu căști și veste de protecție pe un șantier' : lang === 'ru' ? 'Команда в защитных касках и жилетах на строительной площадке' : 'A team wearing safety helmets and vests on a construction site'}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px]" />
@@ -384,7 +385,7 @@ export const ConstructionShieldPage: React.FC<ConstructionShieldPageProps> = ({ 
             <div className="relative">
               <img 
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=85" 
-                alt="Construction coverage" 
+                alt={lang === 'ro' ? 'Muncitori cu echipament de protecție execută lucrări pe șantier' : lang === 'ru' ? 'Рабочие в защитном снаряжении выполняют работы на стройплощадке' : 'Workers wearing protective equipment carry out work on a construction site'}
                 className="rounded-3xl shadow-2xl"
               />
               <div className="absolute -bottom-10 -left-10 bg-primary p-8 rounded-2xl text-white shadow-xl hidden md:block">
@@ -435,49 +436,50 @@ export const ConstructionShieldPage: React.FC<ConstructionShieldPageProps> = ({ 
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
-        </div>
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tighter mb-8 italic">
-            {lang === 'ro' ? 'Pregătit pentru următorul proiect?' : lang === 'ru' ? 'Готовы к следующему проекту?' : 'Ready for your next project?'}
-          </h2>
-          <p className="text-xl text-white/80 font-light mb-12">
-            {lang === 'ro' ? 'Trimite descrierea proiectului și cerințele contractuale. Confirmăm ce poate fi analizat, documentele și eventualele costuri, fără promisiunea emiterii unei garanții.' : lang === 'ru' ? 'Отправьте описание проекта и договорные требования. Уточним возможности анализа, документы и возможные расходы, без обещания выдачи гарантии.' : 'Send the project description and contractual requirements. We will clarify the scope of assessment, documents and any costs, without promising bond issuance.'}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button onClick={() => navigate('/contact')} className="px-12 py-5 bg-white text-primary font-bold rounded-xl hover:bg-slate-100 transition-all shadow-2xl">
-              {c.cta}
-            </button>
-            <a href="tel:+37379030209" className="px-12 py-5 bg-transparent border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-all flex items-center justify-center gap-3">
-              <Phone size={20} />
-              {lang === 'ro' ? 'Sună acum' : lang === 'ru' ? 'Позвонить' : 'Call now'}
-            </a>
+      <RelatedResources lang={lang} topic="construction" />
+
+      {/* Final project enquiry - replaces the oversized red CTA and duplicate contact strip. */}
+      <section id="solicita-discutie" aria-labelledby="construction-cta-title" className="bg-[#f4f6f8] border-t border-slate-200 py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3 mb-5">
+              <span aria-hidden="true" className="w-10 h-px bg-primary" />
+              <span className="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-slate-600">Construction Shield 360</span>
+            </div>
+            <h2 id="construction-cta-title" className="text-4xl md:text-5xl font-display font-semibold text-slate-900 tracking-tight leading-[1.12] mb-6">
+              {lang === 'ro' ? 'Pregătit pentru următorul proiect?' : lang === 'ru' ? 'Готовы к следующему проекту?' : 'Ready for your next project?'}
+            </h2>
+            <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8">
+              {lang === 'ro' ? 'Trimite descrierea proiectului și cerințele contractuale. Confirmăm ce poate fi analizat, documentele și eventualele costuri, fără promisiunea emiterii unei garanții.' : lang === 'ru' ? 'Отправьте описание проекта и договорные требования. Уточним возможности анализа, документы и возможные расходы, без обещания выдачи гарантии.' : 'Send the project description and contractual requirements. We will clarify the scope of assessment, documents and any costs, without promising bond issuance.'}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 flex-wrap">
+              <button type="button" onClick={() => navigate('/contact')} className="min-h-[54px] px-6 py-4 bg-primary border border-primary text-white font-display font-bold text-[11px] uppercase tracking-[0.12em] text-center hover:bg-primary-dark transition-colors shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                {c.cta}
+              </button>
+              <a href="tel:+37379030209" className="min-h-[54px] px-6 py-4 bg-white border border-primary/30 text-primary font-display font-bold text-[11px] uppercase tracking-[0.12em] text-center inline-flex items-center justify-center hover:bg-red-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                {lang === 'ro' ? 'Sună acum' : lang === 'ru' ? 'Позвонить' : 'Call now'}
+              </a>
+            </div>
+          </div>
+          <div className="min-w-0 bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-sm">
+            <h3 className="font-display text-2xl font-semibold text-slate-900 tracking-tight mb-5">Moraru Andrei</h3>
+            <div className="grid gap-3">
+              <a href="tel:+37369526003" className="flex items-center gap-4 border border-slate-200 rounded-lg p-4 hover:border-primary/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span className="w-11 h-11 rounded-lg border border-slate-200 flex items-center justify-center shrink-0"><Phone size={21} className="text-primary" aria-hidden="true" /></span>
+                <span className="min-w-0"><span className="block text-[10px] font-display uppercase tracking-wider text-slate-600">{lang === 'ro' ? 'Telefon' : lang === 'ru' ? 'Телефон' : 'Telephone'}</span><span className="block text-base font-display font-semibold text-slate-900">+373 69 526 003</span></span>
+              </a>
+              <a href="mailto:andrei.moraru@ingbroker.md" className="flex items-center gap-4 border border-slate-200 rounded-lg p-4 hover:border-primary/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span className="w-11 h-11 rounded-lg border border-slate-200 flex items-center justify-center shrink-0"><Mail size={21} className="text-primary" aria-hidden="true" /></span>
+                <span className="min-w-0"><span className="block text-[10px] font-display uppercase tracking-wider text-slate-600">E-mail</span><span className="block text-base font-display font-semibold text-slate-900 break-all">andrei.moraru@ingbroker.md</span></span>
+              </a>
+              <div className="flex items-center gap-4 border border-slate-200 rounded-lg p-4">
+                <span className="w-11 h-11 rounded-lg border border-slate-200 flex items-center justify-center shrink-0"><MapPin size={21} className="text-primary" aria-hidden="true" /></span>
+                <span className="min-w-0"><span className="block text-[10px] font-display uppercase tracking-wider text-slate-600">{lang === 'ro' ? 'Adresă' : lang === 'ru' ? 'Адрес' : 'Address'}</span><span className="block text-sm leading-relaxed text-slate-700">{lang === 'ro' ? 'Municipiul Chișinău, str. Pan Halippa 9, Republica Moldova' : lang === 'ru' ? 'Кишинёв, ул. Пан Халиппа 9, Республика Молдова' : 'Chișinău, 9 Pan Halippa Street, Republic of Moldova'}</span></span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Footer Info */}
-      <footer className="py-12 bg-slate-900 border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-12 text-white/40 text-xs">
-            <div className="flex items-center gap-3">
-              <MapPin size={18} className="text-primary" />
-              municipiul Chișinău, strada Pan Halippa 9, Republica Moldova
-            </div>
-            <div className="flex items-center gap-3">
-              <Mail size={18} className="text-primary" />
-              andrei.moraru@ingbroker.md
-            </div>
-            <div className="flex items-center gap-3">
-              <Phone size={18} className="text-primary" />
-              +373 69 526 003
-            </div>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 };

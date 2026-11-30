@@ -57,8 +57,8 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
         },
         {
           id: 'drone-liability',
-          title: 'Asigurare Răspundere Drone',
-          desc: 'Verificarea răspunderii față de terți și a eventualelor opțiuni pentru dronă. Tipul operațiunilor, teritoriul și condițiile trebuie confirmate.',
+          title: 'Asigurare Drone - RC și CASCO',
+          desc: 'Asigurare de răspundere civilă și AEROCASCO pentru drone. Compară opțiunile și inițiază comanda online prin uas.md; condițiile se confirmă la ofertare.',
           image: '/asigurare-drone-moldova/assets/business.webp',
           link: '/asigurare-drone-moldova/'
         },
@@ -120,8 +120,8 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
         },
         {
           id: 'drone-liability',
-          title: 'Страхование ответственности дронов',
-          desc: 'Проверка ответственности перед третьими лицами и возможных вариантов для самого дрона. Операции, территория и условия требуют подтверждения.',
+          title: 'Страхование дронов - RC и КАСКО',
+          desc: 'Гражданская ответственность и АЭРОКАСКО для дронов. Сравните варианты и начните оформление онлайн на uas.md; условия подтверждаются при оформлении.',
           image: '/asigurare-drone-moldova/assets/business.webp',
           link: '/ru/asigurare-drone-moldova/'
         },
@@ -183,8 +183,8 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
         },
         {
           id: 'drone-liability',
-          title: 'Drone Liability Insurance',
-          desc: 'Review of third-party liability and possible options for the drone itself. Operations, territory and conditions need to be confirmed.',
+          title: 'Drone Insurance - Liability & CASCO',
+          desc: 'Drone third-party liability and AEROCASCO. Compare options and start your order online via uas.md; terms are confirmed at quotation.',
           image: '/asigurare-drone-moldova/assets/business.webp',
           link: '/en/asigurare-drone-moldova/'
         },
@@ -221,7 +221,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
       <section className="relative pt-64 pb-32 overflow-hidden mb-16 min-h-[600px] flex items-start">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/solutii-1.png" 
+            src="/images/optimized-20261121-v1/solutii-1.webp"
             alt="Corporate Solutions" 
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
