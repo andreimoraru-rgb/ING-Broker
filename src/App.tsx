@@ -161,14 +161,14 @@ const products: Product[] = [
   }
 ];
 
-// Punctul de focalizare al imaginii din cardul de produs (object-position).
-// Imaginile sunt verticale; valorile țin în cadrul 6:5 titlul de pe broșură și obiectul (mașina, avionul, piciorul).
-const productImageFocus: Record<string, string> = {
-  rca: '50% 38%',
-  'carte-verde': '50% 39%',
-  casco: '50% 39%',
-  medicala: '50% 50%',
-  accidente: '50% 77%',
+// Imagini pregătite pentru cardurile de produs, în formatul cardului (6:5, 960x800).
+// Broșura și obiectul intră întregi; fundalul e prelungit lateral. Paginile de produs folosesc în continuare originalele.
+const productCardImage: Record<string, string> = {
+  rca: '/images/carduri-20261130/rca-card.webp',
+  'carte-verde': '/images/carduri-20261130/carte-verde-card.webp',
+  casco: '/images/carduri-20261130/casco-card.webp',
+  medicala: '/images/carduri-20261130/medicala-card.webp',
+  accidente: '/images/carduri-20261130/accidente-card.webp',
 };
 
 const faqs = [
@@ -603,11 +603,12 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
       }}
     >
       <div className="relative aspect-[6/5] overflow-hidden bg-gray-100">
-        {/* Imaginea umple blocul; punctul de focalizare per card ține în cadru titlul de pe broșură și obiectul */}
+        {/* Imaginea umple blocul; varianta de card are deja formatul 6:5, deci broșura și obiectul intră întregi */}
         <img
-          src={product.image}
+          src={productCardImage[product.id] ?? product.image}
           alt={product.title}
-          style={{ objectPosition: productImageFocus[product.id] ?? '50% 50%' }}
+          width={960}
+          height={800}
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           referrerPolicy="no-referrer"
           loading="lazy"
