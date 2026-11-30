@@ -26,7 +26,7 @@ import {
   Languages
 } from 'lucide-react';
 import { translations, productTranslations, faqTranslations, Language } from './translations';
-import { localBusinessSchema, faqSchema, howToSchema } from './utils/schema';
+import { localBusinessSchema, websiteSchema, faqSchema, howToSchema } from './utils/schema';
 import { SiteMetadata } from './components/SiteMetadata';
 import { localizedPath, splitLocale } from './utils/localizedRoutes';
 import { BusinessPage } from './pages/BusinessPage';
@@ -1230,7 +1230,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           description={seo.description}
           lang={lang}
           schema={lbSchema}
-          schemas={[]}
+          schemas={[websiteSchema(lang)]}
         />
         <ScrollToTop />
         <Navbar lang={lang} setLang={setLang} scrolled={scrolled} onOpenCalculator={() => setIsCalculatorOpen(true)} />

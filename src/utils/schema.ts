@@ -41,6 +41,21 @@ export function localBusinessSchema() {
   };
 }
 
+/** Schema WebSite - doar pe homepage, legată de organizație prin @id */
+export function websiteSchema(lang: 'ro' | 'ru' | 'en') {
+  const path = lang === 'ro' ? '/' : `/${lang}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://www.ingbroker.md/#website",
+    "url": `https://www.ingbroker.md${path}`,
+    "name": "ING Broker",
+    "alternateName": "Insurance ING Broker SRL",
+    "inLanguage": lang,
+    "publisher": { "@id": "https://www.ingbroker.md/#organization" }
+  };
+}
+
 /** FAQ schema - primește array de întrebări/răspunsuri */
 /** Autorul articolului: Person dacă numele are funcție după virgulă („Nume, Funcție Firmă”), altfel Organization. */
 export function authorSchema(author: string, origin: string) {
