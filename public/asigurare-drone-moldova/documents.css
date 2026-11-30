@@ -153,7 +153,7 @@ button,summary,input[type="button"],input[type="submit"],input[type="reset"],.bu
 }
 .faq-heading h2{margin:0}
 .faq-heading>p:last-child{margin:0;max-width:520px}
-.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;align-items:start}
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;align-items:start;border-top:0}
 .faq details{
  min-width:0;border:1px solid #e3e8ed;border-radius:3px;
  background:#fff;transition:background .25s,border-color .25s
