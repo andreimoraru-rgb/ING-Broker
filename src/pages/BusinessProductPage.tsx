@@ -140,6 +140,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
       />
       
       {/* Back Button */}
+      {productId !== 'benefits' && (
       <div className="fixed top-32 left-6 z-50">
         <motion.button
           initial={{ opacity: 0, x: -20 }}
@@ -163,6 +164,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
           </span>
         </motion.button>
       </div>
+      )}
 
       {/* Hero Section */}
       <section className="relative h-screen min-h-[700px] flex items-start pt-64 overflow-hidden">

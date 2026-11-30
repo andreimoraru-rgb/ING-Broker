@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Language } from '../translations';
 import { SEO } from '../components/SEO';
 import { motion, AnimatePresence } from 'motion/react';
-import { Phone, Mail, ShieldCheck, ArrowRight, ArrowLeft, Truck, ChevronDown } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Phone, Mail, ShieldCheck, ArrowRight, Truck, ChevronDown } from 'lucide-react';
 
 interface FleetAutoPageProps {
   lang: Language;
@@ -130,15 +129,10 @@ const faqs = [
 ];
 
 export const FleetAutoPage: React.FC<FleetAutoPageProps> = ({ lang }) => {
-  const navigate = useNavigate();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const handleScroll = () => setIsScrolled(window.scrollY > 100);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const schema = {
@@ -230,27 +224,7 @@ export const FleetAutoPage: React.FC<FleetAutoPageProps> = ({ lang }) => {
       />
 
       {/* Back Button */}
-      <div className="fixed top-32 left-6 z-50">
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={() => navigate('/oferte')}
-          className={`flex items-center gap-4 px-6 py-3 backdrop-blur-md border rounded-none text-[10px] font-bold uppercase tracking-[0.2em] transition-all shadow-lg hover:shadow-xl group ${
-            isScrolled
-              ? 'bg-white border-gray-200 text-secondary hover:bg-gray-50'
-              : 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
-          }`}
-        >
-          <div className="p-1 group-hover:-translate-x-1 transition-transform text-primary">
-            <ArrowLeft size={16} strokeWidth={3} />
-          </div>
-          <span>
-            {lang === 'ru' ? 'Назад к Предложениям' : lang === 'en' ? 'Back to Offers' : 'Înapoi la Oferte'}
-          </span>
-        </motion.button>
-      </div>
+
 
       {/* Hero */}
       <section className="relative h-screen min-h-[700px] flex items-start pt-64 overflow-hidden">

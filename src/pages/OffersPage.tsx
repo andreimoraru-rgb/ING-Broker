@@ -277,7 +277,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
               >
                 {offer.link && (offer.link.startsWith('http') || offer.link.endsWith('.html') || offer.link.endsWith('.pdf') || offer.link.startsWith('/')) ? (
                   <a 
-                    href={offer.link.endsWith('.html') ? offer.link : localizedPath(offer.link, lang)}
+                    href={offer.link.endsWith('.html') ? offer.link : offer.id === 'saloane-auto' && lang !== 'ro' ? '/saloane-auto?lang=' + lang : localizedPath(offer.link, lang)}
                     target={(offer.link.endsWith('.html') || offer.link.endsWith('.pdf')) ? "_blank" : undefined}
                     rel={(offer.link.endsWith('.html') || offer.link.endsWith('.pdf')) ? "noopener noreferrer" : undefined}
                     className="flex flex-col flex-grow"
@@ -298,13 +298,6 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
                       <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-grow">
                         {offer.desc}
                       </p>
-                      {offer.id === 'car-ear' && (
-                        <div className="mb-6">
-                          <button className="w-full bg-primary text-white py-3 rounded-lg font-bold text-[10px] uppercase tracking-widest hover:bg-secondary transition-all shadow-lg shadow-primary/20">
-                            {lang === 'ro' ? 'Vezi Detalii Construction Shield' : lang === 'ru' ? 'Подробнее о Construction Shield' : 'View Construction Shield Details'}
-                          </button>
-                        </div>
-                      )}
                       <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary group-hover:text-secondary transition-colors mt-auto">
                         {c.cta}
                         <ArrowRight size={14} />
@@ -332,13 +325,6 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
                       <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-grow">
                         {offer.desc}
                       </p>
-                      {offer.id === 'car-ear' && (
-                        <div className="mb-6">
-                          <button className="w-full bg-primary text-white py-3 rounded-lg font-bold text-[10px] uppercase tracking-widest hover:bg-secondary transition-all shadow-lg shadow-primary/20">
-                            {lang === 'ro' ? 'Vezi Detalii Construction Shield' : lang === 'ru' ? 'Подробнее о Construction Shield' : 'View Construction Shield Details'}
-                          </button>
-                        </div>
-                      )}
                       <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary group-hover:text-secondary transition-colors mt-auto">
                         {c.cta}
                         <ArrowRight size={14} />

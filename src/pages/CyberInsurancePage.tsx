@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { useNavigate } from 'react-router-dom';
 import {
   Shield,
   CheckCircle2,
@@ -26,17 +25,10 @@ interface CyberInsurancePageProps {
 }
 
 export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) => {
-  const navigate = useNavigate();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const content = cyberContent;
@@ -83,22 +75,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       />
 
       {/* Back button */}
-      <div className="absolute top-32 left-6 z-30">
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={() => navigate('/')}
-          className={`cyber-action cyber-action--secondary ${
-            isScrolled
-              ? ''
-              : 'cyber-action--on-dark'
-          }`}
-        >
-          <span className="cyber-action__label">{lang === 'ro' ? 'Înapoi la Acasă' : lang === 'ru' ? 'Назад на Главную' : 'Back to Home'}</span>
-        </motion.button>
-      </div>
+
 
       {/* Hero */}
       <section className="relative min-h-[85vh] flex items-center overflow-hidden pt-52 pb-12">
