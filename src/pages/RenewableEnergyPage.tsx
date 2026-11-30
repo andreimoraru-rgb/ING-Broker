@@ -95,7 +95,7 @@ export const RenewableEnergyPage: React.FC<RenewableEnergyPageProps> = ({ lang }
       {/* Trust Strip */}
       <section className="bg-white border-b border-gray-100 py-12">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="offer-trust-strip grid grid-cols-2 lg:grid-cols-4 gap-12">
             {translations[lang].trustStripBenefits.map((text, i) => (
               <div key={i} className="flex items-center gap-5 group cursor-default">
                 <div className="w-14 h-14 border border-gray-100 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500">

@@ -8,3 +8,5 @@ html:has(.offer-return-link){scroll-padding-top:188px}
 @media(prefers-reduced-motion:reduce){.offer-return-link{transition:none}}
 
 @media(min-width:1001px){body:has(.offer-return-link) .pi-landing .hero .wrap{padding-top:104px}}
+
+@media(max-width:700px){html[lang="ru"] body:has(.offer-return-link) main h1{overflow-wrap:anywhere}html[lang="ru"] body:has(.offer-return-link) .offer-trust-strip>.group{flex-wrap:wrap}}
