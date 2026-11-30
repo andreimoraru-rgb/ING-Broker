@@ -43,7 +43,7 @@ const ro: PiLandingContent = {
   demand: {
     eyebrow: 'Răspunderea personală',
     title: 'Când răspunde personal conducerea',
-    intro: 'Firma răspunde pentru datoriile ei, dar administratorul poate fi chemat să plătească din averea proprie pentru o decizie greșită. Legislația Republicii Moldova nu obligă, ca regulă generală, firmele să încheie asigurarea D&O.',
+    intro: 'Administratorul poate fi chemat să plătească din averea proprie pentru o decizie greșită. Legislația Republicii Moldova nu obligă, ca regulă generală, la asigurarea D&O.',
     rows: [
       { who: 'Insolvența firmei', rule: 'Administratorul insolvabilității sau lichidatorul poate cere instanței ca o parte din datorii să fie suportată de conducători.' },
       { who: 'Asociați și acționari', rule: 'Pot cere administratorului repararea prejudiciului cauzat societății prin gestiune neglijentă.' },
@@ -54,7 +54,7 @@ const ro: PiLandingContent = {
   risks: {
     eyebrow: 'Riscuri pentru conducere',
     title: 'De la decizie la pretenție',
-    intro: 'Exemplele sunt ipotetice și arată cum ajunge o decizie de conducere la o cerere de bani adresată personal. Acoperirea fiecărui caz depinde de poliță.',
+    intro: 'Exemplele sunt ipotetice și arată cum ajunge o decizie de conducere la o cerere de bani. Acoperirea depinde de poliță.',
     head: ['Situație', 'Ce se întâmplă', 'Ce se cere conducerii'],
     rows: [
       ['Insolvența firmei', 'Datoriile rămân neplătite, iar lichidatorul analizează deciziile conducerii', 'Plata unei părți din datorii din averea personală'],
@@ -140,16 +140,14 @@ const ro: PiLandingContent = {
     note: 'Cererea nu înseamnă acceptarea riscului. Prețul îl stabilește asigurătorul, după analiza dosarului. Datele personale ale conducătorilor se cer doar dacă asigurătorul le solicită.',
   },
   faq: {
-    title: 'Întrebări frecvente despre asigurarea D&O',
+    title: 'Întrebări frecvente',
     items: [
       { q: 'Ce este asigurarea D&O?', a: 'Asigurarea D&O (Directors and Officers Liability) este asigurarea de răspundere a directorilor și administratorilor. Plătește pretențiile formulate personal împotriva conducerii pentru deciziile de gestiune și costul apărării, în limitele poliței.' },
       { q: 'Este obligatorie asigurarea D&O în Moldova?', a: 'Legislația Republicii Moldova nu obligă, ca regulă generală, firmele să încheie această asigurare. Cerința poate veni de la asociați, investitori, finanțatori sau cumpărători.' },
       { q: 'Răspunde administratorul unui SRL cu averea personală?', a: 'Poate răspunde, de exemplu pentru prejudiciul cauzat societății sau, în insolvență, pentru o parte din datoriile firmei, dacă instanța constată vina lui. Polița D&O preia în aceste cazuri costul apărării și despăgubirea, dacă fapta este acoperită.' },
       { q: 'Ce înseamnă Side A, Side B și Side C?', a: 'Side A plătește direct persoana când firma nu o poate despăgubi. Side B rambursează firma care și-a despăgubit conducătorii. Side C acoperă firma însăși, iar la societățile listate se limitează de regulă la valorile mobiliare.' },
       { q: 'Acoperă polița D&O amenzile fiscale?', a: 'Amenzile și penalitățile care nu pot fi asigurate potrivit legii rămân în afara poliței. Costul apărării directorului într-o procedură legată de ele poate fi acoperit.' },
-      { q: 'Sunt acoperiți și foștii administratori?', a: 'De regulă da: polițele includ conducătorii trecuți, actuali și viitori, pentru pretențiile formulate cât polița este activă. Lista exactă a persoanelor se confirmă în ofertă.' },
       { q: 'Plătește polița avocatul înainte de hotărârea instanței?', a: 'Multe polițe avansează costul apărării pe parcursul procesului sau al anchetei. Dacă instanța stabilește definitiv o fraudă sau o faptă intenționată, asigurătorul poate cere înapoi sumele plătite.' },
-      { q: 'Ce se întâmplă cu polița D&O la vânzarea firmei?', a: 'La schimbarea controlului polița trece de obicei în regim de run-off: acoperă doar faptele de dinainte de tranzacție, pentru o perioadă stabilită. Durata se negociază înainte de vânzare.' },
     ],
   },
   final: {
@@ -203,7 +201,7 @@ const ru: PiLandingContent = {
   demand: {
     eyebrow: 'Личная ответственность',
     title: 'Когда руководство отвечает лично',
-    intro: 'Компания отвечает по своим долгам, но администратора могут обязать платить из личных средств за ошибочное решение. Законодательство Республики Молдова, как общее правило, не обязывает компании заключать страхование D&O.',
+    intro: 'Администратора могут обязать платить из личных средств за ошибочное решение. Законодательство Республики Молдова, как общее правило, не обязывает страховать D&O.',
     rows: [
       { who: 'Банкротство компании', rule: 'Администратор неплатёжеспособности или ликвидатор может просить суд возложить часть долгов на руководителей.' },
       { who: 'Участники и акционеры', rule: 'Могут требовать от администратора возмещения ущерба, причинённого обществу небрежным управлением.' },
@@ -214,7 +212,7 @@ const ru: PiLandingContent = {
   risks: {
     eyebrow: 'Риски для руководства',
     title: 'От решения к претензии',
-    intro: 'Примеры условные и показывают, как управленческое решение превращается в денежное требование к конкретному человеку. Покрытие каждого случая зависит от полиса.',
+    intro: 'Примеры условные и показывают, как управленческое решение превращается в денежное требование. Покрытие зависит от полиса.',
     head: ['Ситуация', 'Что происходит', 'Что требуют от руководства'],
     rows: [
       ['Банкротство компании', 'Долги остаются неоплаченными, ликвидатор анализирует решения руководства', 'Оплату части долгов из личного имущества'],
@@ -300,16 +298,14 @@ const ru: PiLandingContent = {
     note: 'Запрос не означает принятия риска. Цену устанавливает страховщик после анализа досье. Персональные данные руководителей передаются, только если их запрашивает страховщик.',
   },
   faq: {
-    title: 'Частые вопросы о страховании D&O',
+    title: 'Частые вопросы',
     items: [
       { q: 'Что такое страхование D&O?', a: 'Страхование D&O (Directors and Officers Liability) это страхование ответственности директоров и руководителей. Оно оплачивает претензии, предъявленные лично руководству за управленческие решения, и расходы на защиту в пределах полиса.' },
       { q: 'Обязательно ли страхование D&O в Молдове?', a: 'Законодательство Республики Молдова, как общее правило, не обязывает компании заключать такое страхование. Требование может исходить от участников, инвесторов, кредиторов или покупателей.' },
       { q: 'Отвечает ли директор ООО личным имуществом?', a: 'Может отвечать, например за ущерб, причинённый обществу, или при банкротстве за часть долгов компании, если суд установит его вину. Полис D&O в таких случаях берёт на себя расходы на защиту и возмещение, если действие покрыто.' },
       { q: 'Что означают Side A, Side B и Side C?', a: 'Side A платит лицу напрямую, когда компания не может ему возместить. Side B компенсирует компании выплаты руководителям. Side C покрывает саму компанию, а для публичных обществ обычно ограничена ценными бумагами.' },
       { q: 'Покрывает ли полис D&O налоговые штрафы?', a: 'Штрафы и пени, которые по закону не подлежат страхованию, остаются вне полиса. Расходы на защиту директора в связанной с ними процедуре могут быть покрыты.' },
-      { q: 'Застрахованы ли бывшие руководители?', a: 'Как правило да: полисы включают прошлых, текущих и будущих руководителей по претензиям, предъявленным в период действия полиса. Точный список лиц подтверждается в предложении.' },
       { q: 'Оплачивает ли полис адвоката до решения суда?', a: 'Многие полисы авансируют расходы на защиту во время процесса или проверки. Если суд окончательно установит мошенничество или умысел, страховщик может потребовать возврата выплаченных сумм.' },
-      { q: 'Что происходит с полисом D&O при продаже компании?', a: 'При смене контроля полис обычно переходит в режим run-off: покрывает только действия до сделки в течение установленного срока. Срок согласовывается до продажи.' },
     ],
   },
   final: {
@@ -363,7 +359,7 @@ const en: PiLandingContent = {
   demand: {
     eyebrow: 'Personal liability',
     title: 'When management is personally liable',
-    intro: 'A company answers for its own debts, but a director can be ordered to pay from personal assets for a wrong decision. As a general rule, Moldovan law does not require companies to buy D&O insurance.',
+    intro: 'A director can be ordered to pay from personal assets for a wrong decision. As a general rule, Moldovan law does not require D&O insurance.',
     rows: [
       { who: 'Company insolvency', rule: 'The insolvency administrator or liquidator can ask the court to put part of the debts on the managers.' },
       { who: 'Shareholders', rule: 'Can claim compensation from a director for loss caused to the company by negligent management.' },
@@ -374,7 +370,7 @@ const en: PiLandingContent = {
   risks: {
     eyebrow: 'Risks for management',
     title: 'From decision to claim',
-    intro: 'The examples are hypothetical and show how a management decision turns into a money claim against a person. Cover for each case depends on the policy.',
+    intro: 'The examples are hypothetical and show how a management decision turns into a money claim. Cover depends on the policy.',
     head: ['Situation', 'What happens', 'What is claimed from management'],
     rows: [
       ['Company insolvency', 'Debts stay unpaid and the liquidator reviews management decisions', 'Payment of part of the debts from personal assets'],
@@ -460,16 +456,14 @@ const en: PiLandingContent = {
     note: 'A request does not mean the risk is accepted. The insurer sets the price after reviewing the file. Personal data of managers is shared only if the insurer asks for it.',
   },
   faq: {
-    title: 'Frequently asked questions about D&O insurance',
+    title: 'Frequently asked questions',
     items: [
       { q: 'What is D&O insurance?', a: 'D&O (Directors and Officers Liability) insurance covers the personal liability of directors and managers. It pays claims made personally against management for business decisions and the cost of defence, within the policy limits.' },
       { q: 'Is D&O insurance mandatory in Moldova?', a: 'As a general rule, Moldovan law does not require companies to buy it. The requirement can come from shareholders, investors, lenders or buyers.' },
       { q: 'Is the director of an LLC liable with personal assets?', a: 'They can be, for example for loss caused to the company or, in insolvency, for part of the company’s debts if the court finds them at fault. A D&O policy then takes on defence costs and compensation, if the act is covered.' },
       { q: 'What do Side A, Side B and Side C mean?', a: 'Side A pays the person directly when the company cannot indemnify them. Side B reimburses the company for indemnifying its managers. Side C covers the company itself and, for listed companies, is usually limited to securities claims.' },
       { q: 'Does D&O cover tax fines?', a: 'Fines and penalties that cannot be insured by law stay outside the policy. The cost of defending the director in related proceedings can be covered.' },
-      { q: 'Are former directors covered?', a: 'Usually yes: policies include past, current and future managers for claims made while the policy is in force. The exact list of persons is confirmed in the quote.' },
       { q: 'Does the policy pay the lawyer before a court ruling?', a: 'Many policies advance defence costs during a case or an investigation. If a court finally establishes fraud or intent, the insurer can claim the amounts back.' },
-      { q: 'What happens to a D&O policy when the company is sold?', a: 'On a change of control the policy usually goes into run-off: it covers only acts before the deal, for a set period. The period is negotiated before the sale.' },
     ],
   },
   final: {
