@@ -1,3 +1,4 @@
+import { OfferReturnLink } from './components/OfferReturnLink';
 import React, { useState, useEffect } from 'react'; 
 import { BrowserRouter, MemoryRouter, Routes, Route, Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
@@ -1341,6 +1342,8 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <Route path="/servicii/asigurare-cyber-moldova" element={<CyberInsurancePage lang={lang} />} />
           <Route path="*" element={<NotFoundPage lang={lang} />} />
         </Routes>
+
+        <OfferReturnLink lang={lang} />
 
         {/* Back to Top */}
         <motion.button

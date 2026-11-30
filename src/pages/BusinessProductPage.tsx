@@ -140,6 +140,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
       />
       
       {/* Back Button */}
+      {productId !== 'benefits' && (
       <div className="fixed top-32 left-6 z-50">
         <motion.button
           initial={{ opacity: 0, x: -20 }}
@@ -163,6 +164,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
           </span>
         </motion.button>
       </div>
+      )}
 
       {/* Hero Section */}
       <section className="relative h-screen min-h-[700px] flex items-start pt-64 overflow-hidden">
@@ -213,7 +215,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
       {/* Trust Strip */}
       <section className="bg-white border-b border-gray-100 py-12">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="offer-trust-strip grid grid-cols-2 lg:grid-cols-4 gap-12">
             {translations[lang].trustStripBenefits.map((text, i) => (
               <div key={i} className="flex items-center gap-5 group cursor-default">
                 <div className="w-14 h-14 border border-gray-100 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500">
