@@ -5,10 +5,12 @@ export const serviceRoutes = [
   '/servicii/asigurari-corporative-moldova',
   '/servicii/asigurare-raspundere-profesionala',
   '/servicii/asigurare-cyber-moldova',
+  '/servicii/asigurare-do-directori-administratori',
 ];
 export const renderedRoutes = [
   '/business', '/news', '/contact',
   '/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-cyber-moldova',
+  '/servicii/asigurare-do-directori-administratori',
 ];
 
 // These existing commercial pages have been reviewed in Romanian. Do not
