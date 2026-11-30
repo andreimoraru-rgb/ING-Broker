@@ -105,7 +105,7 @@ main .button,main .text-link{font-size:15px;letter-spacing:0}
 @media(min-width:701px){.choice strong br{display:initial}}@media(max-width:700px){.choice strong br{display:none}}
 
 /* Fixed 3px circular corner radius on controls: nearly square, independent of button width. */
-button,summary,input[type="button"],input[type="submit"],input[type="reset"],.button,.button:not(.mobile-sticky),.btn,.header-cta,.header nav a,.language-switch a,.offers-back,.hero .text-link.light,.final-cta .text-link.light,.why .text-link,.authorization .source-links a,.authorization .text-link,.price-highlights a,.choice,.risk-tabs button,.drone-contact .btn,.drone-contact .contact-card,.drone-footer-social a,.faq details,.faq summary,.coverage-columns summary{border-radius:3px}
+button,summary,input[type="button"],input[type="submit"],input[type="reset"],.button,.button:not(.mobile-sticky),.btn,.header-cta,.header nav a,.language-switch a,.offers-back,.hero .text-link.light,.final-cta .text-link.light,.why .text-link,.authorization .source-links a,.authorization .text-link,.price-highlights a,.choice,.risk-tabs button,.drone-contact .btn,.drone-contact .contact-card,.faq details,.faq summary,.coverage-columns summary{border-radius:3px}
 
 /* Keep the long Russian statement heading within the mobile grid. */
 @media(max-width:700px){html[lang="ru"] .statement .split{grid-template-columns:minmax(0,1fr)}html[lang="ru"] .statement h2{font-size:clamp(26px,9vw,46px);overflow-wrap:anywhere}}
