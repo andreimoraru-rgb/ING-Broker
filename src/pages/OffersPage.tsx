@@ -35,6 +35,13 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
           link: '/servicii/asigurare-raspundere-profesionala'
         },
         {
+          id: 'asigurare-do',
+          title: 'D&O - Asigurarea directorilor și administratorilor',
+          desc: 'Analiza răspunderii personale a directorilor și administratorilor de SRL și SA din Moldova: Side A, B și C, insolvență și investigații. Acoperirea, excluderile și limita se confirmă pentru compania concretă.',
+          image: '/images/do-20261130/meeting.webp',
+          link: '/servicii/asigurare-do-directori-administratori'
+        },
+        {
           id: 'regenerare-energie',
           title: 'Energie regenerabilă',
           desc: 'Analiza proiectelor de energie regenerabilă: echipamente, lucrări, exploatare și venituri. Fiecare componentă necesită confirmarea condițiilor.',
@@ -88,7 +95,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
           title: 'Автосалоны',
           desc: 'Оценка автомобилей на складе, гражданской ответственности и деятельности дилера. Имущество, риски и принимаемые условия подтверждаются в предложении.',
           image: '/salon-auto.jpg',
-          link: '/saloane-auto.html'
+          link: '/saloane-auto'
         },
         {
           id: 'companii-it',
@@ -96,6 +103,13 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
           desc: 'Раздельная оценка профессиональных ошибок (E&O) и киберинцидентов. Деятельность, лимиты и исключения проверяются по документам.',
           image: '/it-companies.jpg',
           link: '/servicii/asigurare-raspundere-profesionala'
+        },
+        {
+          id: 'asigurare-do',
+          title: 'D&O - страхование ответственности директоров',
+          desc: 'Оценка личной ответственности директоров и администраторов ООО и АО в Молдове: Side A, B и C, банкротство и проверки. Покрытие, исключения и лимит подтверждаются для конкретной компании.',
+          image: '/images/do-20261130/meeting.webp',
+          link: '/servicii/asigurare-do-directori-administratori'
         },
         {
           id: 'regenerare-energie',
@@ -151,7 +165,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
           title: 'Auto Showrooms',
           desc: 'Assessment of vehicle stock, liability and dealership activities. The property, risks and accepted conditions must be confirmed in the proposal.',
           image: '/salon-auto.jpg',
-          link: '/saloane-auto.html'
+          link: '/saloane-auto'
         },
         {
           id: 'companii-it',
@@ -159,6 +173,13 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
           desc: 'Separate assessment of professional errors (E&O) and cyber incidents. Check the activities, limits and exclusions in the actual documents.',
           image: '/it-companies.jpg',
           link: '/servicii/asigurare-raspundere-profesionala'
+        },
+        {
+          id: 'asigurare-do',
+          title: 'D&O - Directors and Officers Liability',
+          desc: 'Assessment of the personal liability of directors and officers of Moldovan LLCs and joint-stock companies: Side A, B and C, insolvency and investigations. Coverage, exclusions and the limit are confirmed for the actual company.',
+          image: '/images/do-20261130/meeting.webp',
+          link: '/servicii/asigurare-do-directori-administratori'
         },
         {
           id: 'regenerare-energie',
@@ -209,12 +230,31 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
 
   const c = content[lang];
 
+  // Aceeași destinație ca linkul vizibil al cardului, folosită și în datele structurate.
+  const hrefFor = (offer: { id: string; link: string }) =>
+    offer.link.endsWith('.html') ? offer.link : offer.id === 'saloane-auto' && lang !== 'ro' ? '/saloane-auto?lang=' + lang : localizedPath(offer.link, lang);
+
+  // Lista de oferte ca ItemList, conformă cu titlurile afișate pe pagină.
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: c.title,
+    itemListElement: c.offers.map((offer, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: offer.title,
+      description: offer.desc,
+      url: 'https://www.ingbroker.md' + hrefFor(offer),
+    })),
+  };
+
   return (
     <main className="bg-white min-h-screen">
-      <SEO 
-        title={`${c.title} | Insurance ING Broker SRL`} 
-        description={c.subtitle} 
-        lang={lang} 
+      <SEO
+        title={`${c.title} | Insurance ING Broker SRL`}
+        description={c.subtitle}
+        lang={lang}
+        schema={schema}
       />
       
       {/* Corporate Hero Section */}
@@ -267,8 +307,9 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {c.offers.map((offer, idx) => {
             return (
-              <motion.div 
+              <motion.div
                 key={offer.id}
+                id={offer.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -277,7 +318,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
               >
                 {offer.link && (offer.link.startsWith('http') || offer.link.endsWith('.html') || offer.link.endsWith('.pdf') || offer.link.startsWith('/')) ? (
                   <a 
-                    href={offer.link.endsWith('.html') ? offer.link : localizedPath(offer.link, lang)}
+                    href={hrefFor(offer)}
                     target={(offer.link.endsWith('.html') || offer.link.endsWith('.pdf')) ? "_blank" : undefined}
                     rel={(offer.link.endsWith('.html') || offer.link.endsWith('.pdf')) ? "noopener noreferrer" : undefined}
                     className="flex flex-col flex-grow"
@@ -298,13 +339,6 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
                       <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-grow">
                         {offer.desc}
                       </p>
-                      {offer.id === 'car-ear' && (
-                        <div className="mb-6">
-                          <button className="w-full bg-primary text-white py-3 rounded-lg font-bold text-[10px] uppercase tracking-widest hover:bg-secondary transition-all shadow-lg shadow-primary/20">
-                            {lang === 'ro' ? 'Vezi Detalii Construction Shield' : lang === 'ru' ? 'Подробнее о Construction Shield' : 'View Construction Shield Details'}
-                          </button>
-                        </div>
-                      )}
                       <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary group-hover:text-secondary transition-colors mt-auto">
                         {c.cta}
                         <ArrowRight size={14} />
@@ -332,13 +366,6 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
                       <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-grow">
                         {offer.desc}
                       </p>
-                      {offer.id === 'car-ear' && (
-                        <div className="mb-6">
-                          <button className="w-full bg-primary text-white py-3 rounded-lg font-bold text-[10px] uppercase tracking-widest hover:bg-secondary transition-all shadow-lg shadow-primary/20">
-                            {lang === 'ro' ? 'Vezi Detalii Construction Shield' : lang === 'ru' ? 'Подробнее о Construction Shield' : 'View Construction Shield Details'}
-                          </button>
-                        </div>
-                      )}
                       <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary group-hover:text-secondary transition-colors mt-auto">
                         {c.cta}
                         <ArrowRight size={14} />

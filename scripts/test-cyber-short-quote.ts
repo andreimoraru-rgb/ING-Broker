@@ -16,7 +16,7 @@ for(const lang of ['ro','ru','en'] as const){
  const text=url.searchParams.get('text')!;assert.ok(text.includes(values.company));assert.ok(text.includes(values.contact));assert.ok(text.includes(values.details));assert.ok(!text.includes('undefined'));
 }
 const page=readFileSync('src/pages/CyberInsurancePage.tsx','utf8');
-assert.equal((page.match(/<CyberQuoteForm /g)||[]).length,1);
+assert.equal((page.match(/<CyberContactSection /g)||[]).length,1);
 assert.ok(!page.includes('<footer'), 'The page contact strip must not add a second site footer');
 assert.ok(!page.includes('cyber-contact-strip'));
 assert.ok(page.includes('className="cyber-faq__question"'));
@@ -25,9 +25,10 @@ for(const lang of ['ro','ru','en']){
  assert.equal((html.match(/id="solicita-oferta"/g)||[]).length,1,file);
  assert.equal((html.match(/<footer\b/g)||[]).length,1,file);
  assert.equal((html.match(/<h1\b/g)||[]).length,1,file);
- assert.ok(html.includes('id="cyber-company"')&&html.includes('id="cyber-contact"')&&html.includes('id="cyber-details"'),file);
+ assert.ok(html.includes('id="cyber-quote-email"')&&html.includes('mailto:andrei.moraru@ingbroker.md'),file);
+ assert.equal((html.match(/<form\b/g)||[]).length,0,file);
  assert.ok(html.includes('href="tel:+37369526003"'),file);
  assert.ok(html.includes(`<html lang="${lang}">`),file);
  assert.ok(!html.includes('noindex'),file);
 }
-console.log(JSON.stringify({passed:true,validation:'empty, malformed, length, Unicode, email and phone',encoding:'three locales, special characters, single destination',initialHtml:'three locales, one form, one footer, canonical page preserved'}));
+console.log(JSON.stringify({passed:true,validation:'empty, malformed, length, Unicode, email and phone',encoding:'three locales, special characters, single destination',initialHtml:'three locales, email and phone contact section, no form, one footer, canonical page preserved'}));

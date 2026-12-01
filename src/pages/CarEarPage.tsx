@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { useNavigate } from 'react-router-dom';
 import {
   Shield,
   CheckCircle2,
   ArrowRight,
-  ArrowLeft,
   HardHat,
   Phone,
   Mail,
@@ -154,15 +152,10 @@ const B2BLeadForm: React.FC<{ title: string }> = ({ title }) => {
 };
 
 export const CarEarPage: React.FC<CarEarPageProps> = ({ lang }) => {
-  const navigate = useNavigate();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const handleScroll = () => setIsScrolled(window.scrollY > 100);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const risks = [
@@ -252,25 +245,7 @@ export const CarEarPage: React.FC<CarEarPageProps> = ({ lang }) => {
       />
 
       {/* Buton înapoi */}
-      <div className="fixed top-32 left-6 z-50">
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={() => navigate('/')}
-          className={`flex items-center gap-4 px-6 py-3 backdrop-blur-md border text-[10px] font-bold uppercase tracking-[0.2em] transition-all shadow-lg hover:shadow-xl group ${
-            isScrolled
-              ? 'bg-white border-gray-200 text-gray-900 hover:bg-gray-50'
-              : 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
-          }`}
-        >
-          <div className="p-1 group-hover:-translate-x-1 transition-transform text-red-600">
-            <ArrowLeft size={16} strokeWidth={3} />
-          </div>
-          <span>Acasă</span>
-        </motion.button>
-      </div>
+
 
       {/* Hero */}
       <section className="relative min-h-[85vh] flex items-center overflow-hidden pt-20">
