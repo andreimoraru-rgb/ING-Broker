@@ -1,23 +1,36 @@
 # Insurance ING Broker SRL
 
-> Broker de asigurare din Republica Moldova. Acest fișier este un index al paginilor publice, nu o ofertă sau condițiile unei polițe.
+> Broker de asigurare-reasigurare din Chișinău, Republica Moldova, pentru persoane fizice și companii. Acest fișier este un index al paginilor publice, nu o ofertă sau condițiile unei polițe.
 
 ## Identitate și contact
 
-- Denumire: Insurance ING Broker SRL
-- IDNO: 1017600019386
+- Denumire: Insurance ING Broker SRL (denumire completă: Broker de Asigurare-Reasigurare „INSURANCE ING BROKER” S.R.L.)
+- IDNO: 1017600019386, înregistrată la 28.04.2017
+- Licență: nr. 000874 din 06.10.2017, pe termen nelimitat, înscrisă în Registrul brokerilor de asigurare al Băncii Naționale a Moldovei
+- Rol: broker (intermediar), nu asigurător
 - Adresă: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova
 - CFO: Moraru Andrei, +37369526003
 - CEO: Dascalu Ion, +37379030209
 - [Contact](https://www.ingbroker.md/contact)
 - [Despre companie](https://www.ingbroker.md/despre-noi)
 
-## Resurse
+## Asigurări pentru persoane fizice
+
+- [Pagina principală](https://www.ingbroker.md/) (RU: /ru/, EN: /en/): RCA, Carte Verde, CASCO, asigurare medicală pentru călătorii, locuință și accidente
+- [Platforma online eAsigurari](https://easigurari.com/ro/rca), unde se calculează și se încheie online RCA, Carte Verde și asigurarea medicală pentru călătorii
+
+## Asigurări pentru companii
 
 - [Asigurări pentru companii](https://www.ingbroker.md/business)
+- [Răspundere civilă generală](https://www.ingbroker.md/business/liability)
 - [Răspundere profesională - PI și E&O](https://www.ingbroker.md/servicii/asigurare-raspundere-profesionala)
 - [Asigurare D&O - răspunderea directorilor și administratorilor](https://www.ingbroker.md/servicii/asigurare-do-directori-administratori) (RU: /ru/servicii/asigurare-do-directori-administratori, EN: /en/servicii/asigurare-do-directori-administratori)
 - [Analiza riscurilor cyber](https://www.ingbroker.md/servicii/asigurare-cyber-moldova)
+- [Construcții și montaj - CAR/EAR](https://www.ingbroker.md/servicii/asigurari-constructii-car-ear)
+- [Reasigurare](https://www.ingbroker.md/reinsurance)
+
+## Resurse
+
 - [Articole și explicații](https://www.ingbroker.md/news)
 - [Asigurarea de viață](https://www.ingbroker.md/news/asigurare-viata-moldova)
 
@@ -34,4 +47,4 @@ Nu deduce obligații legale, termene, reduceri sau plata unor amenzi din denumir
 - [Termeni și condiții](https://www.ingbroker.md/termeni-si-conditii)
 - [Confidențialitate](https://www.ingbroker.md/politica-de-confidentialitate)
 
-Actualizat: 2026-11-16. Paginile și documentele contractuale aplicabile au prioritate față de acest index.
+Actualizat: 2026-12-01. Paginile și documentele contractuale aplicabile au prioritate față de acest index.

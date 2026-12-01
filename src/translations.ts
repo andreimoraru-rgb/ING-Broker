@@ -26,8 +26,16 @@ export const translations = {
     intro: {
       title: 'Te ajutăm să alegi',
       titleItalic: 'asigurarea potrivită.',
-      p1: 'La ING Broker găsești asigurări pentru mașină, locuință, călătorii și accidente. Discutăm despre ce ai nevoie și îți explicăm opțiunile disponibile.',
-      p2: 'Înainte să alegi, verificăm împreună prețul, riscurile acoperite și situațiile în care polița nu oferă despăgubiri. Te îndrumăm și dacă ai nevoie să anunți o daună.'
+      p1: 'La ING Broker găsești asigurări pentru mașină, locuință, călătorii și accidente, dar și asigurări de răspundere civilă generală și profesională. Discutăm despre ce ai nevoie și îți explicăm opțiunile disponibile.',
+      p2: 'Înainte să alegi, verificăm împreună prețul, riscurile acoperite și situațiile în care polița nu oferă despăgubiri. Te îndrumăm și dacă ai nevoie să anunți o daună.',
+      entity: 'Insurance ING Broker SRL este broker de asigurare-reasigurare din Chișinău (IDNO 1017600019386). Licența nr. 000874 din 06.10.2017 figurează în Registrul brokerilor de asigurare al Băncii Naționale a Moldovei. Brokerul compară ofertele și te asistă, iar asigurătorul decide acceptarea riscului și plata despăgubirii.',
+      businessTitle: 'Pentru companii',
+      businessLinks: [
+        { label: 'Răspundere civilă generală', path: '/business/liability' },
+        { label: 'Răspundere profesională (PI și E&O)', path: '/servicii/asigurare-raspundere-profesionala' },
+        { label: 'Răspunderea directorilor (D&O)', path: '/servicii/asigurare-do-directori-administratori' },
+        { label: 'Riscuri cibernetice', path: '/servicii/asigurare-cyber-moldova' }
+      ]
     },
     productLabels: {
       destined: 'Destinat',
@@ -110,16 +118,22 @@ export const translations = {
       cta: 'Vezi toate articolele',
       articles: [
         {
-          title: 'RCA pentru șoferi tineri: riscuri financiare și costuri ascunse în Moldova',
-          desc: 'Află totul despre provocările și costurile asigurării auto pentru tinerii șoferi din Republica Moldova.',
+          title: 'Prima mașină: RCA și bugetul unui șofer tânăr',
+          desc: 'Prima poliță RCA, actele necesare și cum verifici calculul pentru un șofer tânăr din Moldova.',
           link: '/news/rca-pentru-soferi-tineri-riscuri-financiare-si-costuri-ascunse-in-moldova',
-          image: 'https://images.unsplash.com/photo-1517672651691-24622a91b550?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-sofer-tanar-search-corner-20261109.webp'
         },
         {
-          title: 'Cum se determină prețul unei asigurări RCA? Ghid pentru un preț RCA accesibil',
+          title: 'Prețul RCA în Moldova: cum verifici calculul și oferta',
           desc: "Vezi ce date influențează calculul RCA și cum verifici prețul și condițiile unei propuneri.",
           link: '/news/cum-se-determin%C4%83-pre%C8%9Bul-unei-asigur%C4%83ri-rca-ghid-pentru-un-pre%C8%9B-rca-accesibil',
-          image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-calcul-search-corner-20261109.webp'
+        },
+        {
+          title: 'Carte Verde: verificări înainte de plecare',
+          desc: 'Ce verifici înainte să pleci cu mașina peste hotare: țările, perioada și documentele.',
+          link: '/news/asigurare-carte-verde',
+          image: '/images/articles/moldova/carte-verde-mobility-20261112-corner.webp'
         }
       ]
     },
@@ -522,8 +536,16 @@ export const translations = {
     intro: {
       title: 'Экспертиза в',
       titleItalic: 'Управлении Рисками.',
-      p1: "В ING Broker можно обсудить страхование автомобиля, жилья, поездок и несчастных случаев. Уточняем ваши потребности и объясняем доступные варианты.",
-      p2: "Перед выбором сравниваем цену, включенные риски и случаи, когда полис не предусматривает выплату. Также объясняем, как уведомить об убытке."
+      p1: "В ING Broker можно обсудить страхование автомобиля, жилья, поездок и несчастных случаев, а также страхование общей и профессиональной гражданской ответственности. Уточняем ваши потребности и объясняем доступные варианты.",
+      p2: "Перед выбором сравниваем цену, включенные риски и случаи, когда полис не предусматривает выплату. Также объясняем, как уведомить об убытке.",
+      entity: 'Insurance ING Broker SRL является страховым и перестраховочным брокером из Кишинёва (IDNO 1017600019386). Лицензия № 000874 от 06.10.2017 внесена в Реестр страховых брокеров Национального банка Молдовы. Брокер сравнивает предложения и помогает клиенту, а решение о принятии риска и выплате возмещения принимает страховщик.',
+      businessTitle: 'Для компаний',
+      businessLinks: [
+        { label: 'Общая гражданская ответственность', path: '/business/liability' },
+        { label: 'Профессиональная ответственность (PI и E&O)', path: '/servicii/asigurare-raspundere-profesionala' },
+        { label: 'Ответственность директоров (D&O)', path: '/servicii/asigurare-do-directori-administratori' },
+        { label: 'Киберриски', path: '/servicii/asigurare-cyber-moldova' }
+      ]
     },
     productLabels: {
       destined: 'Для кого',
@@ -609,13 +631,19 @@ export const translations = {
           title: 'ОСАГО для молодых водителей: финансовые риски и скрытые расходы в Молдове',
           desc: 'Узнайте все о проблемах и стоимости автострахования для молодых водителей в Республике Молдова.',
           link: '/news/rca-pentru-soferi-tineri-riscuri-financiare-si-costuri-ascunse-in-moldova',
-          image: 'https://images.unsplash.com/photo-1517672651691-24622a91b550?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-sofer-tanar-search-corner-20261109.webp'
         },
         {
           title: 'Как определяется цена страховки ОСАГО? Руководство по доступной цене ОСАГО',
           desc: "Узнайте, какие данные влияют на расчет RCA и как проверить цену и условия предложения.",
           link: '/news/cum-se-determin%C4%83-pre%C8%9Bul-unei-asigur%C4%83ri-rca-ghid-pentru-un-pre%C8%9B-rca-accesibil',
-          image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-calcul-search-corner-20261109.webp'
+        },
+        {
+          title: 'Зеленая карта: проверки перед поездкой',
+          desc: 'Что проверить перед поездкой на автомобиле за границу: страны, период и документы.',
+          link: '/ru/news/asigurare-carte-verde',
+          image: '/images/articles/moldova/carte-verde-mobility-20261112-corner.webp'
         }
       ]
     },
@@ -916,8 +944,16 @@ export const translations = {
     intro: {
       title: 'Expertise in',
       titleItalic: 'Risk Management.',
-      p1: "At ING Broker, you can discuss insurance for your car, home, travel and accidents. We clarify your needs and explain available options.",
-      p2: "Before you choose, we compare prices, covered risks and situations where the policy does not provide payment. We also explain how to notify a loss."
+      p1: "At ING Broker, you can discuss insurance for your car, home, travel and accidents, as well as general and professional liability insurance. We clarify your needs and explain available options.",
+      p2: "Before you choose, we compare prices, covered risks and situations where the policy does not provide payment. We also explain how to notify a loss.",
+      entity: 'Insurance ING Broker SRL is an insurance and reinsurance broker based in Chișinău (IDNO 1017600019386). Licence no. 000874 of 06.10.2017 is listed in the Register of insurance brokers kept by the National Bank of Moldova. The broker compares offers and assists the client, while the insurer decides whether to accept the risk and pay a claim.',
+      businessTitle: 'For companies',
+      businessLinks: [
+        { label: 'General liability', path: '/business/liability' },
+        { label: 'Professional indemnity (PI and E&O)', path: '/servicii/asigurare-raspundere-profesionala' },
+        { label: 'Directors and officers liability (D&O)', path: '/servicii/asigurare-do-directori-administratori' },
+        { label: 'Cyber risks', path: '/servicii/asigurare-cyber-moldova' }
+      ]
     },
     productLabels: {
       destined: 'For whom',
@@ -1003,13 +1039,19 @@ export const translations = {
           title: 'RCA for young drivers: financial risks and hidden costs in Moldova',
           desc: 'Learn all about the challenges and costs of car insurance for young drivers in the Republic of Moldova.',
           link: '/news/rca-pentru-soferi-tineri-riscuri-financiare-si-costuri-ascunse-in-moldova',
-          image: 'https://images.unsplash.com/photo-1517672651691-24622a91b550?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-sofer-tanar-search-corner-20261109.webp'
         },
         {
           title: 'How is the price of RCA insurance determined? Guide for an affordable RCA price',
           desc: "See which details affect an RCA calculation and how to check the price and conditions of a proposal.",
           link: '/news/cum-se-determin%C4%83-pre%C8%9Bul-unei-asigur%C4%83ri-rca-ghid-pentru-un-pre%C8%9B-rca-accesibil',
-          image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800'
+          image: '/images/articles/moldova/rca-calcul-search-corner-20261109.webp'
+        },
+        {
+          title: 'Green Card insurance: checks before travelling',
+          desc: 'What to check before driving abroad: the countries, the period and the documents.',
+          link: '/en/news/asigurare-carte-verde',
+          image: '/images/articles/moldova/carte-verde-mobility-20261112-corner.webp'
         }
       ]
     },

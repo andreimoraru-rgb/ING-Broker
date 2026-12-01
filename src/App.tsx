@@ -16,7 +16,7 @@ import {
   X, 
   Send,
   Phone, 
-  Globe, 
+  MessageCircle,
   Facebook,
   Linkedin,
   Instagram,
@@ -29,6 +29,7 @@ import {
 import { translations, productTranslations, faqTranslations, Language } from './translations';
 import { localBusinessSchema, faqSchema, howToSchema } from './utils/schema';
 import { SiteMetadata } from './components/SiteMetadata';
+import { SchemaMarkup } from './components/SchemaMarkup';
 import { localizedPath, splitLocale } from './utils/localizedRoutes';
 import { BusinessPage } from './pages/BusinessPage';
 import { BusinessProductPage } from './pages/BusinessProductPage';
@@ -161,6 +162,16 @@ const products: Product[] = [
     image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1000'
   }
 ];
+
+// Imagini pregătite pentru cardurile de produs, în formatul cardului (6:5, 960x800).
+// Broșura și obiectul intră întregi; fundalul e prelungit lateral. Paginile de produs folosesc în continuare originalele.
+const productCardImage: Record<string, string> = {
+  rca: '/images/carduri-20261130/rca-card.webp',
+  'carte-verde': '/images/carduri-20261130/carte-verde-card.webp',
+  casco: '/images/carduri-20261130/casco-card.webp',
+  medicala: '/images/carduri-20261130/medicala-card.webp',
+  accidente: '/images/carduri-20261130/accidente-card.webp',
+};
 
 const faqs = [
   { q: 'Cum pot încheia o asigurare RCA online?', a: 'Procesul este simplu: accesați link-ul de calcul, introduceți datele vehiculului și ale proprietarului, alegeți perioada și achitați online. Polița va fi emisă instantaneu.' },
@@ -488,22 +499,22 @@ const Hero = ({ lang, onOpenCalculator }: { lang: Language, onOpenCalculator: ()
 
 const TrustStrip = ({ lang }: { lang: Language }) => {
   const t = translations[lang].trustStripBenefits;
-  const icons = [<Shield size={24} />, <Users size={24} />, <Clock size={24} />, <Globe size={24} />];
+  const icons = [<Shield size={24} />, <Users size={24} />, <Clock size={24} />, <MessageCircle size={24} />];
 
   return (
-    <section className="bg-white border-b border-gray-100 py-20">
+    <section className="bg-white border-b border-gray-100 py-10">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-16">
           {t.map((text, i) => (
-            <div key={i} className="flex items-center gap-6 group cursor-default">
+            <div key={i} className="flex items-center gap-4 lg:gap-6 group cursor-default">
               <motion.div 
                 whileHover={{ rotate: 360, scale: 1.1 }}
                 transition={{ duration: 0.8, ease: "anticipate" }}
-                className="w-16 h-16 border border-gray-100 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500"
+                className="w-12 h-12 lg:w-16 lg:h-16 shrink-0 border border-gray-100 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-500"
               >
                 {icons[i]}
               </motion.div>
-              <span className="text-[10px] font-display font-bold uppercase tracking-[0.25em] text-gray-400 group-hover:text-secondary group-hover:translate-x-1 transition-all duration-300">
+              <span className="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-gray-600 group-hover:text-secondary transition-colors duration-300">
                 {text}
               </span>
             </div>
@@ -517,7 +528,7 @@ const TrustStrip = ({ lang }: { lang: Language }) => {
 const IntroSection = ({ lang }: { lang: Language }) => {
   const t = translations[lang].intro;
   return (
-    <section id="personal-intro" className="py-40 bg-white relative overflow-hidden">
+    <section id="personal-intro" className="pt-16 pb-20 md:pt-20 md:pb-24 bg-white relative overflow-hidden">
       {/* Decorative Element */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-gray-50/50 -skew-x-12 translate-x-1/2 pointer-events-none" />
       
@@ -566,6 +577,18 @@ const IntroSection = ({ lang }: { lang: Language }) => {
             >
               {t.p2}
             </motion.p>
+            {/* Date verificabile despre firmă, citabile de motoarele de căutare și asistenții AI */}
+            <p className="mt-8 text-sm text-gray-500 font-display leading-relaxed max-w-2xl">{t.entity}</p>
+            <nav aria-label={t.businessTitle} className="mt-8">
+              <p className="text-[10px] font-display font-bold uppercase tracking-[0.3em] text-primary mb-3">{t.businessTitle}</p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {t.businessLinks.map(link => (
+                  <li key={link.path}>
+                    <a href={localizedPath(link.path, lang)} className="text-base font-semibold text-primary-dark no-underline transition-colors hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4">{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </div>
@@ -596,51 +619,47 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
         }
       }}
     >
-      <div className="relative aspect-square overflow-hidden bg-gray-50">
-        <div className="block w-full h-full">
-          <img 
-            src={product.image} 
-            alt={product.title} 
-            className="w-full h-full object-cover transition-all duration-1000 ease-out group-hover:scale-110 group-hover:brightness-110"
-            referrerPolicy="no-referrer"
-            loading="lazy"
-          />
-        </div>
+      <div className="relative aspect-[6/5] overflow-hidden bg-gray-100">
+        {/* Imaginea umple blocul; varianta de card are deja formatul 6:5, deci broșura și obiectul intră întregi */}
+        <img
+          src={productCardImage[product.id] ?? product.image}
+          alt={product.title}
+          width={960}
+          height={800}
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+        />
         <div className="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-        <div className="absolute top-6 left-6 pointer-events-none">
-          <span className="px-4 py-1.5 bg-white/90 backdrop-blur-md text-secondary text-[9px] font-bold uppercase tracking-[0.2em] shadow-sm">
-            {product.id}
-          </span>
-        </div>
       </div>
       
-      <div className="p-12 flex flex-col flex-grow">
-        <div className="mb-8 block group/title">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-3 block group-hover/title:underline underline-offset-4">
+      <div className="p-6 flex flex-col flex-grow">
+        <div className="mb-3 block group/title">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-2 block">
             {product.subtitle}
           </span>
-          <h3 className="text-4xl font-bold text-secondary tracking-tighter group-hover/title:text-primary transition-colors duration-300">
+          <h3 className="text-2xl font-bold text-secondary tracking-tight group-hover/title:text-primary transition-colors duration-300">
             {product.title}
           </h3>
         </div>
-        
-        <p className="text-gray-600 font-light leading-relaxed mb-10 line-clamp-3">
+
+        <p className="text-[15px] text-gray-600 font-light leading-relaxed mb-4 line-clamp-2">
           {product.description}
         </p>
 
-        <div className="space-y-8 mb-12">
-          <div className="grid grid-cols-2 gap-8">
+        <div className="space-y-4 mb-4">
+          <div className="grid grid-cols-2 gap-5">
             <div>
-              <h4 className="text-[9px] font-bold uppercase tracking-widest text-gray-400 mb-3">{labels.destined}</h4>
-              <p className="text-xs text-secondary font-medium leading-tight">{product.forWho}</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{labels.destined}</p>
+              <p className="text-xs text-secondary font-medium leading-snug line-clamp-3">{product.forWho}</p>
             </div>
             <div>
-              <h4 className="text-[9px] font-bold uppercase tracking-widest text-gray-400 mb-3">{labels.coverage}</h4>
-              <p className="text-xs text-secondary font-medium leading-tight">{product.covers}</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{labels.coverage}</p>
+              <p className="text-xs text-secondary font-medium leading-snug line-clamp-3">{product.covers}</p>
             </div>
           </div>
-          <div className="pt-8 border-t border-gray-100">
-            <ul className="space-y-4">
+          <div className="pt-4 border-t border-gray-100">
+            <ul className="space-y-2">
               {product.advantages.map((adv: string, idx: number) => (
                 <li key={idx} className="flex items-start gap-3 text-xs text-gray-500 group/adv cursor-default">
                   <div className="w-1.5 h-1.5 bg-primary mt-1.5 flex-shrink-0 group-hover/adv:scale-150 group-hover/adv:rotate-45 transition-transform duration-300" />
@@ -651,9 +670,9 @@ const ProductCard: React.FC<{ product: any, lang: Language }> = ({ product, lang
           </div>
         </div>
 
-        <div className="mt-auto pt-6">
-          <a 
-            href={product.link} 
+        <div className="mt-auto pt-2">
+          <a
+            href={product.link}
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] text-secondary group/btn hover:text-primary transition-colors"
@@ -673,15 +692,9 @@ const MethodologySection = ({ lang }: { lang: Language }) => {
   if (!t) return null;
 
   return (
-    <section className="py-40 bg-secondary relative overflow-hidden">
-      {/* Decorative background elements */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-5">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white to-transparent" />
-      </div>
-
+    <section className="py-20 bg-stone-100 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-24 items-end mb-32">
+        <div className="grid lg:grid-cols-12 gap-12 items-end mb-12">
           <div className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -698,7 +711,7 @@ const MethodologySection = ({ lang }: { lang: Language }) => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-5xl md:text-7xl font-heading font-bold text-white tracking-tighter leading-[0.85] cursor-default"
+              className="text-5xl md:text-[56px] font-heading font-bold text-secondary tracking-tighter leading-[0.85] cursor-default"
             >
               {t.title} <br />
               <span className="text-primary italic font-serif normal-case">{t.titleItalic}</span>
@@ -710,30 +723,30 @@ const MethodologySection = ({ lang }: { lang: Language }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="text-xl md:text-2xl text-white/40 font-display font-light leading-relaxed"
+              className="text-xl md:text-2xl text-stone-600 font-display font-light leading-relaxed"
             >
               {t.subtitle}
             </motion.p>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-px bg-white/10">
+        <div className="grid md:grid-cols-3 gap-px bg-stone-200">
           {t.steps.map((step, i) => (
-            <motion.div 
+            <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-secondary p-16 group hover:bg-white/5 transition-colors duration-500"
+              className="bg-white p-8 md:p-10"
             >
-              <div className="text-6xl font-heading font-bold text-white/5 mb-12 group-hover:text-primary/20 transition-colors duration-500">
+              <div className="text-4xl font-heading font-bold text-primary mb-5">
                 {step.number}
               </div>
-              <h3 className="text-3xl font-bold text-white mb-6 tracking-tight group-hover:text-primary transition-colors duration-300">
+              <h3 className="text-2xl font-bold text-secondary mb-3 tracking-tight">
                 {step.title}
               </h3>
-              <p className="text-white/40 font-display font-light leading-relaxed text-lg">
+              <p className="text-stone-600 font-display font-light leading-relaxed text-[17px]">
                 {step.desc}
               </p>
             </motion.div>
@@ -831,7 +844,7 @@ const WhyUsSection = ({ lang }: { lang: Language }) => {
                   {/* Numbers: Red 50% transparent */}
                   <div className="text-6xl font-bold text-primary/50 font-serif italic transition-all duration-500 group-hover:text-primary group-hover:translate-x-2">0{i + 1}</div>
                   <div className="pt-2">
-                    <h4 className="text-xl font-bold mb-4 tracking-tight group-hover:text-primary transition-colors duration-300">{item.title}</h4>
+                    <h3 className="text-xl font-bold mb-4 tracking-tight group-hover:text-primary transition-colors duration-300">{item.title}</h3>
                     <p className="text-white/50 font-light leading-relaxed max-w-md group-hover:text-white/80 transition-colors duration-300">{item.desc}</p>
                   </div>
                 </motion.div>
@@ -917,24 +930,30 @@ const FAQSection = ({ lang }: { lang: Language }) => {
   const faqs = faqTranslations[lang];
 
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="text-left mb-16">
-          <h2 className="text-4xl font-bold text-secondary tracking-tighter mb-4">{t.title}</h2>
-          <p className="text-gray-500 font-light">{t.subtitle}</p>
+    <section className="py-16 md:py-20 bg-white">
+      {/* Schema only where the same questions are visible. */}
+      <SchemaMarkup schemas={[faqSchema(faqs.map(f => ({ question: f.q, answer: f.a })))]} />
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 className="text-4xl font-bold text-secondary tracking-tighter mb-4">{t.title}</h2>
+            <p className="text-gray-500 font-light">{t.subtitle}</p>
+          </div>
         </div>
 
-        <div className="space-y-2">
+        <div className="lg:col-span-8 border-t border-gray-100">
           {faqs.map((faq, i) => (
-            <div key={i} className={`border-b border-gray-100 transition-all duration-500 ${activeIdx === i ? 'bg-gray-50/50 px-4 -mx-4 shadow-inner' : 'hover:bg-gray-50/30'}`}>
-              <button 
+            <div key={i} className="border-b border-gray-100">
+              <button
                 onClick={() => setActiveIdx(activeIdx === i ? null : i)}
-                className="w-full py-7 flex justify-between items-center text-left group"
+                aria-expanded={activeIdx === i}
+                aria-controls={`faq-answer-${i}`}
+                className="w-full py-4 flex justify-between items-center gap-6 text-left group"
               >
-                <span className={`text-lg font-bold tracking-tight transition-all duration-500 ${activeIdx === i ? 'text-primary translate-x-4' : 'text-secondary group-hover:text-primary group-hover:translate-x-2'}`}>
+                <span className={`text-lg font-bold tracking-tight transition-colors duration-300 ${activeIdx === i ? 'text-primary' : 'text-secondary group-hover:text-primary'}`}>
                   {faq.q}
                 </span>
-                <div className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-500 ${activeIdx === i ? 'bg-primary border-primary text-white rotate-180 shadow-lg shadow-primary/30' : 'border-gray-200 text-gray-400 group-hover:border-primary group-hover:text-primary'}`}>
+                <div className={`w-8 h-8 shrink-0 rounded-full border flex items-center justify-center transition-all duration-300 ${activeIdx === i ? 'bg-primary border-primary text-white rotate-180' : 'border-gray-200 text-gray-500 group-hover:border-primary group-hover:text-primary'}`}>
                   <ChevronDown size={16} />
                 </div>
               </button>
@@ -959,9 +978,10 @@ const FAQSection = ({ lang }: { lang: Language }) => {
                         opacity: { duration: 0.2 }
                       }
                     }}
+                    id={`faq-answer-${i}`}
                     className="overflow-hidden"
                   >
-                    <div className={`pb-8 text-gray-500 leading-relaxed font-light max-w-3xl transition-all duration-700 ${activeIdx === i ? 'translate-x-2' : ''}`}>
+                    <div className="pb-5 pr-14 text-gray-600 leading-relaxed font-light">
                       {faq.a}
                     </div>
                   </motion.div>
@@ -1254,9 +1274,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               <MethodologySection lang={lang} />
               
               {/* Product Grid */}
-              <section id="personal" className="py-24 bg-white">
+              <section id="personal" className="py-16 md:py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-6">
-                  <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+                  <div className="flex flex-col md:flex-row justify-between items-end mb-8">
                     <div>
                       <span className="text-xs font-bold tracking-[0.1em] text-primary mb-4 block">Insurance ING Broker SRL</span>
                       <h2 className="text-5xl font-bold text-secondary tracking-tighter">Soluții Premium</h2>
@@ -1278,9 +1298,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               <WhyUsSection lang={lang} />
               
               {/* Insights Section (Placeholder for Wix CMS) */}
-              <section className="py-24 bg-white">
+              <section className="py-16 md:py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-6">
-                  <div className="flex justify-between items-end mb-16">
+                  <div className="flex justify-between items-end mb-10">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-4 block">{insightsT.label}</span>
                       <h2 className="text-4xl font-bold text-secondary tracking-tighter">{insightsT.title}</h2>
@@ -1290,20 +1310,20 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
                     </Link>
                   </div>
                   
-                  <div className="grid md:grid-cols-3 gap-12">
+                  <div className="grid md:grid-cols-3 gap-8">
                     {insightsT.articles.map((article, i) => (
-                      <a key={i} href={article.link} target="_blank" rel="noopener noreferrer" className="group cursor-pointer block">
-                        <div className="aspect-[16/10] overflow-hidden mb-6">
-                          <img 
-                            src={article.image} 
-                            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-110"
+                      <a key={i} href={article.link} className="group cursor-pointer block">
+                        <div className="aspect-[16/10] overflow-hidden mb-5 bg-gray-50">
+                          <img
+                            src={article.image}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                             alt={article.title}
                             referrerPolicy="no-referrer"
                             loading="lazy"
                           />
                         </div>
                         <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2 block">{insightsT.category}</span>
-                        <h4 className="text-xl font-bold text-secondary mb-4 group-hover:underline decoration-1 underline-offset-4 hover:text-primary transition-colors">{article.title}</h4>
+                        <h3 className="text-xl font-bold text-secondary mb-3 group-hover:text-primary transition-colors">{article.title}</h3>
                         <p className="text-sm text-gray-500 font-light leading-relaxed">{article.desc}</p>
                       </a>
                     ))}

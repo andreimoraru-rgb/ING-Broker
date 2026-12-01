@@ -32,7 +32,27 @@ export function localBusinessSchema() {
       "@type": "Country",
       "name": "Moldova"
     },
-    "description": "Insurance ING Broker SRL, broker de asigurare din Republica Moldova. Informații pentru companii și analiza solicitărilor de asigurare.",
+    "legalName": "Broker de Asigurare-Reasigurare „INSURANCE ING BROKER” S.R.L.",
+    "foundingDate": "2017-04-28",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "IDNO",
+      "value": "1017600019386"
+    },
+    "description": "Insurance ING Broker SRL este broker de asigurare-reasigurare din Chișinău, Republica Moldova, cu licența nr. 000874 din 06.10.2017 înscrisă în Registrul brokerilor de asigurare al Băncii Naționale a Moldovei. Asigurări pentru persoane fizice și companii: auto, locuință, călătorii, accidente, răspundere civilă generală și profesională.",
+    "knowsAbout": [
+      "Asigurare RCA",
+      "Carte Verde",
+      "Asigurare CASCO",
+      "Asigurare medicală pentru călătorii",
+      "Asigurare de locuință",
+      "Asigurare de accidente",
+      "Răspundere civilă generală",
+      "Răspundere profesională",
+      "Asigurare D&O",
+      "Asigurare cyber",
+      "Reasigurare"
+    ],
     "sameAs": [
       "https://www.linkedin.com/company/67107674/",
       "https://www.instagram.com/ingbroker.md/",
