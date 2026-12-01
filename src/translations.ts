@@ -26,7 +26,7 @@ export const translations = {
     intro: {
       title: 'Te ajutăm să alegi',
       titleItalic: 'asigurarea potrivită.',
-      p1: 'La ING Broker găsești asigurări pentru mașină, locuință, călătorii și accidente. Discutăm despre ce ai nevoie și îți explicăm opțiunile disponibile.',
+      p1: 'La ING Broker găsești asigurări pentru mașină, locuință, călătorii și accidente, dar și asigurări de răspundere civilă generală și profesională. Discutăm despre ce ai nevoie și îți explicăm opțiunile disponibile.',
       p2: 'Înainte să alegi, verificăm împreună prețul, riscurile acoperite și situațiile în care polița nu oferă despăgubiri. Te îndrumăm și dacă ai nevoie să anunți o daună.'
     },
     productLabels: {
@@ -528,7 +528,7 @@ export const translations = {
     intro: {
       title: 'Экспертиза в',
       titleItalic: 'Управлении Рисками.',
-      p1: "В ING Broker можно обсудить страхование автомобиля, жилья, поездок и несчастных случаев. Уточняем ваши потребности и объясняем доступные варианты.",
+      p1: "В ING Broker можно обсудить страхование автомобиля, жилья, поездок и несчастных случаев, а также страхование общей и профессиональной гражданской ответственности. Уточняем ваши потребности и объясняем доступные варианты.",
       p2: "Перед выбором сравниваем цену, включенные риски и случаи, когда полис не предусматривает выплату. Также объясняем, как уведомить об убытке."
     },
     productLabels: {
@@ -928,7 +928,7 @@ export const translations = {
     intro: {
       title: 'Expertise in',
       titleItalic: 'Risk Management.',
-      p1: "At ING Broker, you can discuss insurance for your car, home, travel and accidents. We clarify your needs and explain available options.",
+      p1: "At ING Broker, you can discuss insurance for your car, home, travel and accidents, as well as general and professional liability insurance. We clarify your needs and explain available options.",
       p2: "Before you choose, we compare prices, covered risks and situations where the policy does not provide payment. We also explain how to notify a loss."
     },
     productLabels: {
