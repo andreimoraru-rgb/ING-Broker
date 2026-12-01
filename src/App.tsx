@@ -575,6 +575,18 @@ const IntroSection = ({ lang }: { lang: Language }) => {
             >
               {t.p2}
             </motion.p>
+            {/* Date verificabile despre firmă, citabile de motoarele de căutare și asistenții AI */}
+            <p className="mt-8 text-sm text-gray-500 font-display leading-relaxed max-w-2xl">{t.entity}</p>
+            <nav aria-label={t.businessTitle} className="mt-8">
+              <p className="text-[10px] font-display font-bold uppercase tracking-[0.3em] text-primary mb-3">{t.businessTitle}</p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {t.businessLinks.map(link => (
+                  <li key={link.path}>
+                    <a href={localizedPath(link.path, lang)} className="text-base font-semibold text-primary-dark no-underline transition-colors hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4">{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </div>
