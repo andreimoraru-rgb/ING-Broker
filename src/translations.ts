@@ -27,15 +27,7 @@ export const translations = {
       title: 'Te ajutăm să alegi',
       titleItalic: 'asigurarea potrivită.',
       p1: 'La ING Broker găsești asigurări pentru mașină, locuință, călătorii și accidente, dar și asigurări de răspundere civilă generală și profesională. Discutăm despre ce ai nevoie și îți explicăm opțiunile disponibile.',
-      p2: 'Înainte să alegi, verificăm împreună prețul, riscurile acoperite și situațiile în care polița nu oferă despăgubiri. Te îndrumăm și dacă ai nevoie să anunți o daună.',
-      entity: 'Insurance ING Broker SRL este broker de asigurare-reasigurare din Chișinău (IDNO 1017600019386). Licența nr. 000874 din 06.10.2017 figurează în Registrul brokerilor de asigurare al Băncii Naționale a Moldovei. Brokerul compară ofertele și te asistă, iar asigurătorul decide acceptarea riscului și plata despăgubirii.',
-      businessTitle: 'Pentru companii',
-      businessLinks: [
-        { label: 'Răspundere civilă generală', path: '/business/liability' },
-        { label: 'Răspundere profesională (PI și E&O)', path: '/servicii/asigurare-raspundere-profesionala' },
-        { label: 'Răspunderea directorilor (D&O)', path: '/servicii/asigurare-do-directori-administratori' },
-        { label: 'Riscuri cibernetice', path: '/servicii/asigurare-cyber-moldova' }
-      ]
+      p2: 'Înainte să alegi, verificăm împreună prețul, riscurile acoperite și situațiile în care polița nu oferă despăgubiri. Te îndrumăm și dacă ai nevoie să anunți o daună.'
     },
     productLabels: {
       destined: 'Destinat',
@@ -537,15 +529,7 @@ export const translations = {
       title: 'Экспертиза в',
       titleItalic: 'Управлении Рисками.',
       p1: "В ING Broker можно обсудить страхование автомобиля, жилья, поездок и несчастных случаев, а также страхование общей и профессиональной гражданской ответственности. Уточняем ваши потребности и объясняем доступные варианты.",
-      p2: "Перед выбором сравниваем цену, включенные риски и случаи, когда полис не предусматривает выплату. Также объясняем, как уведомить об убытке.",
-      entity: 'Insurance ING Broker SRL является страховым и перестраховочным брокером из Кишинёва (IDNO 1017600019386). Лицензия № 000874 от 06.10.2017 внесена в Реестр страховых брокеров Национального банка Молдовы. Брокер сравнивает предложения и помогает клиенту, а решение о принятии риска и выплате возмещения принимает страховщик.',
-      businessTitle: 'Для компаний',
-      businessLinks: [
-        { label: 'Общая гражданская ответственность', path: '/business/liability' },
-        { label: 'Профессиональная ответственность (PI и E&O)', path: '/servicii/asigurare-raspundere-profesionala' },
-        { label: 'Ответственность директоров (D&O)', path: '/servicii/asigurare-do-directori-administratori' },
-        { label: 'Киберриски', path: '/servicii/asigurare-cyber-moldova' }
-      ]
+      p2: "Перед выбором сравниваем цену, включенные риски и случаи, когда полис не предусматривает выплату. Также объясняем, как уведомить об убытке."
     },
     productLabels: {
       destined: 'Для кого',
@@ -945,15 +929,7 @@ export const translations = {
       title: 'Expertise in',
       titleItalic: 'Risk Management.',
       p1: "At ING Broker, you can discuss insurance for your car, home, travel and accidents, as well as general and professional liability insurance. We clarify your needs and explain available options.",
-      p2: "Before you choose, we compare prices, covered risks and situations where the policy does not provide payment. We also explain how to notify a loss.",
-      entity: 'Insurance ING Broker SRL is an insurance and reinsurance broker based in Chișinău (IDNO 1017600019386). Licence no. 000874 of 06.10.2017 is listed in the Register of insurance brokers kept by the National Bank of Moldova. The broker compares offers and assists the client, while the insurer decides whether to accept the risk and pay a claim.',
-      businessTitle: 'For companies',
-      businessLinks: [
-        { label: 'General liability', path: '/business/liability' },
-        { label: 'Professional indemnity (PI and E&O)', path: '/servicii/asigurare-raspundere-profesionala' },
-        { label: 'Directors and officers liability (D&O)', path: '/servicii/asigurare-do-directori-administratori' },
-        { label: 'Cyber risks', path: '/servicii/asigurare-cyber-moldova' }
-      ]
+      p2: "Before you choose, we compare prices, covered risks and situations where the policy does not provide payment. We also explain how to notify a loss."
     },
     productLabels: {
       destined: 'For whom',
