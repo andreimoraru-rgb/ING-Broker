@@ -41,6 +41,9 @@ export const canonicalCommercialRoutes = ['/oferte/flote-auto', '/saloane-auto']
 // Paginile de produs /business/* au dicționare RU și EN complete, deci primesc HTML inițial și în aceste limbi.
 export const localeBusinessRoutes = additionalRoRenderedRoutes.filter(path => path.startsWith('/business/'));
 
+// 03.12.2026: /oferte are conținut complet RU și EN în OffersPage, iar hreflang-ul paginii RO trimite deja aici.
+export const localeReviewedRoutes = ['/oferte'];
+
 export function renderedRoutesFor(lang: string) {
-  return lang === 'ro' ? [...renderedRoutes, ...additionalRoRenderedRoutes] : [...renderedRoutes, ...localeBusinessRoutes];
+  return lang === 'ro' ? [...renderedRoutes, ...additionalRoRenderedRoutes] : [...renderedRoutes, ...localeBusinessRoutes, ...localeReviewedRoutes];
 }

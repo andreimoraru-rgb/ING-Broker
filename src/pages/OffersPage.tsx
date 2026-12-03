@@ -93,7 +93,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
         {
           id: 'saloane-auto',
           title: 'Автосалоны',
-          desc: 'Оценка автомобилей на складе, гражданской ответственности и деятельности дилера. Имущество, риски и принимаемые условия подтверждаются в предложении.',
+          desc: 'Обсуждение сотрудничества с автосалоном: запросы КАСКО для клиентов, обязанности и условия, закреплённые письменно.',
           image: '/salon-auto.jpg',
           link: '/saloane-auto'
         },
@@ -163,7 +163,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ lang }) => {
         {
           id: 'saloane-auto',
           title: 'Auto Showrooms',
-          desc: 'Assessment of vehicle stock, liability and dealership activities. The property, risks and accepted conditions must be confirmed in the proposal.',
+          desc: 'A discussion of cooperation with the dealership: CASCO requests for its customers, responsibilities and terms agreed in writing.',
           image: '/salon-auto.jpg',
           link: '/saloane-auto'
         },
