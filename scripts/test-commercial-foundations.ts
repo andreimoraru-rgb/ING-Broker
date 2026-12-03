@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {additionalRoRenderedRoutes,businessRouteAliases,renderedRoutesFor,renderedRoutes,localeBusinessRoutes} from '../src/data/staticRoutes';
+import {additionalRoRenderedRoutes,businessRouteAliases,renderedRoutesFor,renderedRoutes,localeBusinessRoutes,localeReviewedRoutes} from '../src/data/staticRoutes';
 import {translations} from '../src/translations';
 import {businessProductsTranslations} from '../src/translations/businessProducts';
 import {onRequest} from '../functions/[[path]]';
@@ -41,7 +41,7 @@ for(const path of ['/oferte/flote-auto','/servicii/asigurari-constructii-car-ear
 const sitemap=readFileSync('dist/sitemap.xml','utf8');for(const path of Object.keys(businessRouteAliases))assert.ok(!sitemap.includes('https://www.ingbroker.md'+path+'</loc>'));
 for(const lang of ['ru','en'])for(const path of renderedRoutesFor(lang))assert.ok(sitemap.includes(`https://www.ingbroker.md/${lang}${path}</loc>`),lang+path+' reviewed locale in sitemap');
 // 29.11.2026: paginile /business/* în RU și EN au HTML inițial propriu, nu shell-ul românesc.
-for(const lang of ['ru','en'])for(const path of localeBusinessRoutes){
+for(const lang of ['ru','en'])for(const path of [...localeBusinessRoutes,...localeReviewedRoutes]){
  const html=readFileSync(`dist/_pages/${lang}${path}.html`,'utf8');
  assert.ok(html.includes(`<html lang="${lang}"`),lang+path+' lang');
  assert.ok(html.includes(`rel="canonical" href="https://www.ingbroker.md/${lang}${path}"`),lang+path+' canonical');
