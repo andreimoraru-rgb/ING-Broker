@@ -6,13 +6,18 @@ export const serviceRoutes = [
   '/servicii/asigurare-raspundere-profesionala',
   '/servicii/asigurare-cyber-moldova',
   '/servicii/asigurare-do-directori-administratori',
-  '/servicii/riscuri-speciale-piata-londoneza',
 ];
 export const renderedRoutes = [
   '/business', '/news', '/contact',
   '/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-cyber-moldova',
-  '/servicii/asigurare-do-directori-administratori', '/servicii/riscuri-speciale-piata-londoneza',
+  '/servicii/asigurare-do-directori-administratori', '/reinsurance/london-market',
 ];
+
+// 05.12.2026: pagina londoneză a fost mutată sub Reasigurări (secțiunea există în RO/RU/EN).
+// Redirect 301 în toate limbile, cu prefixul limbii păstrat.
+export const movedRoutes: Record<string, string> = {
+  '/servicii/riscuri-speciale-piata-londoneza': '/reinsurance/london-market',
+};
 
 // These existing commercial pages have been reviewed in Romanian. Do not
 // declare their hardcoded or partial locale variants equivalent by prerendering.

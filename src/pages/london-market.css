@@ -5,3 +5,6 @@
 .lm-landing .lm-more{margin-top:22px}
 .lm-landing .lm-more .btn{text-decoration:none}
 @media(max-width:760px){.lm-landing .lm-two{grid-template-columns:1fr}}
+.lm-landing .lm-crumb{flex-wrap:wrap;row-gap:8px}
+.lm-landing .lm-crumb a{text-decoration:none;color:var(--red-dark);transition:color .2s ease}
+.lm-landing .lm-crumb a:hover,.lm-landing .lm-crumb a:focus-visible{color:var(--ink)}

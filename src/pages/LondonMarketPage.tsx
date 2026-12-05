@@ -7,7 +7,9 @@ import './pi-landing.css';
 import './london-market.css';
 
 // Same shell as DirectorsOfficersPage: static reviewed HTML styled by pi-landing.css.
-const path = '/servicii/riscuri-speciale-piata-londoneza';
+// Subpagină a /reinsurance (05.12.2026); vechea adresă /servicii/... face 301 aici, vezi movedRoutes.
+const path = '/reinsurance/london-market';
+const parentName = { ro: 'Reasigurări', ru: 'Перестрахование', en: 'Reinsurance' };
 const origin = 'https://www.ingbroker.md';
 const image = origin + '/images/london-20261205/hero.webp';
 const keywords = {
@@ -21,6 +23,10 @@ export const LondonMarketPage: React.FC<{lang: Language}> = ({lang}) => {
  const url = origin + localizedPath(path,lang);
  const schema = {'@context':'https://schema.org','@graph':[
   {'@type':'Service','name':content.h1,'description':content.description,'serviceType':'Specialty and London market insurance brokerage','url':url,'provider':{'@type':'InsuranceAgency','name':'Insurance ING Broker SRL','url':origin,'telephone':'+37369526003'},'areaServed':{'@type':'Country','name':'Moldova'}},
+  {'@type':'BreadcrumbList','itemListElement':[
+   {'@type':'ListItem','position':1,'name':'ING Broker','item':origin+localizedPath('/',lang)},
+   {'@type':'ListItem','position':2,'name':parentName[lang],'item':origin+localizedPath('/reinsurance',lang)},
+   {'@type':'ListItem','position':3,'name':content.h1,'item':url}]},
   {'@type':'FAQPage','mainEntity':content.faq.map(f=>({'@type':'Question','name':f.question,'acceptedAnswer':{'@type':'Answer','text':f.answer}}))}
  ]};
  return <main className="pi-landing lm-landing" lang={lang}>
