@@ -20,6 +20,12 @@ import { localizedPath } from '../utils/localizedRoutes';
 import { CyberContactSection } from '../components/CyberContactSection';
 import './cyber-offer.css';
 
+const londonBand: Record<Language, { title: string; text: string; cta: string }> = {
+  ro: { title: 'Limite mai mari decât oferă piața locală?', text: 'Pentru companiile cu clienți din UE sau cu cerințe de la finanțatori, cerem cotații și în piața de asigurări din Londra, prin partenerul Gallagher Specialty.', cta: 'Riscuri speciale și piața londoneză' },
+  ru: { title: 'Нужны лимиты выше, чем на местном рынке?', text: 'Для компаний с клиентами из ЕС или с требованиями кредиторов мы запрашиваем котировки и на страховом рынке Лондона через партнера Gallagher Specialty.', cta: 'Особые риски и лондонский рынок' },
+  en: { title: 'Need higher limits than the local market offers?', text: 'For companies with EU clients or lender requirements, we also request quotes from the London insurance market through our partner Gallagher Specialty.', cta: 'Specialty risks and the London market' },
+};
+
 interface CyberInsurancePageProps {
   lang: Language;
 }
@@ -286,6 +292,17 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             </div>
           </div>
           <p className="text-center text-sm text-slate-400 italic mt-6">{c.pricingNote}</p>
+        </div>
+      </section>
+
+      {/* Trimitere către hub-ul pentru limite mari plasate și la Londra */}
+      <section className="bg-white py-16 border-t border-slate-100" aria-labelledby="cyber-london-title">
+        <div className="max-w-5xl mx-auto px-6 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h2 id="cyber-london-title" className="text-2xl font-bold text-slate-900 tracking-tight">{londonBand[lang].title}</h2>
+            <p className="mt-3 text-slate-600 leading-relaxed max-w-2xl">{londonBand[lang].text}</p>
+          </div>
+          <a href={localizedPath('/servicii/riscuri-speciale-piata-londoneza', lang)} className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">{londonBand[lang].cta}</a>
         </div>
       </section>
 

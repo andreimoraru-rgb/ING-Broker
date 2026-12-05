@@ -6,11 +6,12 @@ export const serviceRoutes = [
   '/servicii/asigurare-raspundere-profesionala',
   '/servicii/asigurare-cyber-moldova',
   '/servicii/asigurare-do-directori-administratori',
+  '/servicii/riscuri-speciale-piata-londoneza',
 ];
 export const renderedRoutes = [
   '/business', '/news', '/contact',
   '/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-cyber-moldova',
-  '/servicii/asigurare-do-directori-administratori',
+  '/servicii/asigurare-do-directori-administratori', '/servicii/riscuri-speciale-piata-londoneza',
 ];
 
 // These existing commercial pages have been reviewed in Romanian. Do not
