@@ -641,6 +641,17 @@ export const CarEarPage: React.FC<CarEarPageProps> = ({ lang }) => {
         </div>
       </section>
 
+      {/* Trimitere către hub-ul pentru proiecte mari plasate și la Londra */}
+      <section className="bg-white py-16 border-t border-gray-100" aria-labelledby="car-london-title">
+        <div className="max-w-5xl mx-auto px-6 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h2 id="car-london-title" className="text-2xl font-bold text-gray-900 tracking-tight">Proiect peste capacitatea pieței locale?</h2>
+            <p className="mt-3 text-gray-600 leading-relaxed max-w-2xl">Pentru proiectele finanțate de BERD, BEI sau bănci care cer standarde internaționale, ducem riscul și în piața de asigurări din Londra, prin partenerul Gallagher Specialty.</p>
+          </div>
+          <a href="/servicii/riscuri-speciale-piata-londoneza" className="inline-flex items-center justify-center rounded-full bg-gray-900 px-6 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">Riscuri speciale și piața londoneză</a>
+        </div>
+      </section>
+
       <RelatedResources lang={lang} topic="construction" />
 
       {/* Formular */}

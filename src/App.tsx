@@ -50,6 +50,7 @@ import { CarEarPage } from './pages/CarEarPage';
 import { CorporatePage } from './pages/CorporatePage';
 import { ProfessionalIndemnityPage } from './pages/ProfessionalIndemnityPage';
 import { DirectorsOfficersPage } from './pages/DirectorsOfficersPage';
+import { LondonMarketPage } from './pages/LondonMarketPage';
 import { CyberInsurancePage } from './pages/CyberInsurancePage';
 import AboutPage from './components/AboutPage';
 import TermsPage from './pages/TermsPage';
@@ -200,7 +201,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori'].includes(location.pathname);
+  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori', '/servicii/riscuri-speciale-piata-londoneza'].includes(location.pathname);
   const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !isPiLanding;
   const desktopNav = isPiLanding ? (lang === 'ru' ? 'hidden min-[1360px]:flex' : 'hidden min-[1200px]:flex') : 'hidden lg:flex';
   const mobileNav = isPiLanding ? (lang === 'ru' ? 'min-[1360px]:hidden' : 'min-[1200px]:hidden') : 'lg:hidden';
@@ -1348,6 +1349,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <Route path="/servicii/asigurare-raspundere-profesionala" element={<ProfessionalIndemnityPage lang={lang} />} />
           <Route path="/servicii/asigurare-do-directori-administratori" element={<DirectorsOfficersPage lang={lang} />} />
           <Route path="/servicii/asigurare-cyber-moldova" element={<CyberInsurancePage lang={lang} />} />
+          <Route path="/servicii/riscuri-speciale-piata-londoneza" element={<LondonMarketPage lang={lang} />} />
           <Route path="*" element={<NotFoundPage lang={lang} />} />
         </Routes>
 
