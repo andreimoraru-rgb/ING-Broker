@@ -511,13 +511,13 @@ export const translations = {
     clientAccount: 'Рассчитать Онлайн',
     logoAlt: 'Логотип ING Broker',
     hero: {
-      segment: 'Персональный сегмент',
-      title: 'Архитектура',
-      titleItalic: 'Вашей Безопасности.',
-      description: 'Глобальная экспертиза в управлении рисками, строго адаптированная к вашим личным потребностям. От передовой мобильности до безопасности имущества, Insurance ING Broker SRL определяет золотой стандарт защиты.',
+      segment: 'Страхование для вас',
+      title: 'Страховка',
+      titleItalic: 'для вас.',
+      description: 'Поможем выбрать подходящую страховку для автомобиля, жилья или поездок. Объясним, что покрывает полис, чего он не покрывает и что делать при наступлении убытка.',
       cta1: 'Рассчитать Онлайн',
       cta2: 'Запросить консультацию',
-      scroll: 'Прокрутите для изучения'
+      scroll: 'Смотрите ниже'
     },
     trustStripBenefits: [
       "Брокер по страхованию в Молдове",
@@ -526,8 +526,8 @@ export const translations = {
       "Понятное объяснение условий"
     ],
     intro: {
-      title: 'Экспертиза в',
-      titleItalic: 'Управлении Рисками.',
+      title: 'Поможем выбрать',
+      titleItalic: 'подходящую страховку.',
       p1: "В ING Broker можно обсудить страхование автомобиля, жилья, поездок и несчастных случаев, а также страхование общей и профессиональной гражданской ответственности. Уточняем ваши потребности и объясняем доступные варианты.",
       p2: "Перед выбором сравниваем цену, включенные риски и случаи, когда полис не предусматривает выплату. Также объясняем, как уведомить об убытке."
     },
@@ -537,11 +537,11 @@ export const translations = {
     },
     comparison: {
       title: 'Какой тип страхования вам подходит?',
-      subtitle: 'Краткий обзор ваших потребностей в защите для правильного выбора.',
+      subtitle: 'Начните с того, что хотите застраховать: автомобиль, жильё, поездку или риск несчастного случая.',
       cards: [
-        { title: 'Мобильность', desc: 'Выберите ОСАГО для обязательства, Зеленую карту для выездов за границу или КАСКО для защиты ваших инвестиций в автомобиль.' },
+        { title: 'Автомобиль', desc: 'Сравните RCA, Зелёную карту и КАСКО. У каждого полиса своя роль; проверьте, какой нужен вам.' },
         { title: 'Путешествия и здоровье', desc: "Проверьте медицинское страхование для поездки и страхование от несчастных случаев. Покрытие зависит от выбранного полиса." },
-        { title: 'Имущество', desc: 'Обезопасьте свой самый важный актив: дом. Защита от бедствий и гражданская ответственность перед соседями.' }
+        { title: 'Жильё', desc: 'Проверьте, какие риски можно застраховать для дома, квартиры и имущества в жилье.' }
       ]
     },
     whyUs: {
@@ -911,13 +911,13 @@ export const translations = {
     clientAccount: 'Calculate Online',
     logoAlt: 'ING Broker Logo',
     hero: {
-      segment: 'Personal Segment',
-      title: 'The Architecture',
-      titleItalic: 'of Your Safety.',
-      description: 'Global risk management expertise, rigorously tailored to your personal needs. From advanced mobility to asset security, Insurance ING Broker SRL defines the gold standard in protection.',
+      segment: 'Insurance for you',
+      title: 'Insurance',
+      titleItalic: 'for you.',
+      description: 'We help you choose the right insurance for your car, home or travel. We explain what the policy covers, what it does not cover and what to do if a loss occurs.',
       cta1: 'Calculate Online',
       cta2: 'Request Consultation',
-      scroll: 'Scroll to explore'
+      scroll: 'See below'
     },
     trustStripBenefits: [
       "Insurance broker in Moldova",
@@ -926,8 +926,8 @@ export const translations = {
       "Clear explanations of conditions"
     ],
     intro: {
-      title: 'Expertise in',
-      titleItalic: 'Risk Management.',
+      title: 'We help you choose',
+      titleItalic: 'the right insurance.',
       p1: "At ING Broker, you can discuss insurance for your car, home, travel and accidents, as well as general and professional liability insurance. We clarify your needs and explain available options.",
       p2: "Before you choose, we compare prices, covered risks and situations where the policy does not provide payment. We also explain how to notify a loss."
     },
@@ -937,11 +937,11 @@ export const translations = {
     },
     comparison: {
       title: 'Which type of insurance suits you?',
-      subtitle: 'A quick look at your protection needs to make the right choice.',
+      subtitle: 'Start with what you want to insure: your car, your home, a trip or accident risk.',
       cards: [
-        { title: 'Mobility', desc: 'Choose MTPL for obligation, Green Card for international trips, or CASCO to protect your auto investment.' },
+        { title: 'Car', desc: 'Compare MTPL (RCA), Green Card and CASCO. Each policy has a different role; check which one you need.' },
         { title: 'Travel & Health', desc: "Check travel medical insurance and accident insurance. Cover depends on the selected policy." },
-        { title: 'Assets', desc: 'Secure your most important asset: your home. Protection against disasters and civil liability towards neighbors.' }
+        { title: 'Home', desc: 'Check which risks can be insured for a house, an apartment and the belongings inside.' }
       ]
     },
     whyUs: {
