@@ -220,14 +220,16 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[260px] lg:min-h-[520px] overflow-hidden">
             <img
-              src="/images/london-20261205/hero.webp"
+              src="/images/london-20261206/city-of-london.webp"
+              width={1194}
+              height={652}
               alt=""
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
               decoding="async"
             />
             {/* Trecere lină din imagine în fundalul deschis al textului, ca pe hero-ul subpaginii */}
-            <div className="hidden lg:block absolute inset-y-0 right-0 w-2/5 bg-gradient-to-r from-transparent to-[#f6f9fb]" aria-hidden="true" />
+            <div className="hidden lg:block absolute inset-y-0 right-0 w-1/4 bg-gradient-to-r from-transparent to-[#f6f9fb]" aria-hidden="true" />
             <div className="lg:hidden absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#f6f9fb]" aria-hidden="true" />
           </div>
           <div className="px-6 py-16 md:px-16 md:py-24 flex flex-col justify-center">
