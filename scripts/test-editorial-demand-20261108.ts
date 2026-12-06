@@ -5,7 +5,7 @@ import {withoutCornerBranding} from './article-design-guard';
 import {articles} from '../src/data/articles';
 import {editorialDemand20261108 as revisions} from '../src/data/editorialDemand20261108';
 const expected=['asigurare-viata-moldova','asigurare-cladiri-birouri','asigurare-centre-comerciale','asigurare-hoteluri-pensiuni','asigurare-restaurante-cafenele','asigurare-clinici-private'];
-assert.deepEqual(Object.keys(revisions),expected);assert.equal(articles.ro.length,107);
+assert.deepEqual(Object.keys(revisions),expected);assert.equal(articles.ro.length,108);
 const baseline='fc5edc6e8776c5e85b3a15dfb4788fb2b42e4c94';
 for(const file of ['src/pages/ArticlePage.tsx','src/pages/EditorialArticle.tsx','src/pages/NewsInsightsPage.tsx','src/App.tsx','src/index.css','src/pages/article-reading.css','src/pages/editorial-article.css']){
  const old=execFileSync('git',['show',`${baseline}:${file}`],{encoding:'utf8'});

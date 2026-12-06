@@ -22,5 +22,5 @@ for(const file of ['src/pages/ArticlePage.tsx','src/pages/NewsInsightsPage.tsx',
  const original=execFileSync('git',['show',`547882e:${file}`],{encoding:'utf8'}).replace(/\r\n/g,'\n');
  assert.equal(withoutCornerBranding(readFileSync(file,'utf8')),original,`Only approved corner-logo binding may differ: ${file}`);
 }
-assert.equal(articles.ro.length,107);assert.equal(rows.length,4);
+assert.equal(articles.ro.length,108);assert.equal(rows.length,4);
 console.log(JSON.stringify({passed:true,rows,heroAndGlobalDesignUnchanged:true,retired:0},null,2));

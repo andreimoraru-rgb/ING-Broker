@@ -15,7 +15,7 @@ for(const file of ['src/data/articles.ts','src/data/recoveredArticles.ts','src/d
  const metadataIsolated=historical.replace(/^import \{catalogDescriptions20261109\} from '\.\/catalogDescriptions20261109';\n/m,'').replace("description: lang==='ro' && catalogDescriptions20261109[article.slug] ? catalogDescriptions20261109[article.slug] : cleanGuideLabel(article.seo.description)","description: cleanGuideLabel(article.seo.description)");
  assert.equal(metadataIsolated,execFileSync('git',['show',`${baseline}:${file}`],{encoding:'utf8'}).replace(/\r\n/g,'\n'),`${file}: isolated new revision modules and metadata only; full catalog hashes checked separately`);
 }
-assert.equal(articles.ro.length,107);assert.ok(Object.keys(articlePhotoBranding).length>=6);
+assert.equal(articles.ro.length,108);assert.ok(Object.keys(articlePhotoBranding).length>=6);
 const originalSix=new Set(['asigurare-viata-moldova','asigurare-cladiri-birouri','asigurare-centre-comerciale','asigurare-hoteluri-pensiuni','asigurare-restaurante-cafenele','asigurare-clinici-private']);
 const rows=articles.ro.filter(a=>originalSix.has(a.slug));assert.equal(rows.length,6);
 for(const a of rows){

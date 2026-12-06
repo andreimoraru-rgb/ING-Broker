@@ -66,10 +66,12 @@ export function localBusinessSchema() {
 export function authorSchema(author: string, origin: string) {
   const [name, ...role] = author.split(', ');
   if (!role.length) return { '@type': 'Organization', name: author, url: origin };
+  // „Verificat de Nume, ING Broker”: byline de verificare, fără funcție.
+  const jobTitle = role.join(', ').replace(/\s*Insurance ING Broker SRL$/, '');
   return {
     '@type': 'Person',
-    name,
-    jobTitle: role.join(', ').replace(/\s*Insurance ING Broker SRL$/, ''),
+    name: name.replace(/^Verificat de /, ''),
+    ...(jobTitle === 'ING Broker' ? {} : { jobTitle }),
     worksFor: { '@type': 'Organization', name: 'Insurance ING Broker SRL', url: origin },
   };
 }

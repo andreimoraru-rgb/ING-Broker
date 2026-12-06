@@ -43,5 +43,5 @@ for(const lang of ['ro','ru','en'] as Language[]) for(const a of articles[lang])
  const entry=[...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].find(m=>decodeURI(m[0]).includes('<loc>https://www.ingbroker.md'+path+'</loc>'))?.[0];
  assert.ok(entry,path+' sitemap');assert.ok(entry.includes('<lastmod>'+(a.contentUpdatedAt||a.updatedAt)+'</lastmod>'),path);
 }
-assert.equal(approved,107+release.length,'Approved and release counts differ');
+assert.equal(approved,108+release.length,'Approved and release counts differ');
 console.log(JSON.stringify({approved,pending,releaseKeys:release.length,htmlBodies:'PASS',canonical:'PASS',localizedSchema:'PASS',reciprocalAlternates:'PASS',cornerLogos:'PASS'}));
