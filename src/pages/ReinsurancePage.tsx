@@ -129,7 +129,7 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          <div className="max-w-3xl">
+          <div className="max-w-5xl">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -141,7 +141,8 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
               </span>
             </motion.div>
 
-            <h1 className="text-5xl md:text-7xl md:[@media(min-height:900px)]:text-8xl font-heading font-bold text-white tracking-tighter mb-6 leading-[0.9]">
+            {/* Titlul crește cu lățimea și înălțimea ecranului (72px la minim, 128px la maxim), ca să încapă tot în primul ecran. */}
+            <h1 className="text-5xl md:text-[clamp(4.5rem,min(7.2vw,13vh),8rem)] font-heading font-bold text-white tracking-tighter mb-6 leading-[0.9]">
               {t.title} <br />
               <span className="text-primary italic font-serif normal-case">{t.titleItalic}</span>
             </h1>
