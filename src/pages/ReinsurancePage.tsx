@@ -89,7 +89,8 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
       />
 
       {/* Back Button */}
-      <div className="fixed top-32 left-6 z-50">
+      {/* Apare după derulare: în hero acoperea titlul pe ecranele sub ~1500px lățime. */}
+      <div className={`fixed top-32 left-6 z-50 transition-opacity duration-300 ${isScrolled ? 'opacity-100' : 'opacity-0 invisible pointer-events-none'}`}>
         <motion.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -114,7 +115,8 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
       </div>
       
       {/* Full-screen Hero Section */}
-      <section className="relative h-screen min-h-[700px] flex items-start pt-64 overflow-hidden">
+      {/* Înălțime după conținut: titlul, textul și butonul încap în primul ecran și pe monitoare joase. */}
+      <section className="relative min-h-[100svh] flex items-center pt-32 pb-16 md:pt-36 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src="/images/optimized-20261121-v1/reinsurance-4.webp"
@@ -131,7 +133,7 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-3 mb-8"
+              className="flex items-center gap-3 mb-6"
             >
               <div className="h-px w-12 bg-primary" />
               <span className="text-[10px] font-display font-bold uppercase tracking-[0.4em] text-white/60">
@@ -139,11 +141,11 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
               </span>
             </motion.div>
 
-            <h1 className="text-6xl md:text-8xl font-heading font-bold text-white tracking-tighter mb-8 leading-[0.9]">
+            <h1 className="text-5xl md:text-7xl md:[@media(min-height:900px)]:text-8xl font-heading font-bold text-white tracking-tighter mb-6 leading-[0.9]">
               {t.title} <br />
               <span className="text-primary italic font-serif normal-case">{t.titleItalic}</span>
             </h1>
-            <p className="text-xl md:text-2xl text-white/60 font-display font-light leading-relaxed mb-12 max-w-2xl">
+            <p className="text-lg md:text-xl md:[@media(min-height:900px)]:text-2xl text-white/75 font-display font-light leading-relaxed mb-10 max-w-2xl">
               {t.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-6">
