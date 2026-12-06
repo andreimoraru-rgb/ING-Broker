@@ -11,6 +11,8 @@ export const renderedRoutes = [
   '/business', '/news', '/contact',
   '/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-cyber-moldova',
   '/servicii/asigurare-do-directori-administratori', '/reinsurance/london-market',
+  // 06.12.2026: pagini noi /business cu text complet RO/RU/EN.
+  '/business/raspundere-produs', '/business/pachet-imm',
 ];
 
 // 05.12.2026: pagina londoneză a fost mutată sub Reasigurări (secțiunea există în RO/RU/EN).
