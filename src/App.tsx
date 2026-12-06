@@ -221,7 +221,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
         <div className="flex-shrink-0">
           <a href={localizedPath('/', lang)} className="flex items-center">
             {location.pathname.startsWith('/reinsurance') ? (
-              <INGReLogo isDark={!scrolled && isDarkHero} className="h-8 md:h-10 lg:h-16" />
+              <INGReLogo isDark={!scrolled && isDarkHero} className="h-10 md:h-12 lg:h-[68px]" />
             ) : (
               <img 
                 src={LOGO_URL} 
@@ -1055,7 +1055,7 @@ const Footer = ({ lang }: { lang: Language }) => {
           <div className="col-span-1 md:col-span-2 lg:col-span-2 flex flex-col items-start text-left">
             <a href={localizedPath('/', lang)} className="flex items-center gap-2 mb-10">
               {location.pathname.startsWith('/reinsurance') ? (
-                <INGReLogo isDark={false} className="h-14 lg:h-20" />
+                <INGReLogo isDark={false} className="h-16 lg:h-20" />
               ) : (
                 <img src={LOGO_URL} alt={translations[lang].logoAlt} className="h-12 lg:h-16" loading="lazy" />
               )}

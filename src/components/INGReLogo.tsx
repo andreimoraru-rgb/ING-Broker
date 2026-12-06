@@ -5,17 +5,20 @@ interface INGReLogoProps {
   isDark?: boolean;
 }
 
-export const INGReLogo: React.FC<INGReLogoProps> = ({ className = "h-8 md:h-10 lg:h-16", isDark = false }) => {
-  const logoSrc = isDark ? "/images/optimized-20261121-v1/logo-ing-alb-4.webp" : "/images/optimized-20261121-v1/ing-re-3.webp";
-  
+// Logoul ING Re cu subtitlul „Asigurări și reasigurări”, decupat strâns (raport 1291:443).
+// Varianta albă are „Re” și subtitlul albe, pentru antetul transparent peste hero-ul închis.
+export const INGReLogo: React.FC<INGReLogoProps> = ({ className = "h-10 md:h-12 lg:h-[68px]", isDark = false }) => {
+  const logoSrc = isDark ? "/images/brand/ing-re-tagline-white-20261206.webp" : "/images/brand/ing-re-tagline-20261206.webp";
+
   return (
-    <img 
-      src={logoSrc} 
-      alt="ING Re Logo"
-      data-ing-re-logo="original"
-      data-logo-color={isDark ? "white" : "black"}
-      className={`${className} object-contain transition-all scale-[2.4] origin-left`}
-      referrerPolicy="no-referrer"
+    <img
+      src={logoSrc}
+      alt="ING Re"
+      width={1291}
+      height={443}
+      data-ing-re-logo="tagline"
+      data-logo-color={isDark ? "white" : "dark"}
+      className={`${className} w-auto object-contain transition-all`}
     />
   );
 };
