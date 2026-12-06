@@ -139,7 +139,7 @@ const copy: Record<Lang, Copy> = {
     detailEyebrow: 'Подробно', detailH2: 'Кибер и строительство:<br>что можно запросить.',
     detailP: 'Покрытия ниже можно запросить при размещении. Каждое принимается после анализа риска, со своими лимитами и исключениями.',
     cyber: { title: 'Киберстрахование', sub: 'Для компаний, зависящих от систем и данных', p: 'Для компании, работающей с клиентами из ЕС, инцидент безопасности означает срочные расходы, претензии и остановку работы.', list: ['Расходы на реагирование: IT-эксперты, юристы, уведомление пострадавших.', 'Круглосуточная линия к специалистам, если включена.', 'Потеря дохода из-за простоя систем.', 'Кибервымогательство (ransomware).', 'Компьютерное мошенничество, включая поддельные платежные инструкции, по расширению.', 'Ответственность перед третьими лицами за данные и безопасность.', 'Восстановление данных и систем.', 'Защита в процедурах органов по защите данных.'], href: '/ru/servicii/asigurare-cyber-moldova', link: 'Страница киберстрахования' },
-    car: { title: 'Строительство и монтаж', sub: 'Для подрядчиков, заказчиков и кредиторов', p: 'На крупных проектах кредитор обычно требует полис, который сопровождает проект от стройки до эксплуатации.', list: ['CAR/EAR: ущерб работам и монтажу.', 'Строительная техника и оборудование.', 'Задержка ввода в эксплуатацию и упущенная прибыль.', 'Ответственность перед третьими лицами и за загрязнение.', 'Скрытые дефекты после сдачи.', 'Проектные грузы и задержки из-за перевозки.', 'Непрерывный переход от строительства к эксплуатации.', 'Терроризм и политический риск.'], link: '' },
+    car: { title: 'Строительство и монтаж', sub: 'Для подрядчиков, заказчиков и кредиторов', p: 'На крупных проектах кредитор обычно требует полис, который сопровождает проект от стройки до эксплуатации.', list: ['CAR/EAR: ущерб работам и монтажу.', 'Строительная техника и оборудование.', 'Задержка ввода в эксплуатацию и упущенная прибыль.', 'Ответственность перед третьими лицами и за загрязнение.', 'Скрытые дефекты после сдачи.', 'Проектные грузы и задержки из-за перевозки.', 'Непрерывный переход от строительства к эксплуатации.', 'Терроризм и политический риск.'], href: '#contact', link: 'Запросить анализ риска' },
     detailNote: 'Список ориентировочный. Покрытие зависит от проекта, страны и страховщиков, которые принимают риск.',
     stepsEyebrow: 'Как мы работаем', stepsH2: 'От вашего досье<br>до котировки из Лондона.',
     stepsP: 'ING Broker остается вашим контактом от первого вопроса до убытка. Gallagher Specialty размещает риск на международном рынке.',
@@ -202,7 +202,7 @@ const copy: Record<Lang, Copy> = {
     detailEyebrow: 'In detail', detailH2: 'Cyber and construction:<br>what you can ask for.',
     detailP: 'The covers below can be requested at placement. Each is accepted after a risk review, with its own limits and exclusions.',
     cyber: { title: 'Cyber insurance', sub: 'For companies that depend on systems and data', p: 'For a company serving clients in the EU, a security incident brings immediate costs, claims and downtime.', list: ['Incident response costs: IT experts, lawyers, notifying affected people.', '24/7 hotline to specialists, where included.', 'Loss of income from system downtime.', 'Cyber extortion (ransomware).', 'Computer fraud, including fake payment instructions, by extension.', 'Third-party liability for data and security.', 'Restoring data and systems.', 'Defence in data protection authority proceedings.'], href: '/en/servicii/asigurare-cyber-moldova', link: 'Cyber insurance page' },
-    car: { title: 'Construction and erection', sub: 'For contractors, owners and lenders', p: 'On large projects the lender usually asks for a policy that follows the project from site to operation.', list: ['CAR/EAR: damage to works and erection.', "Contractors' plant and equipment.", 'Delay in start-up and anticipated loss of profit.', 'Third-party and pollution liability.', 'Latent defects after handover.', 'Project cargo and transit delay.', 'Seamless cover from construction to operation.', 'Terrorism and political risk.'], link: '' },
+    car: { title: 'Construction and erection', sub: 'For contractors, owners and lenders', p: 'On large projects the lender usually asks for a policy that follows the project from site to operation.', list: ['CAR/EAR: damage to works and erection.', "Contractors' plant and equipment.", 'Delay in start-up and anticipated loss of profit.', 'Third-party and pollution liability.', 'Latent defects after handover.', 'Project cargo and transit delay.', 'Seamless cover from construction to operation.', 'Terrorism and political risk.'], href: '#contact', link: 'Request a risk review' },
     detailNote: 'The list is indicative. What can be covered depends on the project, the country and the insurers that accept the risk.',
     stepsEyebrow: 'How we work', stepsH2: 'From your file<br>to a London quote.',
     stepsP: 'ING Broker stays your contact from the first question to the claim. Gallagher Specialty places the risk in the international market.',
@@ -226,12 +226,19 @@ const copy: Record<Lang, Copy> = {
 
 const link = (href: string | undefined, text: string) => href ? `<a href="${href}">${esc(text)}</a>` : esc(text);
 
-function render(c: Copy): string {
+// Pagina stă sub /reinsurance; primul segment din eyebrow duce înapoi la pagina părinte.
+const parent: Record<Lang, { href: string; label: string; aria: string }> = {
+  ro: { href: '/reinsurance', label: 'Reasigurări', aria: 'Cale de navigare' },
+  ru: { href: '/ru/reinsurance', label: 'Перестрахование', aria: 'Навигационная цепочка' },
+  en: { href: '/en/reinsurance', label: 'Reinsurance', aria: 'Breadcrumb' },
+};
+
+function render(c: Copy, l: Lang): string {
   const module = (code: string, icon: string, title: string, sub: string, p: string, list: string[], extra = '') =>
     `<article class="module"><span class="num">${esc(code)}</span><div class="tile">${icon}</div><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p><p>${esc(p)}</p><ul class="checklist">${list.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${extra}</article>`;
   const pageLink = (href: string | undefined, text: string) => href ? `<p class="lm-more"><a class="btn secondary" href="${href}">${esc(text)}</a></p>` : '';
   return `
-  <div class="hero" style="background-image:url('/images/london-20261205/hero.webp')"><div class="wrap"><div class="eyebrow">${esc(c.eyebrow)}</div><h1>${c.h1Html}</h1><p class="lead">${esc(c.lead)}</p><div class="actions"><a class="btn" href="#contact">${esc(c.ctaPrimary)}</a><a class="btn secondary" href="#specializari">${esc(c.ctaSecondary)}</a></div><p class="micro">${esc(c.micro)}</p></div></div>
+  <div class="hero" style="background-image:url('/images/london-20261205/hero.webp')"><div class="wrap"><nav class="eyebrow lm-crumb" aria-label="${esc(parent[l].aria)}"><a href="${parent[l].href}">${esc(parent[l].label)}</a><span aria-hidden="true">/</span><span>${esc(c.eyebrow)}</span></nav><h1>${c.h1Html}</h1><p class="lead">${esc(c.lead)}</p><div class="actions"><a class="btn" href="#contact">${esc(c.ctaPrimary)}</a><a class="btn secondary" href="#specializari">${esc(c.ctaSecondary)}</a></div><p class="micro">${esc(c.micro)}</p></div></div>
   <div class="product-strip"><div class="wrap strip">${c.strip.map(([tag, name, small]) => `<div><span class="tag">${esc(tag)}</span><div><strong>${esc(name)}</strong><small>${esc(small)}</small></div></div>`).join('')}</div></div>
   <section id="cand"><div class="wrap"><div class="section-head"><div><div class="eyebrow">${esc(c.whenEyebrow)}</div><h2>${c.whenH2}</h2></div><p>${esc(c.whenP)}</p></div><div class="cards">${c.when.map(w => module(w.code, w.icon, w.title, w.sub, w.p, w.list)).join('')}</div><div class="note">${esc(c.whenNote)}</div></div></section>
   <section class="audience" id="specializari"><div class="wrap"><div class="section-head"><div><div class="eyebrow">${esc(c.specEyebrow)}</div><h2>${c.specH2}</h2></div><p>${esc(c.specP)}</p></div><ul class="aud-list lm-list">${c.items.map(i => `<li>${link(i.href, i.name)}<span>${esc(i.desc)}</span></li>`).join('')}</ul></div></section>
@@ -243,5 +250,5 @@ function render(c: Copy): string {
 }
 
 export const londonMarketContent = Object.fromEntries(
-  (Object.keys(copy) as Lang[]).map(l => [l, { html: render(copy[l]), title: copy[l].title, description: copy[l].description, h1: copy[l].h1, faq: copy[l].faq }]),
+  (Object.keys(copy) as Lang[]).map(l => [l, { html: render(copy[l], l), title: copy[l].title, description: copy[l].description, h1: copy[l].h1, faq: copy[l].faq }]),
 ) as Record<Lang, { html: string; title: string; description: string; h1: string; faq: { question: string; answer: string }[] }>;

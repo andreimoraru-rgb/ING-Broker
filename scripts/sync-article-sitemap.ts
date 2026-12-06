@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { articles } from '../src/data/articles';
 import { prepareArticleData } from './prepare-article-data';
-import { serviceRoutes, businessRouteAliases, romanianRouteRedirects, canonicalCommercialRoutes, renderedRoutesFor } from '../src/data/staticRoutes';
+import { serviceRoutes, businessRouteAliases, romanianRouteRedirects, movedRoutes, canonicalCommercialRoutes, renderedRoutesFor } from '../src/data/staticRoutes';
 import { translations } from '../src/translations';
 import { localizedPath } from '../src/utils/localizedRoutes';
 const resolved = prepareArticleData();
@@ -11,7 +11,7 @@ const resolved = prepareArticleData();
 // A build is not a content update date.
 const source = readFileSync('public/sitemap.xml', 'utf8');
 const entries = [...source.matchAll(/<url>[\s\S]*?<\/url>/g)].map(match => match[0]);
-const retained = entries.filter(entry => !/<loc>[^<]*\/news\//.test(entry) && !/<loc>[^<]*\/(?:o-nas|about-us)<\/loc>/.test(entry) && !Object.keys({ ...businessRouteAliases, ...romanianRouteRedirects }).some(path => entry.includes(`https://www.ingbroker.md${path}</loc>`)));
+const retained = entries.filter(entry => !/<loc>[^<]*\/news\//.test(entry) && !/<loc>[^<]*\/(?:o-nas|about-us)<\/loc>/.test(entry) && !Object.keys({ ...businessRouteAliases, ...romanianRouteRedirects }).some(path => entry.includes(`https://www.ingbroker.md${path}</loc>`)) && !Object.keys(movedRoutes).some(path => (['ro', 'ru', 'en'] as const).some(lang => entry.includes(`https://www.ingbroker.md${localizedPath(path, lang)}</loc>`))));
 const escapeXml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const slugs = articles.ro.map(article => article.slug);
 assert.equal(new Set(slugs).size, slugs.length, 'Duplicate article slugs');
@@ -25,7 +25,7 @@ const generated = Object.entries(resolved).flatMap(([lang, list]) => list.filter
 }));
 const reviewedLocaleRoutes = (['ru', 'en'] as const).flatMap(lang => renderedRoutesFor(lang).map(path => localizedPath(path, lang)));
 const standaloneDroneRoutes = ['/asigurare-drone-moldova/', '/ru/asigurare-drone-moldova/', '/en/asigurare-drone-moldova/'];
-const extraRoutes = [...serviceRoutes, ...canonicalCommercialRoutes, ...standaloneDroneRoutes, ...translations.ro.business.lines.map(p => businessRouteAliases[`/business/${p.id}`] || `/business/${p.id}`), ...reviewedLocaleRoutes];
+const extraRoutes = [...serviceRoutes, ...Object.values(movedRoutes),...canonicalCommercialRoutes, ...standaloneDroneRoutes, ...translations.ro.business.lines.map(p => businessRouteAliases[`/business/${p.id}`] || `/business/${p.id}`), ...reviewedLocaleRoutes];
 for (const path of extraRoutes) {
   const loc = `https://www.ingbroker.md${path}`;
   if (!retained.some(entry => entry.includes(`<loc>${loc}</loc>`))) retained.push(`<url><loc>${loc}</loc></url>`);

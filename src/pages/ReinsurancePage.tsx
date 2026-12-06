@@ -4,6 +4,33 @@ import { SEO } from '../components/SEO';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Mail, ArrowLeft, ChevronDown } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { localizedPath } from '../utils/localizedRoutes';
+
+// Secțiunea care leagă subpagina /reinsurance/london-market (05.12.2026).
+// Formulări aliniate cu pagina londoneză: plasare prin Gallagher Specialty, fără acces direct la Lloyd's.
+const londonMarket: Record<Language, { eyebrow: string; title: string; text: string; lines: string[]; cta: string }> = {
+  ro: {
+    eyebrow: 'Riscuri speciale · Piața londoneză',
+    title: 'Când piața locală nu are capacitate',
+    text: 'Pentru proiecte CAR/EAR, riscuri cyber, energie și alte riscuri mari, plasăm acoperirea și în piața de asigurări din Londra, prin partenerul Gallagher Specialty. ING Broker rămâne interlocutorul tău de la dosar până la daună.',
+    lines: ['Construcții și montaj CAR/EAR', 'Asigurare cyber', 'Energie și proprietăți mari'],
+    cta: 'Vezi riscurile speciale',
+  },
+  ru: {
+    eyebrow: 'Особые риски · Лондонский рынок',
+    title: 'Когда у местного рынка нет емкости',
+    text: 'Для проектов CAR/EAR, киберрисков, энергетики и других крупных рисков мы размещаем покрытие и на лондонском страховом рынке через партнера Gallagher Specialty. ING Broker остается вашим контактом от досье до убытка.',
+    lines: ['Строительство и монтаж CAR/EAR', 'Киберстрахование', 'Энергетика и крупное имущество'],
+    cta: 'Смотреть особые риски',
+  },
+  en: {
+    eyebrow: 'Specialty risks · London market',
+    title: 'When the local market lacks capacity',
+    text: 'For CAR/EAR projects, cyber, energy and other large risks, we also place cover in the London insurance market through our partner Gallagher Specialty. ING Broker stays your contact from the file to the claim.',
+    lines: ['CAR/EAR construction and erection', 'Cyber insurance', 'Energy and large property'],
+    cta: 'See specialty risks',
+  },
+};
 
 interface ReinsurancePageProps {
   lang: Language;
@@ -62,7 +89,8 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
       />
 
       {/* Back Button */}
-      <div className="fixed top-32 left-6 z-50">
+      {/* Apare după derulare: în hero acoperea titlul pe ecranele sub ~1500px lățime. */}
+      <div className={`fixed top-32 left-6 z-50 transition-opacity duration-300 ${isScrolled ? 'opacity-100' : 'opacity-0 invisible pointer-events-none'}`}>
         <motion.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -87,7 +115,8 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
       </div>
       
       {/* Full-screen Hero Section */}
-      <section className="relative h-screen min-h-[700px] flex items-start pt-64 overflow-hidden">
+      {/* Înălțime după conținut: titlul, textul și butonul încap în primul ecran și pe monitoare joase. */}
+      <section className="relative min-h-[100svh] flex items-center pt-32 pb-16 md:pt-36 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src="/images/optimized-20261121-v1/reinsurance-4.webp"
@@ -100,11 +129,11 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          <div className="max-w-3xl">
+          <div className="max-w-5xl">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-3 mb-8"
+              className="flex items-center gap-3 mb-6"
             >
               <div className="h-px w-12 bg-primary" />
               <span className="text-[10px] font-display font-bold uppercase tracking-[0.4em] text-white/60">
@@ -112,11 +141,12 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
               </span>
             </motion.div>
 
-            <h1 className="text-6xl md:text-8xl font-heading font-bold text-white tracking-tighter mb-8 leading-[0.9]">
+            {/* Titlul crește cu lățimea și înălțimea ecranului (72px la minim, 128px la maxim), ca să încapă tot în primul ecran. */}
+            <h1 className="text-5xl md:text-[clamp(4.5rem,min(7.2vw,13vh),8rem)] font-heading font-bold text-white tracking-tighter mb-6 leading-[0.9]">
               {t.title} <br />
               <span className="text-primary italic font-serif normal-case">{t.titleItalic}</span>
             </h1>
-            <p className="text-xl md:text-2xl text-white/60 font-display font-light leading-relaxed mb-12 max-w-2xl">
+            <p className="text-lg md:text-xl md:[@media(min-height:900px)]:text-2xl text-white/75 font-display font-light leading-relaxed mb-10 max-w-2xl">
               {t.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-6">
@@ -184,6 +214,55 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Riscuri speciale și piața londoneză: subpagina /reinsurance/london-market */}
+      <section className="bg-[#f6f9fb] border-t border-gray-100" aria-labelledby="reins-london-title">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative min-h-[260px] lg:min-h-[520px] overflow-hidden">
+            <img
+              src="/images/london-20261206/city-of-london.webp"
+              width={1194}
+              height={652}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            {/* Trecere lină din imagine în fundalul deschis al textului, ca pe hero-ul subpaginii */}
+            <div className="hidden lg:block absolute inset-y-0 right-0 w-1/4 bg-gradient-to-r from-transparent to-[#f6f9fb]" aria-hidden="true" />
+            <div className="lg:hidden absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#f6f9fb]" aria-hidden="true" />
+          </div>
+          <div className="px-6 py-16 md:px-16 md:py-24 flex flex-col justify-center">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="h-px w-12 bg-primary" />
+              <span className="text-[10px] font-display font-bold uppercase tracking-[0.3em] text-primary">
+                {londonMarket[lang].eyebrow}
+              </span>
+            </div>
+            <h2 id="reins-london-title" className="text-4xl md:text-5xl font-bold text-secondary tracking-tighter leading-[0.95] mb-8">
+              {londonMarket[lang].title}
+            </h2>
+            <p className="text-lg text-gray-600 font-light leading-relaxed mb-10 max-w-xl">
+              {londonMarket[lang].text}
+            </p>
+            <ul className="mb-12 space-y-3">
+              {londonMarket[lang].lines.map(line => (
+                <li key={line} className="flex items-center gap-4 text-secondary text-base">
+                  <span className="w-2 h-2 bg-primary shrink-0" aria-hidden="true" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={localizedPath('/reinsurance/london-market', lang)}
+              className="self-start inline-flex items-center gap-4 px-10 py-5 bg-primary text-white font-display font-bold uppercase text-[10px] tracking-[0.3em] no-underline transition-colors hover:bg-secondary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+            >
+              {londonMarket[lang].cta}
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </section>

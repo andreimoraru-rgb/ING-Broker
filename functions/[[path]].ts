@@ -1,6 +1,6 @@
 import { articles, consolidatedLifeSlugs, withdrawnArticleSlugs } from '../src/data/articleMetadata';
 import { splitLocale, localizedPath } from '../src/utils/localizedRoutes';
-import { renderedRoutesFor, additionalRoRenderedRoutes, serviceRoutes, businessRouteAliases, romanianRouteRedirects } from '../src/data/staticRoutes';
+import { renderedRoutesFor, additionalRoRenderedRoutes, serviceRoutes, businessRouteAliases, romanianRouteRedirects, movedRoutes } from '../src/data/staticRoutes';
 
 interface Env {
   ASSETS: {
@@ -58,6 +58,7 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   const normalizedRoute = routePath.replace(/\/$/, '');
   if (lang === 'ro' && romanianRouteRedirects[normalizedRoute]) url.pathname = romanianRouteRedirects[normalizedRoute];
   if (businessRouteAliases[normalizedRoute]) url.pathname = localizedPath(businessRouteAliases[normalizedRoute], lang);
+  if (movedRoutes[normalizedRoute]) url.pathname = localizedPath(movedRoutes[normalizedRoute], lang);
   let canonicalSlug = '';
   try { if (normalizedRoute.startsWith('/news/')) canonicalSlug = decodeURIComponent(normalizedRoute.slice(6)); } catch { /* handled below */ }
   if (consolidatedLifeSlugs.has(canonicalSlug)) url.pathname = localizedPath('/news/asigurare-viata-moldova', lang);

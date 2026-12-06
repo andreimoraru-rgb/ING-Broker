@@ -201,7 +201,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori', '/servicii/riscuri-speciale-piata-londoneza'].includes(location.pathname);
+  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori', '/reinsurance/london-market'].includes(location.pathname);
   const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !isPiLanding;
   const desktopNav = isPiLanding ? (lang === 'ru' ? 'hidden min-[1360px]:flex' : 'hidden min-[1200px]:flex') : 'hidden lg:flex';
   const mobileNav = isPiLanding ? (lang === 'ru' ? 'min-[1360px]:hidden' : 'min-[1200px]:hidden') : 'lg:hidden';
@@ -221,7 +221,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
         <div className="flex-shrink-0">
           <a href={localizedPath('/', lang)} className="flex items-center">
             {location.pathname.startsWith('/reinsurance') ? (
-              <INGReLogo isDark={!scrolled && isDarkHero} className="h-8 md:h-10 lg:h-16" />
+              <INGReLogo isDark={!scrolled && isDarkHero} className="h-10 md:h-12 lg:h-[68px]" />
             ) : (
               <img 
                 src={LOGO_URL} 
@@ -1055,7 +1055,7 @@ const Footer = ({ lang }: { lang: Language }) => {
           <div className="col-span-1 md:col-span-2 lg:col-span-2 flex flex-col items-start text-left">
             <a href={localizedPath('/', lang)} className="flex items-center gap-2 mb-10">
               {location.pathname.startsWith('/reinsurance') ? (
-                <INGReLogo isDark={false} className="h-14 lg:h-20" />
+                <INGReLogo isDark={false} className="h-16 lg:h-20" />
               ) : (
                 <img src={LOGO_URL} alt={translations[lang].logoAlt} className="h-12 lg:h-16" loading="lazy" />
               )}
@@ -1349,7 +1349,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <Route path="/servicii/asigurare-raspundere-profesionala" element={<ProfessionalIndemnityPage lang={lang} />} />
           <Route path="/servicii/asigurare-do-directori-administratori" element={<DirectorsOfficersPage lang={lang} />} />
           <Route path="/servicii/asigurare-cyber-moldova" element={<CyberInsurancePage lang={lang} />} />
-          <Route path="/servicii/riscuri-speciale-piata-londoneza" element={<LondonMarketPage lang={lang} />} />
+          <Route path="/reinsurance/london-market" element={<LondonMarketPage lang={lang} />} />
           <Route path="*" element={<NotFoundPage lang={lang} />} />
         </Routes>
 

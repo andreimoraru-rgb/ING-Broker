@@ -302,7 +302,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             <h2 id="cyber-london-title" className="text-2xl font-bold text-slate-900 tracking-tight">{londonBand[lang].title}</h2>
             <p className="mt-3 text-slate-600 leading-relaxed max-w-2xl">{londonBand[lang].text}</p>
           </div>
-          <a href={localizedPath('/servicii/riscuri-speciale-piata-londoneza', lang)} className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">{londonBand[lang].cta}</a>
+          <a href={localizedPath('/reinsurance/london-market', lang)} className="inline-flex items-center justify-center rounded-full bg-slate-900 px-6 py-3 text-sm font-bold text-white no-underline transition-colors hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">{londonBand[lang].cta}</a>
         </div>
       </section>
 
