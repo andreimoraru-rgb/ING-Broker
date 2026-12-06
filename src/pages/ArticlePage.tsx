@@ -5,7 +5,7 @@ import { SEO } from '../components/SEO';
 import { SchemaMarkup } from '../components/SchemaMarkup';
 import { authorSchema, breadcrumbSchema, faqSchema } from '../utils/schema';
 import { motion } from 'motion/react';
-import { ArrowLeft, Calendar, User, Tag } from 'lucide-react';
+import { Calendar, User, Tag } from 'lucide-react';
 import { articles, consolidatedLifeSlugs, withdrawnArticleSlugs } from '../data/articleMetadata';
 import { cachedArticle, preloadArticle } from '../data/articleLoader';
 import { EditorialArticle, articleFaqs } from './EditorialArticle';
@@ -128,9 +128,8 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
             <div className="mb-8 flex justify-center">
               <a
                 href={localizedPath('/news', lang)}
-                className="group inline-flex min-h-12 items-center gap-3 border border-white/40 bg-white/10 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white no-underline backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="inline-flex min-h-12 items-center border border-white/40 bg-white/10 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white no-underline backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                <ArrowLeft size={16} strokeWidth={3} aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-1" />
                 {lang === 'ro' ? 'Înapoi la noutăți' : lang === 'ru' ? 'Назад к новостям' : 'Back to news'}
               </a>
             </div>

@@ -24,8 +24,8 @@ const variants: Record<'productLiability' | 'smePackage', Variant> = {
     serviceType: 'Product liability insurance brokerage',
     content: productLiabilityContent,
     keywords: {
-      ro: 'asigurare răspundere pentru produs, asigurare răspundere civilă produs Moldova, product liability Moldova, asigurare export UE, Directiva 2024/2853, asigurare retragere produs, broker asigurări Chișinău',
-      ru: 'страхование ответственности за продукцию, страхование ответственности производителя Молдова, product liability Молдова, экспорт в ЕС страхование, директива 2024/2853, отзыв продукции страхование',
+      ro: 'asigurare răspundere civilă pentru produse, răspunderea pentru produsele defectuoase, asigurare răspundere civilă produs Moldova, product liability Moldova, asigurare export UE, Directiva 2024/2853, asigurare retragere produs, broker asigurări Chișinău',
+      ru: 'страхование ответственности производителя, страхование ответственности за продукцию, ответственность товаропроизводителя Молдова, product liability Молдова, экспорт в ЕС страхование, директива 2024/2853, отзыв продукции страхование',
       en: 'product liability insurance Moldova, product liability exporters, EU Directive 2024/2853, export insurance EU, product recall insurance Moldova, insurance broker Chisinau',
     },
   },

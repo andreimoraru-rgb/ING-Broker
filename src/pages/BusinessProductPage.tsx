@@ -299,10 +299,9 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
                   {item.href && (
                     <a
                       href={localizedPath(item.href, lang)}
-                      className="mt-6 inline-flex min-h-11 items-center gap-2 self-start text-xs font-bold text-primary no-underline transition-colors duration-200 hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary after:absolute after:inset-0"
+                      className="mt-6 inline-flex min-h-11 items-center self-start text-xs font-bold text-primary no-underline transition-colors duration-200 hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary after:absolute after:inset-0"
                     >
                       {item.link}
-                      <ArrowRight size={14} strokeWidth={2.5} aria-hidden="true" />
                     </a>
                   )}
                 </div>
