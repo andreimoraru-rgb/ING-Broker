@@ -216,32 +216,36 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
       </section>
 
       {/* Riscuri speciale și piața londoneză: subpagina /reinsurance/london-market */}
-      <section className="bg-secondary" aria-labelledby="reins-london-title">
+      <section className="bg-[#f6f9fb] border-t border-gray-100" aria-labelledby="reins-london-title">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[260px] lg:min-h-[520px] overflow-hidden">
             <img
-              src="/images/london-20261205/hero.webp"              alt=""
+              src="/images/london-20261205/hero.webp"
+              alt=""
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
               decoding="async"
             />
+            {/* Trecere lină din imagine în fundalul deschis al textului, ca pe hero-ul subpaginii */}
+            <div className="hidden lg:block absolute inset-y-0 right-0 w-2/5 bg-gradient-to-r from-transparent to-[#f6f9fb]" aria-hidden="true" />
+            <div className="lg:hidden absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#f6f9fb]" aria-hidden="true" />
           </div>
           <div className="px-6 py-16 md:px-16 md:py-24 flex flex-col justify-center">
             <div className="flex items-center gap-3 mb-8">
               <div className="h-px w-12 bg-primary" />
-              <span className="text-[10px] font-display font-bold uppercase tracking-[0.3em] text-white/70">
+              <span className="text-[10px] font-display font-bold uppercase tracking-[0.3em] text-primary">
                 {londonMarket[lang].eyebrow}
               </span>
             </div>
-            <h2 id="reins-london-title" className="text-4xl md:text-5xl font-bold text-white tracking-tighter leading-[0.95] mb-8">
+            <h2 id="reins-london-title" className="text-4xl md:text-5xl font-bold text-secondary tracking-tighter leading-[0.95] mb-8">
               {londonMarket[lang].title}
             </h2>
-            <p className="text-lg text-white/75 font-light leading-relaxed mb-10 max-w-xl">
+            <p className="text-lg text-gray-600 font-light leading-relaxed mb-10 max-w-xl">
               {londonMarket[lang].text}
             </p>
             <ul className="mb-12 space-y-3">
               {londonMarket[lang].lines.map(line => (
-                <li key={line} className="flex items-center gap-4 text-white text-base">
+                <li key={line} className="flex items-center gap-4 text-secondary text-base">
                   <span className="w-2 h-2 bg-primary shrink-0" aria-hidden="true" />
                   {line}
                 </li>
@@ -249,7 +253,7 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
             </ul>
             <a
               href={localizedPath('/reinsurance/london-market', lang)}
-              className="self-start inline-flex items-center gap-4 px-10 py-5 bg-primary text-white font-display font-bold uppercase text-[10px] tracking-[0.3em] no-underline transition-colors hover:bg-white hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="self-start inline-flex items-center gap-4 px-10 py-5 bg-primary text-white font-display font-bold uppercase text-[10px] tracking-[0.3em] no-underline transition-colors hover:bg-secondary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
             >
               {londonMarket[lang].cta}
               <span aria-hidden="true">→</span>
