@@ -7,6 +7,6 @@
 .bl-landing .bl-trust{margin-top:22px;color:#556677;font-size:13px;line-height:1.6}
 .bl-landing .bl-trust a{text-decoration:none;color:var(--red-dark);font-weight:600;transition:color .2s ease}
 .bl-landing .bl-trust a:hover,.bl-landing .bl-trust a:focus-visible{color:var(--ink)}
-/* Iconițele cardurilor în roșul brandului, cu pictogramă albă (cerut 06.12.2026). */
-.bl-landing .tile{background:linear-gradient(145deg,#ef3b40,var(--red-dark));border-color:#b3161b;box-shadow:0 4px 0 #8f1216,0 8px 15px #c4191f33,inset 0 1px 0 #ffffff40;color:#fff}
-.bl-landing .module:hover .tile{box-shadow:0 6px 0 #8f1216,0 12px 18px #c4191f40}
+/* Iconițele cardurilor: roșu deschis, ușor transparent, pictogramă în roșul brandului (cerut 06-07.12.2026). */
+.bl-landing .tile{background:linear-gradient(145deg,#e31e2414,#e31e2433);border-color:#e31e2440;box-shadow:0 4px 0 #e31e242e,0 8px 15px #e31e241a,inset 0 1px 0 #ffffffb3;color:var(--red)}
+.bl-landing .module:hover .tile{box-shadow:0 6px 0 #e31e2433,0 12px 18px #e31e2426}
