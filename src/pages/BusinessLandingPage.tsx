@@ -32,7 +32,7 @@ const variants: Record<'productLiability' | 'smePackage', Variant> = {
   smePackage: {
     path: '/business/pachet-imm',
     image: businessLandingImages.smePackage,
-    serviceType: 'SME insurance package brokerage',
+    serviceType: 'Small and medium business insurance brokerage',
     content: smePackageContent,
     keywords: {
       ro: 'asigurare IMM Moldova, asigurare firmă mică, pachet asigurare firmă, asigurare bunuri firmă, asigurare răspundere civilă firmă, asigurare accidente angajați, broker asigurări Chișinău',
