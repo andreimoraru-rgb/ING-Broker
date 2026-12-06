@@ -220,10 +220,7 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[260px] lg:min-h-[520px] overflow-hidden">
             <img
-              src="/images/london-20261205/hero.webp"
-              srcSet="/images/london-20261205/hero.webp 1920w, /images/london-20261205/hero-2560.webp 2560w, /images/london-20261205/hero-3840.webp 3840w"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              alt=""
+              src="/images/london-20261205/hero.webp"              alt=""
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
               decoding="async"
