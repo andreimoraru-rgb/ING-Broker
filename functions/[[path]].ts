@@ -101,7 +101,8 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   }
   const businessPath = routePath.replace(/\/$/, '');
   const preservedLegacyLocaleRoute = lang !== 'ro' && Boolean(romanianRouteRedirects[businessPath]);
-  if (routePath.startsWith('/business/') && !additionalRoRenderedRoutes.includes(businessPath) && !preservedLegacyLocaleRoute) {
+  // Paginile /business din renderedRoutes (06.12.2026: răspunderea pentru produs, pachetul IMM) au HTML în toate limbile.
+  if (routePath.startsWith('/business/') && !additionalRoRenderedRoutes.includes(businessPath) && !renderedRoutesFor(lang).includes(businessPath) && !preservedLegacyLocaleRoute) {
     return new Response('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   }
 
