@@ -11,7 +11,7 @@ const svg = {
   doc: icon('<path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5M12 15h8M12 19h8M12 23h5"></path>'),
   building: icon('<path d="M5 28V10l11-6 11 6v18M3 28h26M11 28v-7h10v7M10 13h3M19 13h3M10 17h3M19 17h3"></path>'),
   people: icon('<circle cx="11" cy="11" r="4"></circle><circle cx="22" cy="12" r="3"></circle><path d="M3 27c0-5 4-8 8-8s8 3 8 8M19 20c1-.6 2-.9 3-.9 3.5 0 7 2.5 7 7"></path>'),
-  helmet: icon('<path d="M5 22a11 11 0 0 1 22 0M3 22h26v3H3zM13 11V7h6v4M16 7v5"></path>'),
+  helmet: icon('<rect x="4" y="10" width="24" height="17" rx="2.5"></rect><path d="M12 10V7.5A1.5 1.5 0 0 1 13.5 6h5A1.5 1.5 0 0 1 20 7.5V10M16 14v9M11.5 18.5h9"></path>'),
   phone: '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"></path></svg>',
   mail: '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 6 10 7 10-7"></path></svg>',
 };
