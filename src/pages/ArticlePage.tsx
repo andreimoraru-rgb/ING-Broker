@@ -118,21 +118,21 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
           <ArticlePhotoLogo image={article.heroImage || article.image} mode="hero" />
         </div>
 
+        {/* 07.12.2026: butonul înapoi stă sus-stânga în hero, ca pe paginile business; text fără săgeată, zonă de apăsare de 48px. */}
+        <div className="absolute top-32 left-6 z-20 md:left-12">
+          <a
+            href={localizedPath('/news', lang)}
+            className="inline-flex min-h-12 items-center border border-white/40 bg-white/10 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white no-underline backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            {lang === 'ro' ? 'Înapoi la noutăți' : lang === 'ru' ? 'Назад к новостям' : 'Back to news'}
+          </a>
+        </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6 w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            {/* 06.12.2026: butonul înapoi stă în hero, centrat pe axa titlului, cu text vizibil și zonă de apăsare de 48px. */}
-            <div className="mb-8 flex justify-center">
-              <a
-                href={localizedPath('/news', lang)}
-                className="inline-flex min-h-12 items-center border border-white/40 bg-white/10 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white no-underline backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
-                {lang === 'ro' ? 'Înapoi la noutăți' : lang === 'ru' ? 'Назад к новостям' : 'Back to news'}
-              </a>
-            </div>
             <div className={`flex flex-wrap items-center justify-center gap-6 mb-8 text-white/80 text-sm font-light${lang === 'ro' && article.slug === 'asigurari-transport-logistica-cmr-cargo-moldova' ? ' max-md:absolute max-md:left-20 max-md:right-3 max-md:bottom-[calc(100%+12px)] max-md:mb-0 max-md:gap-1.5 max-md:text-xs max-md:leading-4' : ''}`}>
               <div className="flex items-center gap-2">
                 <Calendar size={16} className="text-primary" />

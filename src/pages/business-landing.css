@@ -10,3 +10,6 @@
 /* Iconițele cardurilor: roșu deschis, ușor transparent, pictogramă în roșul brandului (cerut 06-07.12.2026). */
 .bl-landing .tile{background:linear-gradient(145deg,#e31e2414,#e31e2433);border-color:#e31e2440;box-shadow:0 4px 0 #e31e242e,0 8px 15px #e31e241a,inset 0 1px 0 #ffffffb3;color:var(--red)}
 .bl-landing .module:hover .tile{box-shadow:0 6px 0 #e31e2433,0 12px 18px #e31e2426}
+/* Butoanele din carduri stau pe aceeași linie, la baza cardului. */
+.bl-landing .module{display:flex;flex-direction:column}
+.bl-landing .module .tile{flex:none}

@@ -90,7 +90,7 @@ export const ReinsurancePage: React.FC<ReinsurancePageProps> = ({ lang }) => {
 
       {/* Back Button */}
       {/* Apare după derulare: în hero acoperea titlul pe ecranele sub ~1500px lățime. */}
-      <div className={`fixed top-32 left-6 z-50 transition-opacity duration-300 ${isScrolled ? 'opacity-100' : 'opacity-0 invisible pointer-events-none'}`}>
+      <div className={`fixed top-32 left-6 md:left-12 z-50 transition-opacity duration-300 ${isScrolled ? 'opacity-100' : 'opacity-0 invisible pointer-events-none'}`}>
         <motion.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
