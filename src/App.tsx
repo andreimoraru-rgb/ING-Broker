@@ -202,7 +202,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori', '/reinsurance/london-market', '/business/raspundere-produs', '/business/pachet-imm'].includes(location.pathname);
+  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori', '/reinsurance/london-market', '/business/raspundere-produs', '/business/pachet-imm', '/business/raspundere-hoteluri-horeca'].includes(location.pathname);
   const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !isPiLanding;
   const desktopNav = isPiLanding ? (lang === 'ru' ? 'hidden min-[1360px]:flex' : 'hidden min-[1200px]:flex') : 'hidden lg:flex';
   const mobileNav = isPiLanding ? (lang === 'ru' ? 'min-[1360px]:hidden' : 'min-[1200px]:hidden') : 'lg:hidden';
@@ -1329,6 +1329,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <Route path="/business" element={<BusinessPage lang={lang} />} />
           <Route path="/business/raspundere-produs" element={<BusinessLandingPage lang={lang} variant="productLiability" />} />
           <Route path="/business/pachet-imm" element={<BusinessLandingPage lang={lang} variant="smePackage" />} />
+          <Route path="/business/raspundere-hoteluri-horeca" element={<BusinessLandingPage lang={lang} variant="hotelLiability" />} />
           <Route path="/business/:productId" element={<BusinessProductPage lang={lang} />} />
           <Route path="/reinsurance" element={<ReinsurancePage lang={lang} />} />
           <Route path="/construction-shield" element={<ConstructionShieldPage lang={lang} />} />

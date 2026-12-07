@@ -1,7 +1,7 @@
-// Static RO/RU/EN content for two /business landings (06.12.2026): product liability and the SME package.
+// Static RO/RU/EN content for /business landings: product liability and the SME package (06.12.2026), hotel liability (07.12.2026).
 // Same shell as londonMarketContent: reviewed static HTML, no external or user-supplied input.
 // Facts about Directive (EU) 2024/2853 come from the EUR-Lex summary consulted on 06.12.2026.
-// No prices, limits, insurer names or promises of cover: the insurer confirms terms for each file.
+// No insurer names or promises of cover. The hotel page shows indicative prices and limits set by ING Broker; the insurer confirms terms.
 type Lang = 'ro' | 'ru' | 'en';
 
 const icon = (d: string) => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -12,6 +12,8 @@ const svg = {
   building: icon('<path d="M5 28V10l11-6 11 6v18M3 28h26M11 28v-7h10v7M10 13h3M19 13h3M10 17h3M19 17h3"></path>'),
   people: icon('<circle cx="11" cy="11" r="4"></circle><circle cx="22" cy="12" r="3"></circle><path d="M3 27c0-5 4-8 8-8s8 3 8 8M19 20c1-.6 2-.9 3-.9 3.5 0 7 2.5 7 7"></path>'),
   helmet: icon('<rect x="4" y="10" width="24" height="17" rx="2.5"></rect><path d="M12 10V7.5A1.5 1.5 0 0 1 13.5 6h5A1.5 1.5 0 0 1 20 7.5V10M16 14v9M11.5 18.5h9"></path>'),
+  bed: icon('<path d="M3 25V9M3 19h26v6M29 25v-6M7 15h4a2 2 0 0 1 2 2v2M13 19v-3h12a4 4 0 0 1 4 4"></path>'),
+  star: icon('<path d="M16 4l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"></path>'),
   phone: '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"></path></svg>',
   mail: '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 6 10 7 10-7"></path></svg>',
 };
@@ -386,6 +388,187 @@ const smePackage: Page = {
   },
 };
 
+// 07.12.2026: ING HotelProtect. Limitele și franșizele vin din prezentarea produsului (ING Broker, program 2027);
+// prețurile orientative sunt stabilite de Andrei Moraru. Articolele 1557-1561 din Codul civil al Republicii Moldova
+// au fost verificate în textul adnotat de pe animus.md la 07.12.2026.
+const civil = (a: number) => `https://animus.md/adnotari/${a}/`;
+const hotelSources = (label: string) => [1557, 1558, 1559, 1561].map(a => ({ label: `${label} ${a}`, href: civil(a) }));
+
+const hotelLiability: Page = {
+  anchor: 'pachete',
+  image: '/images/business-20261206/raspundere-hoteluri-horeca.webp',
+  copy: {
+    ro: {
+      title: 'Asigurarea răspunderii civile pentru hoteluri și HoReCa | ING Broker',
+      description: 'Răspunderea hotelului și a restaurantului față de oaspeți: accidente, bunuri dispărute, intoxicații alimentare. Trei pachete, de la 7.000 MDL pe an, orientativ.',
+      h1: 'Asigurarea răspunderii civile pentru hoteluri și HoReCa.',
+      crumb: 'Pentru companii', eyebrow: 'ING HotelProtect / Hoteluri, pensiuni, restaurante',
+      h1Html: 'Asigurarea răspunderii civile pentru hoteluri <span class="heading-accent">și HoReCa.</span>',
+      lead: 'O singură poliță pentru ce poate reclama un oaspete: accidente, bunuri dispărute, intoxicații alimentare și procese în instanță. Trei pachete cu limite clare, ofertate de la mai mulți asigurători.',
+      ctaPrimary: 'Cere oferta pentru hotel', ctaSecondary: 'Vezi pachetele',
+      micro: 'Prețuri orientative. Prima finală o stabilește asigurătorul după chestionar.',
+      strip: [['ART. 1557', 'Bunurile oaspeților', 'Hotelul răspunde de furt și deteriorare'], ['ART. 1559', 'Răspundere fără plafon', 'Când greșește personalul'], ['7.000 MDL', 'Prima anuală, de la', 'Pachetul Basic, orientativ']],
+      s1Eyebrow: 'Pachete', s1H2: 'Trei pachete.<br>Alegeți limitele potrivite.',
+      s1P: 'Fiecare pachet are limite pe an, pe eveniment și pe persoană. Modulele de care unitatea nu are nevoie nu se plătesc.',
+      s1: [
+        { code: 'BASIC', icon: svg.bed, title: 'Basic', sub: '7.000-12.000 MDL pe an, orientativ', p: 'Pensiuni și hoteluri cu până la 20 de camere.', list: ['Limită: 1.000.000 MDL pe an, 100.000 MDL pe eveniment.', 'Vătămări corporale: 100.000 MDL pe persoană.', 'Bunurile clientului: 20.000 MDL pe client.', 'Alimente și băuturi: 100.000 MDL.', 'Cheltuieli de judecată: 10% din limită.', 'Franșiză: 2.500 MDL.'], href: '#contact', link: 'Cere oferta Basic' },
+        { code: 'STANDARD', icon: svg.building, title: 'Standard', sub: 'De la 17.000 MDL pe an, orientativ', p: 'Hoteluri de 3-4 stele, cu 20-80 de camere și restaurant.', list: ['Limită: 2.000.000 MDL pe an, 300.000 MDL pe eveniment.', 'Vătămări corporale: 300.000 MDL pe persoană.', 'Bunurile clientului: 50.000 MDL pe client.', 'Alimente și băuturi: 300.000 MDL.', 'Opțional: parcarea păzită și serviciile suplimentare.', 'Franșiză: 5.000 MDL.'], href: '#contact', link: 'Cere oferta Standard' },
+        { code: 'PREMIUM', icon: svg.star, title: 'Premium', sub: 'Ofertă individuală', p: 'Hoteluri de 4-5 stele, complexe de odihnă, vinării cu cazare.', list: ['Limită: 5.000.000 MDL pe an, de la 1.000.000 MDL pe eveniment.', 'Vătămări corporale: 700.000 MDL pe persoană.', 'Bunurile clientului: 100.000 MDL pe client.', 'Alimente și băuturi: 1.000.000 MDL.', 'Cheltuieli de judecată: 15% din limită.', 'Franșiză: 10.000 MDL.'], href: '#contact', link: 'Cere oferta Premium' },
+      ],
+      s1Note: 'Prețurile și limitele sunt orientative. Prima, limitele și franșiza finale le stabilește asigurătorul după chestionarul de evaluare a riscului. Prima se poate calcula și pe cameră.',
+      audEyebrow: 'Pentru cine', audH2: 'Unități care primesc<br>oaspeți și servesc mâncare.',
+      audP: 'Programul se potrivește oricui cazează oameni, le păstrează bunurile sau le servește mâncare și băuturi.',
+      aud: [
+        { name: 'Hoteluri', desc: 'De la 10 la peste 100 de camere' },
+        { name: 'Pensiuni și agroturism', desc: 'Cazare, masă, activități' },
+        { name: 'Complexe de odihnă', desc: 'Piscină, saună, terenuri de sport' },
+        { name: 'Vinării cu cazare', desc: 'Degustări, evenimente, camere' },
+        { name: 'Sanatorii', desc: 'Proceduri, masă, cazare' },
+        { name: 'Restaurante și cafenele', desc: 'Clienți în sală, bucătărie, terasă' },
+        { name: 'Săli de evenimente', desc: 'Nunți, conferințe, catering' },
+        { name: 'Bunurile hotelului', desc: 'Clădire și echipamente, separat', href: '/property-assets' },
+      ],
+      covEyebrow: 'Acoperiri', covH2: 'Opt riscuri.<br>O singură poliță.',
+      covP: 'Lista e orientativă. Condițiile exacte le confirmă asigurătorul în ofertă.',
+      yes: { title: 'Ce acoperă', sub: 'În limitele pachetului ales', list: ['Oaspeții și vizitatorii: vătămări, deces și pagube la bunuri pe teritoriul unității.', 'Bunurile aduse de clienți: furt sau deteriorare în camere, la recepție, în seif și la garderobă.', 'Documentele clienților: refacerea buletinelor și pașapoartelor pierdute la recepție.', 'Alimente și băuturi: intoxicații în restaurant, la bar și la evenimente.', 'Parcarea păzită: avarierea sau furtul mașinilor clienților în parcarea proprie.', 'Servicii suplimentare: piscină, saună, masaj, sală de sport, degustări.', 'Apărarea în instanță: avocatul și cheltuielile de judecată, cu acordul asigurătorului.', 'La cerere: răspunderea angajatorului, a produselor vândute și a subcontractorilor.'] },
+      no: { title: 'Ce nu acoperă', sub: 'Excluderile principale', list: ['Fapta intenționată a hotelului sau a personalului.', 'Valorile nepredate în păstrare, peste limita pe client.', 'Amenzile și penalitățile.', 'Mașinile din parcări publice sau nepăzite.', 'Războiul și terorismul.', 'Atacurile informatice, care se asigură separat.'] },
+      covNote: 'Polița de bunuri a clădirii nu acoperă pretențiile oaspeților. Răspunderea față de oaspeți se asigură separat.',
+      stepsEyebrow: 'Cum lucrăm', stepsH2: 'De la chestionar<br>la polița semnată.',
+      stepsP: 'Un singur interlocutor, de la ofertă până la plata daunei.',
+      steps: [['01 / CHESTIONAR', 'O pagină sau un telefon', 'Ne spuneți câte camere aveți, ce servicii oferiți și ce s-a întâmplat în ultimii ani.'], ['02 / OFERTĂ', 'Oferta în 5 zile lucrătoare', 'Comparăm prima, excluderile, limitele și franșizele de la mai mulți asigurători.'], ['03 / DAUNĂ', 'Suntem alături până la plată', 'Asigurătorul emite polița. La daună pregătim dosarul și urmărim plata.']],
+      specsTitle: 'Ce trebuie pentru ofertă',
+      specs: [['Unitatea', 'Tipul, numărul de stele, adresa.'], ['Camerele', 'Numărul de camere și gradul de ocupare.'], ['Restaurantul', 'Locurile, evenimentele și nunțile pe an.'], ['Serviciile', 'Piscină, saună, spa, parcare păzită.'], ['Siguranța', 'Seif, camere video, pază, stingătoare.'], ['Daunele', 'Pretențiile oaspeților din ultimii 5 ani.']],
+      faqTitle: 'Întrebări frecvente', faqIntro: 'Ce întreabă directorii de hotel înainte de ofertă.',
+      faq: [
+        { question: 'Hotelul are asigurare de bunuri. Nu ajunge?', answer: 'Nu. Polița de bunuri plătește pagubele clădirii și ale bunurilor hotelului. Pretențiile oaspeților pentru vătămări, bunuri pierdute sau intoxicații țin de răspunderea civilă și se asigură separat.' },
+        { question: 'Până la ce sumă răspunde hotelul pentru bunurile oaspeților?', answer: 'Codul civil limitează răspunderea la de o sută de ori prețul unei zile de cazare în camera respectivă (art. 1558). Limita nu se aplică dacă paguba vine din vina hotelului sau a personalului, dacă bunurile au fost date în păstrare ori dacă hotelul a refuzat să le primească în păstrare (art. 1559).' },
+        { question: 'Este hotelul obligat să păstreze valorile oaspeților?', answer: 'Da. Hotelierul trebuie să primească în depozit documente, bani și alte obiecte de valoare. Poate refuza doar bunurile excesiv de valoroase, incomode sau periculoase (art. 1561).' },
+        { question: 'Cât costă asigurarea?', answer: 'Orientativ, pachetul Basic costă 7.000-12.000 MDL pe an, iar Standard de la 17.000 MDL pe an. Premium se ofertează individual. Prima finală depinde de camere, restaurant, servicii și daune și o stabilește asigurătorul.' },
+        { question: 'Se potrivește și pentru un restaurant fără cazare?', answer: 'Da. Pentru restaurante, cafenele și săli de evenimente cerem oferte pentru răspunderea față de clienți și pentru intoxicațiile alimentare, fără modulele de cazare.' },
+        { question: 'Cine plătește dauna: brokerul sau asigurătorul?', answer: 'Asigurătorul plătește dauna, potrivit poliței. ING Broker pregătește dosarul și urmărește plata până la capăt.' },
+      ],
+      trust: 'Verificat de Andrei Moraru, ING Broker. Actualizat la 07.12.2026. Sursa:',
+      sources: hotelSources('Codul civil, art.'),
+      contactEyebrow: 'Hoteluri și HoReCa', contactH2: 'Spuneți-ne câte camere aveți', contactLine: 'și revenim cu oferta.',
+      contactLead: 'Trimiteți tipul unității, numărul de camere și serviciile oferite. Revenim cu un chestionar de o pagină și oferta în 5 zile lucrătoare.',
+      mailSubject: 'Solicitare ofertă - răspunderea civilă a hotelului', mailBtn: 'Trimite solicitarea prin e-mail', callBtn: 'Sună la +373 69 526 003', phoneLabel: 'Telefon', mailLabel: 'E-mail',
+      brokingNote: brokingNote.ro,
+    },
+    ru: {
+      title: 'Страхование гражданской ответственности для отелей и HoReCa | ING Broker',
+      description: 'Ответственность отеля и ресторана перед гостями: несчастные случаи, пропажа вещей, пищевые отравления. Три пакета, от 7 000 MDL в год, ориентировочно.',
+      h1: 'Страхование ответственности отелей и HoReCa.',
+      crumb: 'Для компаний', eyebrow: 'ING HotelProtect / Отели, пансионаты, рестораны',
+      h1Html: 'Страхование ответственности отелей <span class="heading-accent">и HoReCa.</span>',
+      lead: 'Один полис на все, что может предъявить гость: несчастные случаи, пропавшие вещи, пищевые отравления и судебные расходы. Три пакета с понятными лимитами, предложения от нескольких страховщиков.',
+      ctaPrimary: 'Запросить предложение', ctaSecondary: 'Смотреть пакеты',
+      micro: 'Цены ориентировочные. Окончательную премию устанавливает страховщик по анкете.',
+      strip: [['СТ. 1557', 'Вещи гостей', 'Отель отвечает за кражу и порчу'], ['СТ. 1559', 'Ответственность без лимита', 'Если ошибся персонал'], ['7 000 MDL', 'Годовая премия, от', 'Пакет Basic, ориентировочно']],
+      s1Eyebrow: 'Пакеты', s1H2: 'Три пакета.<br>Выберите нужные лимиты.',
+      s1P: 'У каждого пакета есть лимиты в год, на случай и на человека. За ненужные модули вы не платите.',
+      s1: [
+        { code: 'BASIC', icon: svg.bed, title: 'Basic', sub: '7 000-12 000 MDL в год, ориентировочно', p: 'Пансионаты и отели до 20 номеров.', list: ['Лимит: 1 000 000 MDL в год, 100 000 MDL на случай.', 'Вред здоровью: 100 000 MDL на человека.', 'Вещи клиента: 20 000 MDL на клиента.', 'Еда и напитки: 100 000 MDL.', 'Судебные расходы: 10% от лимита.', 'Франшиза: 2 500 MDL.'], href: '#contact', link: 'Запросить Basic' },
+        { code: 'STANDARD', icon: svg.building, title: 'Standard', sub: 'От 17 000 MDL в год, ориентировочно', p: 'Отели 3-4 звезды, 20-80 номеров, с рестораном.', list: ['Лимит: 2 000 000 MDL в год, 300 000 MDL на случай.', 'Вред здоровью: 300 000 MDL на человека.', 'Вещи клиента: 50 000 MDL на клиента.', 'Еда и напитки: 300 000 MDL.', 'Опционально: охраняемая парковка и дополнительные услуги.', 'Франшиза: 5 000 MDL.'], href: '#contact', link: 'Запросить Standard' },
+        { code: 'PREMIUM', icon: svg.star, title: 'Premium', sub: 'Индивидуальное предложение', p: 'Отели 4-5 звезд, комплексы отдыха, винодельни с размещением.', list: ['Лимит: 5 000 000 MDL в год, от 1 000 000 MDL на случай.', 'Вред здоровью: 700 000 MDL на человека.', 'Вещи клиента: 100 000 MDL на клиента.', 'Еда и напитки: 1 000 000 MDL.', 'Судебные расходы: 15% от лимита.', 'Франшиза: 10 000 MDL.'], href: '#contact', link: 'Запросить Premium' },
+      ],
+      s1Note: 'Цены и лимиты ориентировочные. Окончательные премию, лимиты и франшизу устанавливает страховщик по анкете оценки риска. Премию можно рассчитать и на номер.',
+      audEyebrow: 'Для кого', audH2: 'Для тех, кто принимает<br>гостей и кормит их.',
+      audP: 'Программа подходит всем, кто размещает людей, хранит их вещи или подает еду и напитки.',
+      aud: [
+        { name: 'Отели', desc: 'От 10 до 100 и более номеров' },
+        { name: 'Пансионаты и агротуризм', desc: 'Размещение, питание, досуг' },
+        { name: 'Комплексы отдыха', desc: 'Бассейн, сауна, спортплощадки' },
+        { name: 'Винодельни с размещением', desc: 'Дегустации, мероприятия, номера' },
+        { name: 'Санатории', desc: 'Процедуры, питание, проживание' },
+        { name: 'Рестораны и кафе', desc: 'Гости в зале, кухня, терраса' },
+        { name: 'Банкетные залы', desc: 'Свадьбы, конференции, кейтеринг' },
+        { name: 'Имущество отеля', desc: 'Здание и оборудование, отдельно' },
+      ],
+      covEyebrow: 'Покрытие', covH2: 'Восемь рисков.<br>Один полис.',
+      covP: 'Список ориентировочный. Точные условия страховщик подтверждает в предложении.',
+      yes: { title: 'Что покрывает', sub: 'В пределах выбранного пакета', list: ['Гости и посетители: вред здоровью, смерть и ущерб вещам на территории.', 'Вещи клиентов: кража или порча в номерах, на ресепшене, в сейфе и гардеробе.', 'Документы клиентов: восстановление паспортов, утерянных на ресепшене.', 'Еда и напитки: отравления в ресторане, баре и на мероприятиях.', 'Охраняемая парковка: повреждение или кража машин клиентов на собственной парковке.', 'Дополнительные услуги: бассейн, сауна, массаж, спортзал, дегустации.', 'Защита в суде: адвокат и судебные расходы с согласия страховщика.', 'По запросу: ответственность работодателя, за проданную продукцию и субподрядчиков.'] },
+      no: { title: 'Что не покрывает', sub: 'Основные исключения', list: ['Умышленные действия отеля или персонала.', 'Ценности, не сданные на хранение, сверх лимита на клиента.', 'Штрафы и пени.', 'Машины на общественных или неохраняемых парковках.', 'Война и терроризм.', 'Кибератаки, они страхуются отдельно.'] },
+      covNote: 'Полис имущества здания не покрывает претензии гостей. Ответственность перед гостями страхуется отдельно.',
+      stepsEyebrow: 'Как мы работаем', stepsH2: 'От анкеты<br>до подписанного полиса.',
+      stepsP: 'Один контакт от предложения до выплаты.',
+      steps: [['01 / АНКЕТА', 'Одна страница или звонок', 'Вы сообщаете число номеров, услуги и что случалось в последние годы.'], ['02 / ПРЕДЛОЖЕНИЕ', 'Предложение за 5 рабочих дней', 'Сравниваем премию, исключения, лимиты и франшизы нескольких страховщиков.'], ['03 / УБЫТОК', 'Рядом до выплаты', 'Страховщик выпускает полис. При убытке готовим документы и следим за выплатой.']],
+      specsTitle: 'Что нужно для предложения',
+      specs: [['Объект', 'Тип, звезды, адрес.'], ['Номера', 'Количество номеров и загрузка.'], ['Ресторан', 'Места, мероприятия и свадьбы в год.'], ['Услуги', 'Бассейн, сауна, спа, охраняемая парковка.'], ['Безопасность', 'Сейф, видеонаблюдение, охрана, огнетушители.'], ['Убытки', 'Претензии гостей за последние 5 лет.']],
+      faqTitle: 'Частые вопросы', faqIntro: 'Что спрашивают директора отелей перед предложением.',
+      faq: [
+        { question: 'У отеля есть страхование имущества. Этого недостаточно?', answer: 'Нет. Полис имущества оплачивает ущерб зданию и вещам отеля. Претензии гостей за вред здоровью, пропавшие вещи или отравления относятся к гражданской ответственности и страхуются отдельно.' },
+        { question: 'В каких пределах отель отвечает за вещи гостей?', answer: 'Гражданский кодекс ограничивает ответственность суммой, в сто раз превышающей цену одних суток проживания в номере (ст. 1558). Ограничение не действует, если ущерб причинен по вине отеля или персонала, если вещи сданы на хранение или если отель отказался принять их на хранение (ст. 1559).' },
+        { question: 'Обязан ли отель хранить ценности гостей?', answer: 'Да. Отель должен принимать на хранение документы, деньги и другие ценности. Отказать можно только в отношении слишком ценных, громоздких или опасных вещей (ст. 1561).' },
+        { question: 'Сколько стоит страхование?', answer: 'Ориентировочно пакет Basic стоит 7 000-12 000 MDL в год, Standard от 17 000 MDL в год. Premium рассчитывается индивидуально. Окончательная премия зависит от номеров, ресторана, услуг и убытков, ее устанавливает страховщик.' },
+        { question: 'Подходит ли это ресторану без размещения?', answer: 'Да. Для ресторанов, кафе и банкетных залов мы запрашиваем предложения по ответственности перед клиентами и пищевым отравлениям, без модулей размещения.' },
+        { question: 'Кто платит возмещение: брокер или страховщик?', answer: 'Возмещение выплачивает страховщик по условиям полиса. ING Broker готовит документы и следит за выплатой до конца.' },
+      ],
+      trust: 'Проверено: Андрей Морару, ING Broker. Обновлено 07.12.2026. Источник (на румынском):',
+      sources: hotelSources('Гражданский кодекс, ст.'),
+      contactEyebrow: 'Отели и HoReCa', contactH2: 'Сообщите, сколько у вас номеров', contactLine: 'и мы вернемся с предложением.',
+      contactLead: 'Отправьте тип объекта, число номеров и услуги. Мы пришлем анкету на одну страницу и предложение за 5 рабочих дней.',
+      mailSubject: 'Запрос предложения - ответственность отеля', mailBtn: 'Отправить запрос по e-mail', callBtn: 'Позвонить: +373 69 526 003', phoneLabel: 'Телефон', mailLabel: 'E-mail',
+      brokingNote: brokingNote.ru,
+    },
+    en: {
+      title: 'Hotel and HoReCa liability insurance | ING Broker',
+      description: 'Liability of hotels and restaurants to guests: accidents, lost belongings, food poisoning. Three packages, from 7,000 MDL a year, indicative.',
+      h1: 'Liability insurance for hotels and HoReCa.',
+      crumb: 'For business', eyebrow: 'ING HotelProtect / Hotels, guesthouses, restaurants',
+      h1Html: 'Liability insurance for hotels <span class="heading-accent">and HoReCa.</span>',
+      lead: 'One policy for what a guest can claim: accidents, missing belongings, food poisoning and court cases. Three packages with clear limits, quoted by several insurers.',
+      ctaPrimary: 'Request a quote', ctaSecondary: 'See the packages',
+      micro: 'Indicative prices. The insurer sets the final premium from the questionnaire.',
+      strip: [['ART. 1557', 'Guests\' belongings', 'The hotel answers for theft and damage'], ['ART. 1559', 'No liability cap', 'When staff are at fault'], ['7,000 MDL', 'Annual premium, from', 'Basic package, indicative']],
+      s1Eyebrow: 'Packages', s1H2: 'Three packages.<br>Choose the right limits.',
+      s1P: 'Each package has limits per year, per event and per person. You do not pay for modules the property does not need.',
+      s1: [
+        { code: 'BASIC', icon: svg.bed, title: 'Basic', sub: '7,000-12,000 MDL a year, indicative', p: 'Guesthouses and hotels with up to 20 rooms.', list: ['Limit: 1,000,000 MDL a year, 100,000 MDL per event.', 'Bodily injury: 100,000 MDL per person.', 'Guest property: 20,000 MDL per guest.', 'Food and drink: 100,000 MDL.', 'Legal costs: 10% of the limit.', 'Deductible: 2,500 MDL.'], href: '#contact', link: 'Request Basic' },
+        { code: 'STANDARD', icon: svg.building, title: 'Standard', sub: 'From 17,000 MDL a year, indicative', p: '3-4 star hotels with 20-80 rooms and a restaurant.', list: ['Limit: 2,000,000 MDL a year, 300,000 MDL per event.', 'Bodily injury: 300,000 MDL per person.', 'Guest property: 50,000 MDL per guest.', 'Food and drink: 300,000 MDL.', 'Optional: guarded parking and extra services.', 'Deductible: 5,000 MDL.'], href: '#contact', link: 'Request Standard' },
+        { code: 'PREMIUM', icon: svg.star, title: 'Premium', sub: 'Individual quote', p: '4-5 star hotels, resorts, wineries with rooms.', list: ['Limit: 5,000,000 MDL a year, from 1,000,000 MDL per event.', 'Bodily injury: 700,000 MDL per person.', 'Guest property: 100,000 MDL per guest.', 'Food and drink: 1,000,000 MDL.', 'Legal costs: 15% of the limit.', 'Deductible: 10,000 MDL.'], href: '#contact', link: 'Request Premium' },
+      ],
+      s1Note: 'Prices and limits are indicative. The insurer sets the final premium, limits and deductible from the risk questionnaire. The premium can also be shown per room.',
+      audEyebrow: 'Who it is for', audH2: 'Places that host guests<br>and serve food.',
+      audP: 'The programme suits anyone who accommodates people, keeps their belongings or serves food and drink.',
+      aud: [
+        { name: 'Hotels', desc: 'From 10 to over 100 rooms' },
+        { name: 'Guesthouses and agritourism', desc: 'Rooms, meals, activities' },
+        { name: 'Resorts', desc: 'Pool, sauna, sports grounds' },
+        { name: 'Wineries with rooms', desc: 'Tastings, events, rooms' },
+        { name: 'Sanatoriums', desc: 'Treatments, meals, rooms' },
+        { name: 'Restaurants and cafés', desc: 'Guests in the room, kitchen, terrace' },
+        { name: 'Event halls', desc: 'Weddings, conferences, catering' },
+        { name: 'Hotel property', desc: 'Building and equipment, separately' },
+      ],
+      covEyebrow: 'Cover', covH2: 'Eight risks.<br>One policy.',
+      covP: 'The list is indicative. The insurer confirms the exact terms in the quote.',
+      yes: { title: 'What it covers', sub: 'Within the chosen package', list: ['Guests and visitors: injury, death and property damage on the premises.', 'Guests\' belongings: theft or damage in rooms, at reception, in the safe and cloakroom.', 'Guests\' documents: replacing ID cards and passports lost at reception.', 'Food and drink: poisoning in the restaurant, bar and at events.', 'Guarded parking: damage to or theft of guests\' cars in the hotel\'s own car park.', 'Extra services: pool, sauna, massage, gym, tastings.', 'Legal defence: lawyer and court costs, with the insurer\'s consent.', 'On request: employer\'s liability, products sold and subcontractors.'] },
+      no: { title: 'What it does not cover', sub: 'Main exclusions', list: ['Intentional acts of the hotel or staff.', 'Valuables not handed in for safekeeping, above the per-guest limit.', 'Fines and penalties.', 'Cars in public or unguarded car parks.', 'War and terrorism.', 'Cyber attacks, insured separately.'] },
+      covNote: 'The building\'s property policy does not cover guest claims. Liability to guests is insured separately.',
+      stepsEyebrow: 'How we work', stepsH2: 'From questionnaire<br>to signed policy.',
+      stepsP: 'One contact from the quote to the claim payment.',
+      steps: [['01 / QUESTIONNAIRE', 'One page or a phone call', 'Tell us how many rooms you have, which services you offer and what happened in recent years.'], ['02 / QUOTE', 'Quote in 5 working days', 'We compare premium, exclusions, limits and deductibles from several insurers.'], ['03 / CLAIM', 'With you until payment', 'The insurer issues the policy. At a claim we prepare the file and follow the payment.']],
+      specsTitle: 'What we need for a quote',
+      specs: [['The property', 'Type, star rating, address.'], ['Rooms', 'Number of rooms and occupancy.'], ['Restaurant', 'Seats, events and weddings per year.'], ['Services', 'Pool, sauna, spa, guarded parking.'], ['Safety', 'Safe, CCTV, security, extinguishers.'], ['Claims', 'Guest claims in the last 5 years.']],
+      faqTitle: 'Frequently asked questions', faqIntro: 'What hotel managers ask before requesting a quote.',
+      faq: [
+        { question: 'The hotel has property insurance. Is that not enough?', answer: 'No. The property policy pays for damage to the building and the hotel\'s own assets. Guest claims for injury, lost belongings or poisoning fall under civil liability and are insured separately.' },
+        { question: 'Up to what amount is the hotel liable for guests\' belongings?', answer: 'The Civil Code of Moldova limits liability to one hundred times the daily room rate (art. 1558). The limit does not apply if the loss was caused by the hotel or its staff, if the belongings were handed in for safekeeping, or if the hotel refused to accept them (art. 1559).' },
+        { question: 'Must the hotel keep guests\' valuables?', answer: 'Yes. The hotelier must accept documents, money and other valuables for safekeeping. It may refuse only items that are excessively valuable, cumbersome or dangerous (art. 1561).' },
+        { question: 'How much does it cost?', answer: 'Indicatively, the Basic package costs 7,000-12,000 MDL a year and Standard from 17,000 MDL a year. Premium is quoted individually. The final premium depends on rooms, restaurant, services and claims, and the insurer sets it.' },
+        { question: 'Does it work for a restaurant without rooms?', answer: 'Yes. For restaurants, cafés and event halls we request quotes for liability to customers and food poisoning, without the accommodation modules.' },
+        { question: 'Who pays the claim: the broker or the insurer?', answer: 'The insurer pays the claim under the policy. ING Broker prepares the file and follows the payment to the end.' },
+      ],
+      trust: 'Reviewed by Andrei Moraru, ING Broker. Updated on 07.12.2026. Source (in Romanian):',
+      sources: hotelSources('Civil Code, art.'),
+      contactEyebrow: 'Hotels and HoReCa', contactH2: 'Tell us how many rooms you have', contactLine: 'and we will come back with a quote.',
+      contactLead: 'Send the type of property, number of rooms and services. We will send a one-page questionnaire and a quote within 5 working days.',
+      mailSubject: 'Quote request - hotel liability', mailBtn: 'Send the request by e-mail', callBtn: 'Call +373 69 526 003', phoneLabel: 'Phone', mailLabel: 'E-mail',
+      brokingNote: brokingNote.en,
+    },
+  },
+};
+
 const link = (href: string | undefined, text: string) => href ? `<a href="${href}">${esc(text)}</a>` : esc(text);
 const more = (href: string | undefined, text: string | undefined) => href && text ? `<p class="lm-more"><a class="btn secondary" href="${href}">${esc(text)}</a></p>` : '';
 
@@ -415,4 +598,5 @@ const build = (page: Page) => Object.fromEntries(
 
 export const productLiabilityContent = build(productLiability);
 export const smePackageContent = build(smePackage);
-export const businessLandingImages = { productLiability: productLiability.image, smePackage: smePackage.image };
+export const hotelLiabilityContent = build(hotelLiability);
+export const businessLandingImages = { productLiability: productLiability.image, smePackage: smePackage.image, hotelLiability: hotelLiability.image };

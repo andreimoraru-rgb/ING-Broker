@@ -1,7 +1,7 @@
 import React from 'react';
 import { SEO } from '../components/SEO';
 import type { Language } from '../translations';
-import { productLiabilityContent, smePackageContent, businessLandingImages, type BusinessLanding } from '../data/businessLandingContent';
+import { productLiabilityContent, smePackageContent, hotelLiabilityContent, businessLandingImages, type BusinessLanding } from '../data/businessLandingContent';
 import { localizedPath } from '../utils/localizedRoutes';
 import './pi-landing.css';
 import './london-market.css';
@@ -17,7 +17,7 @@ type Variant = {
   keywords: Record<Language, string>;
 };
 
-const variants: Record<'productLiability' | 'smePackage', Variant> = {
+const variants: Record<'productLiability' | 'smePackage' | 'hotelLiability', Variant> = {
   productLiability: {
     path: '/business/raspundere-produs',
     image: businessLandingImages.productLiability,
@@ -38,6 +38,17 @@ const variants: Record<'productLiability' | 'smePackage', Variant> = {
       ro: 'asigurare IMM Moldova, asigurare firmă mică, pachet asigurare firmă, asigurare bunuri firmă, asigurare răspundere civilă firmă, asigurare accidente angajați, broker asigurări Chișinău',
       ru: 'страхование МСП Молдова, страхование малого бизнеса, страхование имущества фирмы, гражданская ответственность фирмы, страхование сотрудников от несчастных случаев, страховой брокер Кишинёв',
       en: 'SME insurance Moldova, small business insurance Moldova, business property insurance, general liability insurance Moldova, employee accident insurance, insurance broker Chisinau',
+    },
+  },
+  hotelLiability: {
+    path: '/business/raspundere-hoteluri-horeca',
+    image: businessLandingImages.hotelLiability,
+    serviceType: 'Hotel and hospitality liability insurance brokerage',
+    content: hotelLiabilityContent,
+    keywords: {
+      ro: 'asigurare răspundere civilă hotel, asigurare hotel Moldova, asigurare pensiune, asigurare restaurant, asigurare HoReCa, răspunderea hotelierului, bunurile clienților hotel, intoxicație alimentară asigurare, broker asigurări Chișinău',
+      ru: 'страхование ответственности отеля, страхование гостиницы Молдова, страхование ресторана, страхование HoReCa, ответственность гостиницы за вещи гостей, пищевое отравление страхование, страховой брокер Кишинёв',
+      en: 'hotel liability insurance Moldova, hospitality insurance Moldova, restaurant liability insurance, HoReCa insurance, guest property liability, food poisoning liability, insurance broker Chisinau',
     },
   },
 };
