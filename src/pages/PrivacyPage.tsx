@@ -33,7 +33,7 @@ const PrivacyPage: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center overflow-hidden pt-24">
+      <section className="relative h-[60vh] min-h-[560px] flex items-center overflow-hidden pt-44">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1920" 

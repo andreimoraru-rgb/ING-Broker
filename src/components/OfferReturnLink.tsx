@@ -9,12 +9,18 @@ export const offerDetailPaths = [
   '/construction-shield', '/servicii/asigurari-constructii-car-ear',
 ];
 
+// 07.12.2026: orice pagină fără buton propriu primește „Înapoi la ...”, sus-stânga, doar text (fără săgeți).
+const backTargets: { paths: string[]; to: string; label: Record<Language, string> }[] = [
+  { paths: offerDetailPaths, to: '/oferte', label: { ro: 'Înapoi la oferte', ru: 'Назад к предложениям', en: 'Back to offers' } },
+  { paths: ['/business/raspundere-produs', '/business/pachet-imm', '/business/raspundere-hoteluri-horeca', '/servicii/asigurare-do-directori-administratori'], to: '/business', label: { ro: 'Înapoi la Business', ru: 'Назад к Бизнесу', en: 'Back to Business' } },
+  { paths: ['/reinsurance/london-market'], to: '/reinsurance', label: { ro: 'Înapoi la Reasigurare', ru: 'Назад к Перестрахованию', en: 'Back to Reinsurance' } },
+  { paths: ['/oferte', '/politica-de-confidentialitate', '/termeni-si-conditii'], to: '/', label: { ro: 'Înapoi la Acasă', ru: 'Назад на Главную', en: 'Back to Home' } },
+];
+
 export function OfferReturnLink({lang}: {lang: Language}) {
   const {pathname}=useLocation();
-  if (!offerDetailPaths.includes(pathname.replace(/\/$/,''))) return null;
-  const label=lang==='ro'?'Înapoi la oferte':lang==='ru'?'Назад к предложениям':'Back to offers';
-  return <Link className="offer-return-link" to="/oferte">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
-    <span>{label}</span>
-  </Link>;
+  const path = pathname.replace(/\/$/,'');
+  const target = backTargets.find(t => t.paths.includes(path));
+  if (!target) return null;
+  return <Link className="offer-return-link" to={target.to}><span>{target.label[lang]}</span></Link>;
 }
