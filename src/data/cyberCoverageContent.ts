@@ -11,7 +11,7 @@ export type CyberCoverage = {
   responseTitle: string; responseLead: string; responseSteps: CyberItem[]; responseAlt: string;
   exclTitle: string; exclLead: string; exclusions: CyberItem[];
   casesTitle: string; casesLead: string; cases: CyberCase[];
-  whoTitle: string; whoLead: string; who: CyberItem[]; whoAlt: string; whoLink: string;
+  whoTitle: string; whoLead: string; who: CyberItem[]; whoLink: string;
   servicesTitle: string; servicesLead: string; services: CyberItem[];
   heroAlt: string;
 };
@@ -20,7 +20,6 @@ const img = (name: string) => `/images/cyber-20261208/${name}.webp`;
 export const cyberImages = {
   hero: img('cyber-hero-echipa-it'),
   response: img('cyber-prim-raspuns'),
-  clinic: img('cyber-clinica'),
 };
 
 // O imagine pe fiecare scenariu, în ordinea din cases (aceeași în RO/RU/EN).
@@ -30,8 +29,6 @@ export const caseAlts: Record<Language, string[]> = {
   ru: ['IT-администратор вечером перед экраном, заблокированным ransomware', 'Бухгалтер вводит пароль на поддельной странице входа', 'Команда интернет-магазина видит упавший сайт в день скидок', 'Диспетчер логистики перед отключенной картой перевозок', 'Врач у машины с разбитым стеклом, из которой украли ноутбук', 'Программисты перед неудачным обновлением и остановленными серверами'],
   en: ['IT administrator in the evening facing a ransomware lock screen', 'Accountant entering a password on a fake login page', 'Online shop team watching the site go down on sale day', 'Logistics dispatcher facing a disconnected transport map', 'Doctor next to a car with a broken window and the laptop gone', 'Developers facing a failed update and stopped servers'],
 };
-// Micro-imagini decorative pentru cardurile „Cine are nevoie”, în ordinea din who.
-export const whoImages = ['cine-magazin', 'cine-it', 'cine-clinica', 'cine-contabili', 'cine-logistica', 'cine-productie', 'cine-financiar', 'cine-ue'].map(img);
 
 export const cyberCoverage: Record<Language, CyberCoverage> = {
   ro: {
@@ -111,7 +108,6 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
     whoTitle: 'Cine are nevoie de asigurare cyber',
     whoLead: 'Orice firmă care lucrează cu date, încasează online sau nu poate funcționa fără sisteme. Cel mai expuși sunt:',
-    whoAlt: 'Recepția unei clinici private din Chișinău',
     whoLink: 'Răspunderea profesională pentru companii IT',
     who: [
       { title: 'Magazine online și rezervări', text: 'Venitul vine prin site; fiecare oră de cădere înseamnă comenzi pierdute.' },
@@ -212,7 +208,6 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
     whoTitle: 'Кому нужно киберстрахование',
     whoLead: 'Любой компании, которая работает с данными, принимает оплату онлайн или не может работать без систем. Больше всего рискуют:',
-    whoAlt: 'Ресепшен частной клиники в Кишиневе',
     whoLink: 'Профессиональная ответственность для IT-компаний',
     who: [
       { title: 'Интернет-магазины и бронирование', text: 'Доход идет через сайт; каждый час простоя означает потерянные заказы.' },
@@ -313,7 +308,6 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
     whoTitle: 'Who needs cyber insurance',
     whoLead: 'Any business that handles data, takes payments online or cannot run without its systems. The most exposed are:',
-    whoAlt: 'Reception of a private clinic in Chișinău',
     whoLink: 'Professional liability for IT companies',
     who: [
       { title: 'Online shops and bookings', text: 'Revenue comes through the website; every hour offline means lost orders.' },

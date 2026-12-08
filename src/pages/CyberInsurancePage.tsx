@@ -15,12 +15,20 @@ import {
   KeyRound,
   Cloud,
   FileText,
-  XCircle
+  XCircle,
+  ShoppingCart,
+  Code2,
+  Stethoscope,
+  Briefcase,
+  Truck,
+  Factory,
+  Landmark,
+  Globe
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { Language } from '../translations';
 import { cyberContent, cyberSeo } from '../data/cyberPageContent';
-import { cyberCoverage, cyberImages, caseImages, caseAlts, whoImages } from '../data/cyberCoverageContent';
+import { cyberCoverage, cyberImages, caseImages, caseAlts } from '../data/cyberCoverageContent';
 import { localizedPath } from '../utils/localizedRoutes';
 import { CyberContactSection } from '../components/CyberContactSection';
 import './cyber-offer.css';
@@ -63,6 +71,8 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
     transition: { duration: 0.55, delay: step * 0.08, ease: [0.22, 1, 0.36, 1] as const },
   };
   // ordinea urmează x.risks: ransomware, phishing, date, DDoS, parole, furnizor, eroare, șantaj, conținut
+  // ordinea urmează x.who: magazine, IT, clinici, contabili, logistică, producție, financiar, UE
+  const whoIcons = [ShoppingCart, Code2, Stethoscope, Briefcase, Truck, Factory, Landmark, Globe];
   const riskIcons = [Lock, Mail, Database, Wifi, KeyRound, Cloud, Server, AlertTriangle, FileText];
 
   const cyberSchema = {
@@ -278,31 +288,27 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       </section>
 
       {/* Cine are nevoie */}
-      <section className="py-24 md:py-32 bg-slate-50" aria-labelledby="cyber-who-title">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[2fr_3fr] gap-12 lg:gap-16 items-start">
-          <div className="lg:sticky lg:top-36">
-            <h2 id="cyber-who-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.whoTitle}</h2>
-            <p className="text-lg text-slate-600 leading-relaxed mb-8">{x.whoLead}</p>
-            <img src={cyberImages.clinic} alt={x.whoAlt} width={1280} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover rounded-2xl" />
+      <section className="py-20 md:py-24 bg-slate-50" aria-labelledby="cyber-who-title">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-start">
+          <div>
+            <h2 id="cyber-who-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-5">{x.whoTitle}</h2>
+            <p className="text-lg text-slate-600 leading-relaxed">{x.whoLead}</p>
           </div>
-          <div className="grid sm:grid-cols-2 gap-5">
-            {x.who.map((w, i) => (
-              <motion.div
-                key={w.title}
-                {...reveal(i % 2)}
-                className="group flex gap-4 bg-white border border-slate-200 rounded-2xl p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/40 motion-reduce:hover:translate-y-0"
-              >
-                <div className="flex-none w-16 h-16 rounded-xl overflow-hidden ring-1 ring-slate-200">
-                  <img src={whoImages[i]} alt="" aria-hidden="true" width={320} height={320} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-bold text-slate-900 mb-1.5 transition-colors group-hover:text-red-700">{w.title}</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">{w.text}</p>
-                  {i === 1 && <a href={localizedPath('/servicii/asigurare-raspundere-profesionala', lang)} className="inline-block mt-3 text-sm font-semibold text-red-700 no-underline hover:text-red-900">{x.whoLink}</a>}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <ul className="grid sm:grid-cols-2 gap-x-8">
+            {x.who.map((w, i) => {
+              const Icon = whoIcons[i];
+              return (
+                <motion.li key={w.title} {...reveal(i % 2)} className="group flex gap-4 py-5 border-b border-slate-200">
+                  <span className="flex-none grid place-items-center w-11 h-11 rounded-xl bg-white text-primary ring-1 ring-slate-200 transition-colors duration-300 group-hover:bg-primary group-hover:text-white group-hover:ring-primary" aria-hidden="true"><Icon size={20} /></span>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-slate-900 leading-snug">{w.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed mt-1">{w.text}</p>
+                    {i === 1 && <a href={localizedPath('/servicii/asigurare-raspundere-profesionala', lang)} className="inline-block mt-2 text-sm font-semibold text-red-700 no-underline hover:text-red-900">{x.whoLink}</a>}
+                  </div>
+                </motion.li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
