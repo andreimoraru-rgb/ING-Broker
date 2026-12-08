@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Shield,
   CheckCircle2,
@@ -20,7 +20,7 @@ import {
 import { SEO } from '../components/SEO';
 import { Language } from '../translations';
 import { cyberContent, cyberSeo } from '../data/cyberPageContent';
-import { cyberCoverage, cyberImages } from '../data/cyberCoverageContent';
+import { cyberCoverage, cyberImages, caseImages, caseAlts, whoImages } from '../data/cyberCoverageContent';
 import { localizedPath } from '../utils/localizedRoutes';
 import { CyberContactSection } from '../components/CyberContactSection';
 import './cyber-offer.css';
@@ -54,6 +54,14 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
   };
 
   const x = cyberCoverage[lang];
+  const reduceMotion = useReducedMotion();
+  // Apariție la derulare, o singură dată; fără deplasare când utilizatorul cere mișcare redusă.
+  const reveal = (step: number) => reduceMotion ? {} : {
+    initial: { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-60px' },
+    transition: { duration: 0.55, delay: step * 0.08, ease: [0.22, 1, 0.36, 1] as const },
+  };
   // ordinea urmează x.risks: ransomware, phishing, date, DDoS, parole, furnizor, eroare, șantaj, conținut
   const riskIcons = [Lock, Mail, Database, Wifi, KeyRound, Cloud, Server, AlertTriangle, FileText];
 
@@ -171,8 +179,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-cover-title">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-14">
-            <h2 id="cyber-cover-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6 flex items-center gap-4">
-              <Shield className="text-primary flex-none" size={40} aria-hidden="true" />
+            <h2 id="cyber-cover-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
               {x.coverTitle}
             </h2>
             <p className="text-lg text-slate-600 leading-relaxed">{x.coverLead}</p>
@@ -249,16 +256,22 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             <p className="text-lg text-slate-600 leading-relaxed">{x.casesLead}</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {x.cases.map((k) => (
-              <article key={k.title} className="flex flex-col bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
-                {k.image && <img src={k.image} alt={k.alt} width={1536} height={864} loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover" />}
+            {x.cases.map((k, i) => (
+              <motion.article
+                key={k.title}
+                {...reveal(i % 3)}
+                className="group flex flex-col bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden transition-[box-shadow,border-color] duration-300 hover:shadow-xl hover:border-primary/30"
+              >
+                <div className="overflow-hidden">
+                  <img src={caseImages[i]} alt={caseAlts[lang][i]} width={1280} height={720} loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                </div>
                 <div className="p-7 flex flex-col gap-3">
                   <span className="text-xs font-bold uppercase tracking-widest text-primary">{k.sector}</span>
                   <h3 className="text-xl font-bold text-slate-900">{k.title}</h3>
                   <p className="text-slate-700 text-sm leading-relaxed">{k.story}</p>
                   <p className="text-slate-600 text-sm leading-relaxed border-l-2 border-primary pl-4">{k.response}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
@@ -274,11 +287,20 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
           </div>
           <div className="grid sm:grid-cols-2 gap-5">
             {x.who.map((w, i) => (
-              <div key={w.title} className="bg-white border border-slate-200 rounded-2xl p-6">
-                <h3 className="font-bold text-slate-900 mb-2">{w.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{w.text}</p>
-                {i === 1 && <a href={localizedPath('/servicii/asigurare-raspundere-profesionala', lang)} className="inline-block mt-3 text-sm font-semibold text-red-700 no-underline hover:text-red-900">{x.whoLink}</a>}
-              </div>
+              <motion.div
+                key={w.title}
+                {...reveal(i % 2)}
+                className="group flex gap-4 bg-white border border-slate-200 rounded-2xl p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/40 motion-reduce:hover:translate-y-0"
+              >
+                <div className="flex-none w-16 h-16 rounded-xl overflow-hidden ring-1 ring-slate-200">
+                  <img src={whoImages[i]} alt="" aria-hidden="true" width={320} height={320} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-bold text-slate-900 mb-1.5 transition-colors group-hover:text-red-700">{w.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{w.text}</p>
+                  {i === 1 && <a href={localizedPath('/servicii/asigurare-raspundere-profesionala', lang)} className="inline-block mt-3 text-sm font-semibold text-red-700 no-underline hover:text-red-900">{x.whoLink}</a>}
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
