@@ -7,15 +7,20 @@ import {
   AlertTriangle,
   Server,
   Database,
-  Globe,
   Plus,
   Phone,
   Eye,
-  Wifi
+  Wifi,
+  Mail,
+  KeyRound,
+  Cloud,
+  FileText,
+  XCircle
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { Language } from '../translations';
 import { cyberContent, cyberSeo } from '../data/cyberPageContent';
+import { cyberCoverage, cyberImages } from '../data/cyberCoverageContent';
 import { localizedPath } from '../utils/localizedRoutes';
 import { CyberContactSection } from '../components/CyberContactSection';
 import './cyber-offer.css';
@@ -48,12 +53,9 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
     document.getElementById('cyber-quote-email')?.focus({ preventScroll: true });
   };
 
-  const iconMap: Record<string, React.ReactNode> = {
-    alert: <AlertTriangle size={32} className="text-primary" />,
-    server: <Server size={32} className="text-primary" />,
-    globe: <Globe size={32} className="text-primary" />,
-    database: <Database size={32} className="text-primary" />
-  };
+  const x = cyberCoverage[lang];
+  // ordinea urmează x.risks: ransomware, phishing, date, DDoS, parole, furnizor, eroare, șantaj, conținut
+  const riskIcons = [Lock, Mail, Database, Wifi, KeyRound, Cloud, Server, AlertTriangle, FileText];
 
   const cyberSchema = {
     "@context": "https://schema.org",
@@ -87,11 +89,14 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       <section className="relative min-h-[85vh] flex items-center overflow-hidden pt-52 pb-12">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920&q=90"
-            alt="Cyber security"
+            src={cyberImages.hero}
+            alt={x.heroAlt}
+            width={1536}
+            height={864}
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-slate-900/78 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-slate-900/55" />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent" />
         </div>
 
@@ -140,61 +145,157 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         </div>
       </section>
 
-      {/* Why cyber insurance */}
-      <section className="py-32 bg-slate-900 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/3 -skew-x-12 translate-x-1/4" />
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">{c.whyTitle}</h2>
+      {/* Tipuri de riscuri */}
+      <section className="py-24 md:py-32 bg-slate-900" aria-labelledby="cyber-risks-title">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-3xl mb-14">
+            <h2 id="cyber-risks-title" className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">{x.risksTitle}</h2>
+            <p className="text-lg text-white/75 leading-relaxed">{x.risksLead}</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-8">
-            {c.whyItems.map((item, i) => (
-              <motion.div
-                key={i}
-                className="cyber-risk-card bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/8 hover:border-primary/30 transition-all"
-              >
-                <div className="flex items-start gap-6">
-                  <div className="cyber-icon-tile" aria-hidden="true">
-                    {iconMap[item.icon]}
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-primary mb-2">{item.stat}</div>
-                    <h3 className="text-lg font-bold text-white mb-3">{item.title}</h3>
-                    <p className="text-white/70 text-sm leading-relaxed">{item.desc}</p>
-                  </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {x.risks.map((r, i) => {
+              const Icon = riskIcons[i];
+              return (
+                <div key={r.title} className="cyber-risk-card bg-white/5 border border-white/10 p-7 rounded-2xl hover:bg-white/10 hover:border-primary/40 transition-colors">
+                  <div className="cyber-icon-tile mb-6" aria-hidden="true"><Icon /></div>
+                  <h3 className="text-lg font-bold text-white mb-2">{r.title}</h3>
+                  <p className="text-white/70 text-sm leading-relaxed">{r.text}</p>
                 </div>
-              </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Ce poate acoperi */}
+      <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-cover-title">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-3xl mb-14">
+            <h2 id="cyber-cover-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6 flex items-center gap-4">
+              <Shield className="text-primary flex-none" size={40} aria-hidden="true" />
+              {x.coverTitle}
+            </h2>
+            <p className="text-lg text-slate-600 leading-relaxed">{x.coverLead}</p>
+          </div>
+          <div className="grid lg:grid-cols-3 gap-8">
+            {x.coverGroups.map((g) => (
+              <div key={g.title} className="bg-slate-50 border border-slate-200 rounded-2xl p-8">
+                <h3 className="font-bold text-slate-900 text-xl mb-6 pb-4 border-b border-slate-200">{g.title}</h3>
+                <div className="space-y-6">
+                  {g.items.map((it) => (
+                    <div key={it.title} className="flex gap-3">
+                      <CheckCircle2 size={18} className="text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
+                      <div>
+                        <h4 className="font-semibold text-slate-900 text-sm mb-1">{it.title}</h4>
+                        <p className="text-slate-600 text-sm leading-relaxed">{it.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* What it covers */}
-      <section className="py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6 flex items-center justify-center gap-4">
-              <Shield className="text-primary" size={40} />
-              {c.coversTitle}
-            </h2>
+      {/* Primul răspuns */}
+      <section className="py-24 md:py-32 bg-slate-900" aria-labelledby="cyber-response-title">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <img src={cyberImages.response} alt={x.responseAlt} width={1280} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover rounded-2xl" />
+          <div>
+            <h2 id="cyber-response-title" className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">{x.responseTitle}</h2>
+            <p className="text-lg text-white/75 leading-relaxed mb-10">{x.responseLead}</p>
+            <ol className="space-y-7">
+              {x.responseSteps.map((s, i) => (
+                <li key={s.title} className="flex gap-5">
+                  <span className="flex-none w-10 h-10 rounded-full bg-primary text-white font-bold grid place-items-center" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3 className="font-bold text-white mb-1">{s.title}</h3>
+                    <p className="text-white/70 text-sm leading-relaxed">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="grid lg:grid-cols-3 gap-8">
-            {c.coversCategories.map((cat, ci) => (
-              <div key={ci} className="bg-slate-50 rounded-2xl p-8">
-                <h3 className="font-bold text-slate-900 text-lg mb-6 pb-4 border-b border-slate-200">
-                  {cat.category}
-                </h3>
-                <div className="space-y-6">
-                  {cat.items.map((item, ii) => (
-                    <div key={ii} className="flex gap-3">
-                      <CheckCircle2 size={18} className="text-primary mt-0.5 flex-shrink-0" />
-                      <div>
-                        <h4 className="font-semibold text-slate-900 text-sm mb-1">{item.title}</h4>
-                        <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
+        </div>
+      </section>
+
+      {/* Excluderi */}
+      <section className="py-24 md:py-32 bg-slate-50" aria-labelledby="cyber-excl-title">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-3xl mb-14">
+            <h2 id="cyber-excl-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.exclTitle}</h2>
+            <p className="text-lg text-slate-600 leading-relaxed">{x.exclLead}</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
+            {x.exclusions.map((e) => (
+              <div key={e.title} className="flex gap-3 border-b border-slate-200 pb-6">
+                <XCircle size={20} className="text-slate-500 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <div>
+                  <h3 className="font-semibold text-slate-900 mb-1">{e.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{e.text}</p>
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cazuri */}
+      <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-cases-title">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-3xl mb-14">
+            <h2 id="cyber-cases-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.casesTitle}</h2>
+            <p className="text-lg text-slate-600 leading-relaxed">{x.casesLead}</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {x.cases.map((k) => (
+              <article key={k.title} className="flex flex-col bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+                {k.image && <img src={k.image} alt={k.alt} width={1536} height={864} loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover" />}
+                <div className="p-7 flex flex-col gap-3">
+                  <span className="text-xs font-bold uppercase tracking-widest text-primary">{k.sector}</span>
+                  <h3 className="text-xl font-bold text-slate-900">{k.title}</h3>
+                  <p className="text-slate-700 text-sm leading-relaxed">{k.story}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed border-l-2 border-primary pl-4">{k.response}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Cine are nevoie */}
+      <section className="py-24 md:py-32 bg-slate-50" aria-labelledby="cyber-who-title">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[2fr_3fr] gap-12 lg:gap-16 items-start">
+          <div className="lg:sticky lg:top-36">
+            <h2 id="cyber-who-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.whoTitle}</h2>
+            <p className="text-lg text-slate-600 leading-relaxed mb-8">{x.whoLead}</p>
+            <img src={cyberImages.clinic} alt={x.whoAlt} width={1280} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover rounded-2xl" />
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {x.who.map((w, i) => (
+              <div key={w.title} className="bg-white border border-slate-200 rounded-2xl p-6">
+                <h3 className="font-bold text-slate-900 mb-2">{w.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{w.text}</p>
+                {i === 1 && <a href={localizedPath('/servicii/asigurare-raspundere-profesionala', lang)} className="inline-block mt-3 text-sm font-semibold text-red-700 no-underline hover:text-red-900">{x.whoLink}</a>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Prevenire */}
+      <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-services-title">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="max-w-3xl mb-14">
+            <h2 id="cyber-services-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.servicesTitle}</h2>
+            <p className="text-lg text-slate-600 leading-relaxed">{x.servicesLead}</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {x.services.map((s) => (
+              <div key={s.title} className="border-t-2 border-primary pt-5">
+                <h3 className="font-bold text-slate-900 mb-2">{s.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{s.text}</p>
               </div>
             ))}
           </div>
