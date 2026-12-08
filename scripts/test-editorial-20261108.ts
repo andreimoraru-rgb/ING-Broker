@@ -28,5 +28,5 @@ for(const file of ['src/pages/ArticlePage.tsx','src/App.tsx','src/index.css']) {
   const old=execFileSync('git',['show',`3399c8b:${file}`],{encoding:'utf8'}).replace(/\r\n/g,'\n');
   assert.equal(withoutCornerBranding(readFileSync(file,'utf8')),file.includes('ArticlePage')?withoutDuplicateBodyPhoto(old):old,file);
 }
-assert.equal(articles.ro.length,107,'Do not silently withdraw or add catalogue entries');
-console.log(JSON.stringify({passed:true,rows,heroAndGlobalDesignUnchanged:true,retired:0,catalogue:107},null,2));
+assert.equal(articles.ro.length,108,'Do not silently withdraw or add catalogue entries');
+console.log(JSON.stringify({passed:true,rows,heroAndGlobalDesignUnchanged:true,retired:0,catalogue:108},null,2));

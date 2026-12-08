@@ -33,7 +33,7 @@ const TermsPage: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center overflow-hidden pt-24">
+      <section className="relative h-[60vh] min-h-[560px] flex items-center overflow-hidden pt-44">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=1920" 

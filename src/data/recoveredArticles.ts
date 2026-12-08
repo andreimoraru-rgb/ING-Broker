@@ -15,6 +15,7 @@ import { editorialSearch20261109 } from './editorialSearch20261109';
 import { editorialTech20261109 } from './editorialTech20261109';
 import { editorialEnergy20261110 } from './editorialEnergy20261110';
 import { editorialOperations20261111 } from './editorialOperations20261111';
+import { editorialAgriculture20261206 } from './editorialAgriculture20261206';
 
 export interface ArticleRevision {
   title: string;
@@ -296,6 +297,7 @@ Object.assign(articleRevisions, editorialEnergy20261110);
 Object.assign(articleRevisions, editorialOperations20261111);
 Object.assign(articleRevisions, editorialCatalog20261112);
 applySeoContentReview20261121(articleRevisions);
+Object.assign(articleRevisions, editorialAgriculture20261206);
 
 export function renderArticleRevision(revision: ArticleRevision): string {
   const sources = revision.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join('');

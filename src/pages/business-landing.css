@@ -1,0 +1,15 @@
+/* Additions for /business/raspundere-produs and /business/pachet-imm; links are never underlined (AGENTS.md). */
+.bl-landing .bl-no .checklist li::before{content:'×';color:#8a97a5;font-weight:700}
+.bl-landing .bl-no{background:#f8fafc}
+/* Banda de sub hero: pe tabletă eticheta stă deasupra textului, ca etichetele lungi (RU) să nu iasă din coloană. */
+.bl-landing .strip>div>div{min-width:0}
+@media(min-width:761px) and (max-width:1100px){.bl-landing .strip>div{flex-direction:column;align-items:flex-start;gap:6px}}
+.bl-landing .bl-trust{margin-top:22px;color:#556677;font-size:13px;line-height:1.6}
+.bl-landing .bl-trust a{text-decoration:none;color:var(--red-dark);font-weight:600;transition:color .2s ease}
+.bl-landing .bl-trust a:hover,.bl-landing .bl-trust a:focus-visible{color:var(--ink)}
+/* Iconițele cardurilor: roșu deschis, ușor transparent, pictogramă în roșul brandului (cerut 06-07.12.2026). */
+.bl-landing .tile{background:linear-gradient(145deg,#e31e2414,#e31e2433);border-color:#e31e2440;box-shadow:0 4px 0 #e31e242e,0 8px 15px #e31e241a,inset 0 1px 0 #ffffffb3;color:var(--red)}
+.bl-landing .module:hover .tile{box-shadow:0 6px 0 #e31e2433,0 12px 18px #e31e2426}
+/* Butoanele din carduri stau pe aceeași linie, la baza cardului. */
+.bl-landing .module{display:flex;flex-direction:column}
+.bl-landing .module .tile{flex:none}

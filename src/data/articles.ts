@@ -304,8 +304,11 @@ const rawTopics = [
   "asigurare-viata-ghid-proprietari-apartamente", "asigurare-viata-ghid-proprietari-afaceri", "asigurare-viata-ghid-asigurari-obligatorii", "asigurare-viata-ghid-asigurari-facultative",
   "asigurare-viata-ghid-reasigurari", "asigurare-viata-ghid-fronting", "asigurare-viata-ghid-claims-management", "asigurare-viata-ghid-risk-management",
   "asigurare-viata-ghid-audit-asigurari", "asigurare-viata-ghid-optimizare-costuri", "asigurare-viata-ghid-alegere-asigurator", "asigurare-viata-ghid-ing-broker-servicii",
-  "asigurare-viata-ghid-contact-suport", "asigurare-viata-ghid-final"
+  "asigurare-viata-ghid-contact-suport", "asigurare-viata-ghid-final",
+  "subventie-aipa-asigurare-agricola-2027"
 ];
+// Real publication dates for topics added after the April 2026 catalogue.
+const topicDates: Record<string, string> = { 'subventie-aipa-asigurare-agricola-2027': '6 Dec 2026' };
 
 const topics = rawTopics.map(slug => {
   const base = slug.replace(/-/g, ' ');
@@ -1561,7 +1564,7 @@ Un sofer moldovean care merge in Romania, Germania, Turcia sau Ucraina are nevoi
       excerpt: `Ghid complet despre ${t.titleRo.toLowerCase()}. Află cum să îți protejezi viitorul și afacerea în Republica Moldova cu expertiza ING Broker.`,
       content: alignArticleImages(generateLongContent(t.titleRo, 'ro'), t.slug, 'ro'),
       ...topicMedia(t.slug, 'ro'),
-      date: `${(index % 28) + 1} Apr 2026`.padStart(11, '0'),
+      date: topicDates[t.slug] || `${(index % 28) + 1} Apr 2026`.padStart(11, '0'),
       author: 'Andrei Moraru',
       tags: [t.tag, 'Asigurări', 'Moldova'],
       seo: {
@@ -1579,7 +1582,7 @@ Un sofer moldovean care merge in Romania, Germania, Turcia sau Ucraina are nevoi
       excerpt: `Полное руководство по ${t.titleRu.toLowerCase()}. Узнайте, как защитить свое будущее и бизнес в Молдове с помощью опыта ING Broker.`,
       content: alignArticleImages(generateLongContent(t.titleRu, 'ru'), t.slug, 'ru'),
       ...topicMedia(t.slug, 'ru'),
-      date: `${(index % 28) + 1} Apr 2026`.padStart(11, '0').replace('Apr', 'Апр'),
+      date: topicDates[t.slug] || `${(index % 28) + 1} Apr 2026`.padStart(11, '0').replace('Apr', 'Апр'),
       author: 'Андрей Морару',
       tags: [t.tag, 'Страхование', 'Молдова'],
       seo: {
@@ -1597,7 +1600,7 @@ Un sofer moldovean care merge in Romania, Germania, Turcia sau Ucraina are nevoi
       excerpt: `Complete guide about ${t.titleEn.toLowerCase()}. Learn how to protect your future and business in Moldova with ING Broker expertise.`,
       content: alignArticleImages(generateLongContent(t.titleEn, 'en'), t.slug, 'en'),
       ...topicMedia(t.slug, 'en'),
-      date: `${(index % 28) + 1} Apr 2026`.padStart(11, '0'),
+      date: topicDates[t.slug] || `${(index % 28) + 1} Apr 2026`.padStart(11, '0'),
       author: 'Andrei Moraru',
       tags: [t.tag, 'Insurance', 'Moldova'],
       seo: {

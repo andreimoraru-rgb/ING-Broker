@@ -157,8 +157,17 @@
   <url><loc>https://www.ingbroker.md/ru/oferte</loc></url>
   <url><loc>https://www.ingbroker.md/en/oferte</loc></url>
   <url><loc>https://www.ingbroker.md/reinsurance/london-market</loc></url>
+  <url><loc>https://www.ingbroker.md/business/raspundere-produs</loc></url>
+  <url><loc>https://www.ingbroker.md/business/pachet-imm</loc></url>
+  <url><loc>https://www.ingbroker.md/business/raspundere-hoteluri-horeca</loc></url>
   <url><loc>https://www.ingbroker.md/ru/reinsurance/london-market</loc></url>
   <url><loc>https://www.ingbroker.md/en/reinsurance/london-market</loc></url>
+  <url><loc>https://www.ingbroker.md/ru/business/raspundere-produs</loc></url>
+  <url><loc>https://www.ingbroker.md/ru/business/pachet-imm</loc></url>
+  <url><loc>https://www.ingbroker.md/en/business/raspundere-produs</loc></url>
+  <url><loc>https://www.ingbroker.md/en/business/pachet-imm</loc></url>
+  <url><loc>https://www.ingbroker.md/ru/business/raspundere-hoteluri-horeca</loc></url>
+  <url><loc>https://www.ingbroker.md/en/business/raspundere-hoteluri-horeca</loc></url>
   <url>
     <loc>https://www.ingbroker.md/news/asigurare-energie-regenerabila-moldova</loc>
     <lastmod>2026-11-11</lastmod>
@@ -1101,6 +1110,12 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://www.ingbroker.md/news/asigurare-check-up-anual"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.ingbroker.md/ru/news/asigurare-check-up-anual"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ingbroker.md/en/news/asigurare-check-up-anual"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ingbroker.md/news/subventie-aipa-asigurare-agricola-2027</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

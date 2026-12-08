@@ -6,6 +6,7 @@ import { businessProductSeo } from '../data/businessProductSeo';
 import { RelatedResources } from '../components/RelatedResources';
 import { motion } from 'motion/react';
 import { ShieldCheck, ArrowRight, ArrowLeft } from 'lucide-react';
+import { localizedPath } from '../utils/localizedRoutes';
 
 interface BusinessProductPageProps {
   lang: Language;
@@ -141,7 +142,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
       
       {/* Back Button */}
       {productId !== 'benefits' && (
-      <div className="fixed top-32 left-6 z-50">
+      <div className="fixed top-32 left-6 md:left-12 z-50">
         <motion.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -276,7 +277,7 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
                 viewport={{ once: true, margin: "-20px" }}
                 whileHover={{ y: -8, scale: 1.015 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="group bg-white border border-gray-100 overflow-hidden flex flex-col h-full transition-all duration-500 hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.08)]"
+                className="group relative bg-white border border-gray-100 overflow-hidden flex flex-col h-full transition-all duration-500 hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.08)]"
               >
                 <div className="relative h-48 overflow-hidden">
                   <img 
@@ -295,6 +296,14 @@ export const BusinessProductPage: React.FC<BusinessProductPageProps> = ({ lang }
                   <p className="text-gray-500 font-light leading-relaxed text-xs">
                     {item.desc}
                   </p>
+                  {item.href && (
+                    <a
+                      href={localizedPath(item.href, lang)}
+                      className="mt-6 inline-flex min-h-11 items-center self-start text-xs font-bold text-primary no-underline transition-colors duration-200 hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary after:absolute after:inset-0"
+                    >
+                      {item.link}
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}

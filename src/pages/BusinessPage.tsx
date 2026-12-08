@@ -79,7 +79,7 @@ export const BusinessPage: React.FC<BusinessPageProps> = ({ lang }) => {
       />
 
       {/* Back Button */}
-      <div className="fixed top-32 left-6 z-50">
+      <div className="fixed top-32 left-6 md:left-12 z-50">
         <motion.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}

@@ -24,6 +24,9 @@ allowed.add('swissre.com');
 for (const host of ['unece.org','treaties.un.org','anta.gov.md']) allowed.add(host);
 // 23.11.2026: Camera Internațională de Comerț, autorul regulilor Incoterms, pentru articolul cargo. Nu este asigurător sau broker.
 allowed.add('academy.iccwbo.org');
+// 06.12.2026: AIPA (agenție de stat din Moldova, plătește sprijinul la prima de asigurare agricolă) și
+// Agroexpert (presă agricolă din Moldova, sursă secundară), pentru articolul despre subvenția AIPA 2027.
+for (const host of ['aipa.gov.md','agroexpert.md']) allowed.add(host);
 for(const denied of ['marsh.com','allianztiriac.ro','energie.gov.md.evil.example','other-broker.md'])assert.equal(allowed.has(denied),false);
 const links: {lang:string;slug:string;url:string;host:string}[] = [];
 const violations: typeof links = [];

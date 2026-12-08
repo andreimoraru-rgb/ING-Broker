@@ -7,10 +7,10 @@ export const businessProductsTranslations = {
       industries: {
         title: 'Industrii Vizate',
         items: [
-          { title: 'Retail și Comerț', desc: 'Magazine, showroom-uri și centre comerciale cu flux mare de clienți.', image: '/images/optimized-20261121-v1/e-commerce-2.webp' },
-          { title: 'Horeca', desc: 'Restaurante, hoteluri și cafenele expuse riscurilor de vătămare a clienților.', image: '/horeca.jpg' },
+          { title: 'Retail și Comerț', desc: 'Magazine, showroom-uri și centre comerciale cu flux mare de clienți.', image: '/images/optimized-20261121-v1/e-commerce-2.webp', href: '/business/pachet-imm', link: 'Asigurarea firmelor mici și mijlocii' },
+          { title: 'Horeca', desc: 'Restaurante, hoteluri și cafenele expuse riscurilor de vătămare a clienților.', image: '/horeca.jpg', href: '/business/raspundere-hoteluri-horeca', link: 'Răspunderea civilă pentru hoteluri și HoReCa' },
           { title: 'Construcții', desc: 'Companii de construcții care pot afecta proprietățile învecinate.', image: '/constructie-inginerie-2.jpg' },
-          { title: 'Producție', desc: 'Fabrici și unități de producție care livrează bunuri către consumatori.', image: '/images/articles/moldova/utilaje-industriale-audit-scene-20261111.webp', imageAlt: 'Tehnician la un utilaj de prelucrare într-un atelier industrial' }
+          { title: 'Producție', desc: 'Fabrici și unități de producție care livrează bunuri către consumatori.', image: '/images/articles/moldova/utilaje-industriale-audit-scene-20261111.webp', imageAlt: 'Tehnician la un utilaj de prelucrare într-un atelier industrial', href: '/business/raspundere-produs', link: 'Răspunderea civilă pentru produse' }
         ]
       },
       analysis: {
@@ -533,10 +533,10 @@ export const businessProductsTranslations = {
       industries: {
         title: 'Целевые отрасли',
         items: [
-          { title: 'Розничная торговля', desc: 'Магазины, шоурумы и торговые центры с большим потоком клиентов.', image: '/images/optimized-20261121-v1/e-commerce-2.webp' },
-          { title: 'Horeca', desc: 'Рестораны, отели и кафе, подверженные рискам травмирования клиентов.', image: '/horeca.jpg' },
+          { title: 'Розничная торговля', desc: 'Магазины, шоурумы и торговые центры с большим потоком клиентов.', image: '/images/optimized-20261121-v1/e-commerce-2.webp', href: '/business/pachet-imm', link: 'Страхование малого и среднего бизнеса' },
+          { title: 'Horeca', desc: 'Рестораны, отели и кафе, подверженные рискам травмирования клиентов.', image: '/horeca.jpg', href: '/business/raspundere-hoteluri-horeca', link: 'Ответственность отелей и HoReCa' },
           { title: 'Строительство', desc: 'Строительные компании, которые могут нанести ущерб соседним объектам.', image: '/constructie-inginerie-2.jpg' },
-          { title: 'Производство', desc: 'Заводы и производственные подразделения, поставляющие товары потребителям.', image: '/images/articles/moldova/utilaje-industriale-audit-scene-20261111.webp', imageAlt: 'Техник у обрабатывающего станка в промышленном цехе' }
+          { title: 'Производство', desc: 'Заводы и производственные подразделения, поставляющие товары потребителям.', image: '/images/articles/moldova/utilaje-industriale-audit-scene-20261111.webp', imageAlt: 'Техник у обрабатывающего станка в промышленном цехе', href: '/business/raspundere-produs', link: 'Ответственность производителя' }
         ]
       },
       analysis: {
@@ -1057,10 +1057,10 @@ export const businessProductsTranslations = {
       industries: {
         title: 'Target Industries',
         items: [
-          { title: 'Retail and Trade', desc: 'Stores, showrooms, and shopping centers with high customer flow.', image: '/images/optimized-20261121-v1/e-commerce-2.webp' },
-          { title: 'Horeca', desc: 'Restaurants, hotels, and cafes exposed to customer injury risks.', image: '/horeca.jpg' },
+          { title: 'Retail and Trade', desc: 'Stores, showrooms, and shopping centers with high customer flow.', image: '/images/optimized-20261121-v1/e-commerce-2.webp', href: '/business/pachet-imm', link: 'Small and medium business insurance' },
+          { title: 'Horeca', desc: 'Restaurants, hotels, and cafes exposed to customer injury risks.', image: '/horeca.jpg', href: '/business/raspundere-hoteluri-horeca', link: 'Hotel and HoReCa liability' },
           { title: 'Construction', desc: 'Construction companies that can affect neighboring properties.', image: '/constructie-inginerie-2.jpg' },
-          { title: 'Production', desc: 'Factories and production units delivering goods to consumers.', image: '/images/articles/moldova/utilaje-industriale-audit-scene-20261111.webp', imageAlt: 'Technician operating a machining tool in an industrial workshop' }
+          { title: 'Production', desc: 'Factories and production units delivering goods to consumers.', image: '/images/articles/moldova/utilaje-industriale-audit-scene-20261111.webp', imageAlt: 'Technician operating a machining tool in an industrial workshop', href: '/business/raspundere-produs', link: 'Product liability' }
         ]
       },
       analysis: {

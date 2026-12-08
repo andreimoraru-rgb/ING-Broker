@@ -5,7 +5,7 @@ import { SEO } from '../components/SEO';
 import { SchemaMarkup } from '../components/SchemaMarkup';
 import { authorSchema, breadcrumbSchema, faqSchema } from '../utils/schema';
 import { motion } from 'motion/react';
-import { ArrowLeft, Calendar, User, Tag } from 'lucide-react';
+import { Calendar, User, Tag } from 'lucide-react';
 import { articles, consolidatedLifeSlugs, withdrawnArticleSlugs } from '../data/articleMetadata';
 import { cachedArticle, preloadArticle } from '../data/articleLoader';
 import { EditorialArticle, articleFaqs } from './EditorialArticle';
@@ -23,8 +23,6 @@ interface ArticlePageProps {
 
 export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
   const { slug } = useParams<{ slug: string }>();
-  const [isScrolled, setIsScrolled] = useState(false);
-  
   const currentArticles = articles[lang] || articles['ro'];
   const [, setContentVersion] = useState(0);
   const metadata = currentArticles.find(a => a.slug === slug);
@@ -38,12 +36,6 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, [slug]);
 
   if (!article) {
@@ -109,31 +101,6 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
       />
       <SchemaMarkup schemas={[articleBreadcrumb, ...(faqs.length ? [faqSchema(faqs)] : [])]} />
 
-      {/* Back Button */}
-      <div className="absolute top-20 left-6 z-30">
-        <motion.a
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          href={localizedPath('/news', lang)}
-          className={`flex min-h-11 min-w-11 items-center gap-0 lg:gap-4 px-2 lg:px-6 py-3 backdrop-blur-md border rounded-none text-[10px] font-bold uppercase tracking-[0.2em] transition-all shadow-lg hover:shadow-xl group ${
-            isScrolled 
-              ? 'bg-white border-gray-200 text-secondary hover:bg-gray-50' 
-              : 'bg-white/10 hover:bg-white/20 border-white/20 text-white'
-          }`}
-        >
-          <div className={`p-1 group-hover:-translate-x-1 transition-transform ${
-            isScrolled ? 'text-primary' : 'text-white'
-          }`}>
-            <ArrowLeft size={16} strokeWidth={3} />
-          </div>
-          <span className="sr-only lg:not-sr-only">
-            {lang === 'ro' ? 'Înapoi la Noutăți' : lang === 'ru' ? 'Назад к Новостям' : 'Back to News'}
-          </span>
-        </motion.a>
-      </div>
-
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-end pt-36 md:pt-44 pb-16 md:pb-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -151,6 +118,15 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ lang }) => {
           <ArticlePhotoLogo image={article.heroImage || article.image} mode="hero" />
         </div>
 
+        {/* 07.12.2026: butonul înapoi stă sus-stânga în hero, ca pe paginile business; text fără săgeată, zonă de apăsare de 48px. */}
+        <div className="absolute top-32 left-6 z-20 md:left-12">
+          <a
+            href={localizedPath('/news', lang)}
+            className="inline-flex min-h-12 items-center border border-white/40 bg-white/10 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white no-underline backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            {lang === 'ro' ? 'Înapoi la noutăți' : lang === 'ru' ? 'Назад к новостям' : 'Back to news'}
+          </a>
+        </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6 w-full text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
