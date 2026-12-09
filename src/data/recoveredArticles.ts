@@ -120,7 +120,7 @@ export const articleRevisions: Record<string, ArticleRevision> = {
 <h3>Ce se face la primirea unei reclamații?</h3><p>Persoana păstrează documentul și data primirii, anunță asigurătorul de îndată și strânge actele despre decizia contestată. Avocatul, cheltuielile, orice recunoaștere sau tranzacție se discută întâi cu asigurătorul. Un acord cu terțul la care asigurătorul nu a consimțit nu îl obligă, potrivit art. 1875 alin. (2) din Codul civil.</p>
 
 <h2>Ofertă D&amp;O prin ING Broker</h2>
-<p>ING Broker pregătește dosarul companiei și solicită oferte de la asigurători licențiați, în funcție de risc. Acceptarea riscului, prima și condițiile se stabilesc de asigurător. Materialul are caracter general și nu înlocuiește analiza contractului sau consultanța juridică pentru un caz concret. Produsul este prezentat pe pagina <a href="/business/do">asigurare D&amp;O pentru companii</a>.</p>
+<p>ING Broker pregătește dosarul companiei și solicită oferte de la asigurători licențiați, în funcție de risc. Acceptarea riscului, prima și condițiile se stabilesc de asigurător. Materialul are caracter general și nu înlocuiește analiza contractului sau consultanța juridică pentru un caz concret. Produsul este prezentat pe pagina <a href="/servicii/asigurare-do-directori-administratori">asigurare D&amp;O pentru companii</a>.</p>
 <p><a href="/contact">Solicită o ofertă D&amp;O → ingbroker.md/contact</a></p>
 <p>Broker de Asigurare-Reasigurare „INSURANCE ING BROKER” SRL, str. Pan Halippa 9, MD-2009, mun. Chișinău. Telefon: +373 79 526 003, +373 69 526 003. E-mail: andrei.moraru@ingbroker.md. Activitate supravegheată de Banca Națională a Moldovei.</p>`
   },

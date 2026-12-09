@@ -19,6 +19,10 @@ export const renderedRoutes = [
 // Redirect 301 în toate limbile, cu prefixul limbii păstrat.
 export const movedRoutes: Record<string, string> = {
   '/servicii/riscuri-speciale-piata-londoneza': '/reinsurance/london-market',
+  // 09.12.2026: un cuvânt cheie = o pagină. Cardurile scurte /business/do și /business/cyber
+  // dublau paginile complete /servicii/ (RO/RU/EN, FAQ, schema); 301 în toate limbile.
+  '/business/do': '/servicii/asigurare-do-directori-administratori',
+  '/business/cyber': '/servicii/asigurare-cyber-moldova',
 };
 
 // These existing commercial pages have been reviewed in Romanian. Do not
@@ -28,7 +32,7 @@ export const additionalRoRenderedRoutes = [
   '/renewable-energy', '/property-assets', '/oferte',
   '/servicii/asigurari-constructii-car-ear', '/servicii/asigurari-corporative-moldova',
   '/business/liability', '/business/professional',
-  '/business/do', '/business/cyber', '/business/cargo', '/business/fleet',
+  '/business/cargo', '/business/fleet',
   '/business/credit', '/business/construction', '/business/benefits',
   '/business/agriculture', '/despre-noi', '/termeni-si-conditii', '/politica-de-confidentialitate',
 ];
@@ -36,6 +40,8 @@ export const additionalRoRenderedRoutes = [
 export const businessRouteAliases: Record<string, string> = {
   '/business/property': '/property-assets',
   '/business/renewable': '/renewable-energy',
+  '/business/do': '/servicii/asigurare-do-directori-administratori',
+  '/business/cyber': '/servicii/asigurare-cyber-moldova',
 };
 
 // Romanian-only consolidation. Do not create redirects to unreviewed locales.

@@ -190,7 +190,7 @@ export const translations = {
           desc: 'Asigurări de răspundere pentru directori și administratori. Analizăm ce cereri de despăgubire și cheltuieli de apărare pot fi acoperite, în condițiile contractului.',
           image: '/d&o.jpg', 
           category: 'EXECUTIVE', 
-          link: '/business/do',
+          link: '/servicii/asigurare-do-directori-administratori',
           analysis: {
             risks: { title: 'Riscuri Vizate', items: ['Decizii manageriale eronate', 'Culpa în supraveghere', 'Litigii inițiate de acționari sau angajați'] },
             advantages: { title: "Ce verificăm", items: ["Persoanele și funcțiile acceptate", "Cheltuielile de apărare, dacă sunt incluse", "Investigațiile și perioadele prevăzute"] },
@@ -203,7 +203,7 @@ export const translations = {
           desc: 'Asigurări pentru riscuri cibernetice, precum atacuri informatice sau scurgeri de date. Verificăm cerințele de securitate și ce costuri pot fi acoperite prin poliță.',
           image: '/cyber-insurance-3.jpg', 
           category: 'TECH', 
-          link: '/business/cyber',
+          link: '/servicii/asigurare-cyber-moldova',
           analysis: {
             risks: { title: 'Riscuri Vizate', items: ['Atacuri ransomware și hacking', 'Întreruperea activității din cauze IT', 'Scurgeri de date cu caracter personal'] },
             advantages: { title: "Ce verificăm", items: ["Serviciile de răspuns, dacă sunt incluse", "Costurile de notificare acceptate", "Condițiile și excluderile pentru extorcare"] },
@@ -1092,7 +1092,7 @@ export const translations = {
           desc: "Liability insurance questions for directors and officers. We assess which claims and defence costs may be included under the contract.", 
           image: '/d&o.jpg', 
           category: 'EXECUTIVE', 
-          link: '/business/do',
+          link: '/servicii/asigurare-do-directori-administratori',
           analysis: {
             risks: { title: 'Targeted Risks', items: ['Erroneous managerial decisions', 'Fault in supervision', 'Litigation initiated by shareholders or employees'] },
             advantages: { title: "What we check", items: ["Accepted people and roles", "Defence costs, if included", "Specified investigations and periods"] },
@@ -1105,7 +1105,7 @@ export const translations = {
           desc: "We assess cyber-risk information, security requirements and which costs a proposed policy may cover. Availability and accepted risks require separate confirmation.", 
           image: '/cyber-insurance-3.jpg', 
           category: 'TECH', 
-          link: '/business/cyber',
+          link: '/servicii/asigurare-cyber-moldova',
           analysis: {
             risks: { title: 'Targeted Risks', items: ['Ransomware and hacking attacks', 'Business interruption due to IT causes', 'Personal data breaches'] },
             advantages: { title: "What we check", items: ["Response services, if included", "Accepted notification costs", "Extortion conditions and exclusions"] },
