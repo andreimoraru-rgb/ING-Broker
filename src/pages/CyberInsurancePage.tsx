@@ -39,6 +39,13 @@ const londonBand: Record<Language, { title: string; text: string; cta: string }>
   en: { title: 'Need higher limits than the local market offers?', text: 'For companies with EU clients or lender requirements, we also request quotes from the London insurance market through our partner Gallagher Specialty.', cta: 'Specialty risks and the London market' },
 };
 
+// Declarația mare de după hero, cu imaginea verticală.
+const statement: Record<Language, { lead: string; accent: string; alt: string }> = {
+  ro: { lead: 'Un e-mail fals, o parolă furată sau un server criptat pot opri facturarea și livrările într-o singură noapte.', accent: 'O poliță cyber poate acoperi costurile de după și aduce specialiști din primele ore.', alt: 'Telefon cu alertă de securitate roșie, ținut seara într-un birou din Chișinău' },
+  ru: { lead: 'Поддельное письмо, украденный пароль или зашифрованный сервер могут за одну ночь остановить выставление счетов и отгрузки.', accent: 'Киберполис может покрыть последующие расходы и привлечь специалистов с первых часов.', alt: 'Телефон с красным предупреждением безопасности вечером в офисе в Кишиневе' },
+  en: { lead: 'A fake email, a stolen password or an encrypted server can stop invoicing and deliveries overnight.', accent: 'A cyber policy can cover the costs that follow and bring in specialists from the first hours.', alt: 'Phone showing a red security alert in an office in Chișinău at night' },
+};
+
 interface CyberInsurancePageProps {
   lang: Language;
 }
@@ -103,8 +110,8 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       {/* Back button */}
 
 
-      {/* Hero */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden pt-52 pb-12">
+      {/* Hero pe tot ecranul, text ancorat jos */}
+      <section className="relative min-h-[100dvh] flex items-end overflow-hidden pt-44 pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <img
             src={cyberImages.hero}
@@ -114,47 +121,41 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             fetchPriority="high"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-slate-900/55" />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent" />
+          <div className="absolute inset-0 bg-slate-950/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-transparent" />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl"
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="inline-flex items-center gap-2 bg-primary/20 border border-primary/30 text-white px-4 py-1.5 rounded-full text-xs font-bold mb-8 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white px-4 py-1.5 rounded-full text-xs font-bold mb-8 backdrop-blur-md">
               <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
               {c.badge}
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tighter leading-[0.95] mb-4">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white tracking-tighter leading-[0.92] mb-6 max-w-5xl">
               {c.heroTitle}
             </h1>
-            <p className="text-2xl md:text-3xl font-light text-primary mb-6">{c.heroSubtitle}</p>
-            <p className="text-lg text-white/70 font-light leading-relaxed mb-10 max-w-2xl">
-              {c.heroDesc}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 mb-16">
-              <button
-                data-cyber-quote-trigger
-                onClick={requestQuote}
-                className="cyber-action cyber-action--primary"
-              >
-                <span className="cyber-action__label">{c.cta}</span>
-              </button>
-              <a
-                href="tel:+37369526003"
-                className="cyber-action cyber-action--on-dark"
-              >
-                <Phone size={18} aria-hidden="true" /><span className="cyber-action__label">+37369526003</span>
-              </a>
+            <div className="grid lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-16 items-end">
+              <div>
+                <p className="text-2xl md:text-3xl font-light text-white mb-4">{c.heroSubtitle}</p>
+                <p className="text-lg text-white/75 font-light leading-relaxed max-w-2xl">{c.heroDesc}</p>
+              </div>
+              <div className="flex flex-col sm:flex-row lg:justify-end gap-4">
+                <button data-cyber-quote-trigger onClick={requestQuote} className="cyber-action cyber-action--primary">
+                  <span className="cyber-action__label">{c.cta}</span>
+                </button>
+                <a href="tel:+37369526003" className="cyber-action cyber-action--on-dark">
+                  <Phone size={18} aria-hidden="true" /><span className="cyber-action__label">+37369526003</span>
+                </a>
+              </div>
             </div>
-            <div className="grid grid-cols-3 gap-4 sm:gap-8 border-t border-white/10 pt-10">
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 border-t border-white/15 mt-12 pt-8">
               {c.stats.map((stat, i) => (
                 <div key={i}>
-                  <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.val}</div>
+                  <div className="text-xl md:text-3xl font-bold text-white mb-1">{stat.val}</div>
                   <div className="text-[10px] text-white/70 uppercase tracking-widest font-bold">{stat.label}</div>
                 </div>
               ))}
@@ -163,132 +164,152 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         </div>
       </section>
 
-      {/* Tipuri de riscuri */}
-      <section className="py-24 md:py-32 bg-slate-900" aria-labelledby="cyber-risks-title">
+      {/* Declarație mare cu imagine verticală pe un sfert din lățime */}
+      <section className="py-24 md:py-32 bg-stone-100" aria-labelledby="cyber-statement">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-[3fr_1fr] gap-10 lg:gap-16 items-center">
+          <motion.p id="cyber-statement" {...reveal(0)} className="text-3xl md:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight leading-[1.15] text-balance">
+            {statement[lang].lead} <span className="text-primary">{statement[lang].accent}</span>
+          </motion.p>
+          <motion.div {...reveal(1)} className="mx-auto w-2/3 md:w-full max-w-[320px]">
+            <img src={cyberImages.alert} alt={statement[lang].alt} width={720} height={960} loading="lazy" decoding="async" className="w-full aspect-[3/4] object-cover rounded-t-full rounded-b-3xl" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Tipuri de riscuri: grilă bento, primul card mare cu imagine */}
+      <section className="py-24 md:py-32 bg-slate-950" aria-labelledby="cyber-risks-title">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mb-14">
-            <h2 id="cyber-risks-title" className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">{x.risksTitle}</h2>
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-16 items-end mb-14">
+            <h2 id="cyber-risks-title" className="text-4xl md:text-6xl font-bold text-white tracking-tight">{x.risksTitle}</h2>
             <p className="text-lg text-white/75 leading-relaxed">{x.risksLead}</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {x.risks.map((r, i) => {
               const Icon = riskIcons[i];
+              if (i === 0) return (
+                <motion.div key={r.title} {...reveal(0)} className="group relative isolate sm:col-span-2 lg:row-span-2 min-h-[340px] rounded-3xl overflow-hidden flex flex-col justify-between p-8 bg-primary">
+                  <Icon className="absolute -right-10 -top-10 -z-10 text-white/10 transition-transform duration-700 group-hover:rotate-6 motion-reduce:transition-none" size={300} strokeWidth={1} aria-hidden="true" />
+                  <span className="grid place-items-center w-14 h-14 rounded-full bg-white text-primary" aria-hidden="true"><Icon size={26} /></span>
+                  <div>
+                    <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">{r.title}</h3>
+                    <p className="text-white/90 text-lg leading-relaxed max-w-xl">{r.text}</p>
+                  </div>
+                </motion.div>
+              );
               return (
-                <div key={r.title} className="cyber-risk-card bg-white/5 border border-white/10 p-7 rounded-2xl hover:bg-white/10 hover:border-primary/40 transition-colors">
-                  <div className="cyber-icon-tile mb-6" aria-hidden="true"><Icon /></div>
+                <motion.div key={r.title} {...reveal(i % 4)} className="cyber-risk-card bg-white/5 border border-white/10 p-6 rounded-3xl hover:bg-white/10 hover:border-primary/40 transition-colors">
+                  <Icon className="text-primary mb-5" size={26} aria-hidden="true" />
                   <h3 className="text-lg font-bold text-white mb-2">{r.title}</h3>
                   <p className="text-white/70 text-sm leading-relaxed">{r.text}</p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Ce poate acoperi */}
+      {/* Ce poate acoperi: trei coloane, cea din mijloc închisă */}
       <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-cover-title">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-14">
-            <h2 id="cyber-cover-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-              {x.coverTitle}
-            </h2>
+            <h2 id="cyber-cover-title" className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight mb-6">{x.coverTitle}</h2>
             <p className="text-lg text-slate-600 leading-relaxed">{x.coverLead}</p>
           </div>
-          <div className="grid lg:grid-cols-3 gap-8">
-            {x.coverGroups.map((g) => (
-              <div key={g.title} className="bg-slate-50 border border-slate-200 rounded-2xl p-8">
-                <h3 className="font-bold text-slate-900 text-xl mb-6 pb-4 border-b border-slate-200">{g.title}</h3>
-                <div className="space-y-6">
-                  {g.items.map((it) => (
-                    <div key={it.title} className="flex gap-3">
-                      <CheckCircle2 size={18} className="text-primary mt-0.5 flex-shrink-0" aria-hidden="true" />
-                      <div>
-                        <h4 className="font-semibold text-slate-900 text-sm mb-1">{it.title}</h4>
-                        <p className="text-slate-600 text-sm leading-relaxed">{it.text}</p>
+          <div className="grid lg:grid-cols-3 gap-6 lg:items-start">
+            {x.coverGroups.map((g, gi) => {
+              const dark = gi === 1;
+              return (
+                <motion.div key={g.title} {...reveal(gi)} className={`rounded-3xl p-8 ${dark ? 'bg-slate-950 text-white lg:-mt-8' : 'bg-stone-100'}`}>
+                  <span className="text-sm font-bold text-primary">{String(gi + 1).padStart(2, '0')}</span>
+                  <h3 className={`font-bold text-2xl mt-2 mb-6 ${dark ? 'text-white' : 'text-slate-900'}`}>{g.title}</h3>
+                  <div className="space-y-5">
+                    {g.items.map((it) => (
+                      <div key={it.title} className={`pt-5 border-t ${dark ? 'border-white/15' : 'border-slate-300/70'}`}>
+                        <h4 className={`font-semibold text-sm mb-1 ${dark ? 'text-white' : 'text-slate-900'}`}>{it.title}</h4>
+                        <p className={`text-sm leading-relaxed ${dark ? 'text-white/70' : 'text-slate-600'}`}>{it.text}</p>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Primul răspuns */}
-      <section className="py-24 md:py-32 bg-slate-900" aria-labelledby="cyber-response-title">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <img src={cyberImages.response} alt={x.responseAlt} width={1280} height={960} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover rounded-2xl" />
-          <div>
-            <h2 id="cyber-response-title" className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">{x.responseTitle}</h2>
-            <p className="text-lg text-white/75 leading-relaxed mb-10">{x.responseLead}</p>
-            <ol className="space-y-7">
-              {x.responseSteps.map((s, i) => (
-                <li key={s.title} className="flex gap-5">
-                  <span className="flex-none w-10 h-10 rounded-full bg-primary text-white font-bold grid place-items-center" aria-hidden="true">{i + 1}</span>
-                  <div>
-                    <h3 className="font-bold text-white mb-1">{s.title}</h3>
-                    <p className="text-white/70 text-sm leading-relaxed">{s.text}</p>
+                    ))}
                   </div>
-                </li>
-              ))}
-            </ol>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Excluderi */}
-      <section className="py-24 md:py-32 bg-slate-50" aria-labelledby="cyber-excl-title">
+      {/* Primul răspuns: imagine panoramică, pașii pe orizontală */}
+      <section className="py-24 md:py-32 bg-slate-900" aria-labelledby="cyber-response-title">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-16 items-end mb-12">
+            <h2 id="cyber-response-title" className="text-4xl md:text-6xl font-bold text-white tracking-tight">{x.responseTitle}</h2>
+            <p className="text-lg text-white/75 leading-relaxed">{x.responseLead}</p>
+          </div>
+          <motion.img {...reveal(0)} src={cyberImages.response} alt={x.responseAlt} width={1280} height={960} loading="lazy" decoding="async" className="w-full aspect-[16/9] md:aspect-[21/8] object-cover rounded-[2rem]" />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+            {x.responseSteps.map((s, i) => (
+              <motion.li key={s.title} {...reveal(i)} className="relative pt-8 border-t border-white/20">
+                <span className="absolute -top-[9px] left-0 w-4 h-4 rounded-full bg-primary ring-4 ring-slate-900" aria-hidden="true" />
+                <span className="text-sm font-bold text-primary">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-bold text-white text-lg mt-2 mb-2">{s.title}</h3>
+                <p className="text-white/70 text-sm leading-relaxed">{s.text}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Cazuri: unul mare, apoi două late și trei cu formă diferită */}
+      <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-cases-title">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-14">
+            <h2 id="cyber-cases-title" className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight mb-6">{x.casesTitle}</h2>
+            <p className="text-lg text-slate-600 leading-relaxed">{x.casesLead}</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-x-8 gap-y-14">
+            {x.cases.map((k, i) => {
+              const layout = i === 0 ? 'md:col-span-2 lg:col-span-6 lg:grid lg:grid-cols-[3fr_2fr] lg:gap-12 lg:items-center' : i < 3 ? 'lg:col-span-3' : 'lg:col-span-2';
+              const shape = i === 0 ? 'aspect-[16/10] rounded-[2rem]' : i < 3 ? 'aspect-[16/9] rounded-3xl' : 'aspect-[4/3] rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-lg rounded-bl-lg';
+              return (
+                <motion.article key={k.title} {...reveal(i === 0 ? 0 : (i - 1) % 3)} className={`group ${layout}`}>
+                  <div className={`overflow-hidden ${shape}`}>
+                    <img src={caseImages[i]} alt={caseAlts[lang][i]} width={1280} height={720} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                  </div>
+                  <div className={`flex flex-col gap-3 ${i === 0 ? 'mt-8 lg:mt-0' : 'mt-6'}`}>
+                    <span className="text-xs font-bold uppercase tracking-widest text-primary">{k.sector}</span>
+                    <h3 className={`font-bold text-slate-900 ${i === 0 ? 'text-3xl md:text-4xl tracking-tight' : 'text-xl'}`}>{k.title}</h3>
+                    <p className={`text-slate-700 leading-relaxed ${i === 0 ? 'text-lg' : 'text-sm'}`}>{k.story}</p>
+                    <p className="text-slate-600 text-sm leading-relaxed bg-stone-100 rounded-2xl p-5">{k.response}</p>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Excluderi: titlu fix în stânga, listă numerotată în dreapta */}
+      <section className="py-24 md:py-32 bg-stone-100" aria-labelledby="cyber-excl-title">
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-start">
+          <div className="lg:sticky lg:top-36">
             <h2 id="cyber-excl-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.exclTitle}</h2>
             <p className="text-lg text-slate-600 leading-relaxed">{x.exclLead}</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
-            {x.exclusions.map((e) => (
-              <div key={e.title} className="flex gap-3 border-b border-slate-200 pb-6">
-                <XCircle size={20} className="text-slate-500 mt-0.5 flex-shrink-0" aria-hidden="true" />
+          <ol className="grid sm:grid-cols-2 gap-x-10">
+            {x.exclusions.map((e, i) => (
+              <motion.li key={e.title} {...reveal(i % 2)} className="flex gap-4 py-5 border-b border-slate-300/70">
+                <span className="flex-none w-8 text-sm font-bold text-primary tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="font-semibold text-slate-900 mb-1">{e.title}</h3>
                   <p className="text-slate-600 text-sm leading-relaxed">{e.text}</p>
                 </div>
-              </div>
+              </motion.li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Cazuri */}
-      <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-cases-title">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mb-14">
-            <h2 id="cyber-cases-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.casesTitle}</h2>
-            <p className="text-lg text-slate-600 leading-relaxed">{x.casesLead}</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {x.cases.map((k, i) => (
-              <motion.article
-                key={k.title}
-                {...reveal(i % 3)}
-                className="group flex flex-col bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden transition-[box-shadow,border-color] duration-300 hover:shadow-xl hover:border-primary/30"
-              >
-                <div className="overflow-hidden">
-                  <img src={caseImages[i]} alt={caseAlts[lang][i]} width={1280} height={720} loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-                </div>
-                <div className="p-7 flex flex-col gap-3">
-                  <span className="text-xs font-bold uppercase tracking-widest text-primary">{k.sector}</span>
-                  <h3 className="text-xl font-bold text-slate-900">{k.title}</h3>
-                  <p className="text-slate-700 text-sm leading-relaxed">{k.story}</p>
-                  <p className="text-slate-600 text-sm leading-relaxed border-l-2 border-primary pl-4">{k.response}</p>
-                </div>
-              </motion.article>
-            ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* Cine are nevoie */}
-      <section className="py-20 md:py-24 bg-slate-50" aria-labelledby="cyber-who-title">
+      <section className="py-20 md:py-24 bg-white" aria-labelledby="cyber-who-title">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16 items-start">
           <div>
             <h2 id="cyber-who-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-5">{x.whoTitle}</h2>
@@ -299,7 +320,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
               const Icon = whoIcons[i];
               return (
                 <motion.li key={w.title} {...reveal(i % 2)} className="group flex gap-4 py-5 border-b border-slate-200">
-                  <span className="flex-none grid place-items-center w-11 h-11 rounded-xl bg-white text-primary ring-1 ring-slate-200 transition-colors duration-300 group-hover:bg-primary group-hover:text-white group-hover:ring-primary" aria-hidden="true"><Icon size={20} /></span>
+                  <span className="flex-none grid place-items-center w-11 h-11 rounded-full bg-stone-100 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white" aria-hidden="true"><Icon size={20} /></span>
                   <div className="min-w-0">
                     <h3 className="font-bold text-slate-900 leading-snug">{w.title}</h3>
                     <p className="text-slate-600 text-sm leading-relaxed mt-1">{w.text}</p>
@@ -312,19 +333,20 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         </div>
       </section>
 
-      {/* Prevenire */}
-      <section className="py-24 md:py-32 bg-white" aria-labelledby="cyber-services-title">
+      {/* Prevenire: bandă închisă, numere mari */}
+      <section className="py-24 md:py-32 bg-slate-950" aria-labelledby="cyber-services-title">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mb-14">
-            <h2 id="cyber-services-title" className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">{x.servicesTitle}</h2>
-            <p className="text-lg text-slate-600 leading-relaxed">{x.servicesLead}</p>
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-16 items-end mb-14">
+            <h2 id="cyber-services-title" className="text-4xl md:text-6xl font-bold text-white tracking-tight">{x.servicesTitle}</h2>
+            <p className="text-lg text-white/75 leading-relaxed">{x.servicesLead}</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {x.services.map((s) => (
-              <div key={s.title} className="border-t-2 border-primary pt-5">
-                <h3 className="font-bold text-slate-900 mb-2">{s.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{s.text}</p>
-              </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+            {x.services.map((s, i) => (
+              <motion.div key={s.title} {...reveal(i % 4)}>
+                <span className="block text-5xl font-bold text-primary/90 tracking-tight mb-4" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-bold text-white mb-2">{s.title}</h3>
+                <p className="text-white/70 text-sm leading-relaxed">{s.text}</p>
+              </motion.div>
             ))}
           </div>
         </div>

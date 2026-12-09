@@ -20,6 +20,7 @@ const img = (name: string) => `/images/cyber-20261208/${name}.webp`;
 export const cyberImages = {
   hero: img('cyber-hero-echipa-it'),
   response: img('cyber-prim-raspuns'),
+  alert: img('cyber-alerta-telefon'),
 };
 
 // O imagine pe fiecare scenariu, în ordinea din cases (aceeași în RO/RU/EN).
