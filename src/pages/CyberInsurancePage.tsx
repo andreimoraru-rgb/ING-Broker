@@ -1,11 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
-import { Plus } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { Language } from '../translations';
 import { cyberContent, cyberSeo } from '../data/cyberPageContent';
-import { cyberCoverage, cyberImages, riskImages, cyberLandingUi } from '../data/cyberCoverageContent';
-import { HeroConsole, RiskTabs, MiniVisual, SectorMarquee } from '../components/CyberLandingParts';
+import { cyberCoverage, cyberImages, riskImages, cyberLandingUi, cyberExtra, roleImages, bandImage } from '../data/cyberCoverageContent';
+import { HeroConsole, RiskTabs, MiniVisual, SectorMarquee, Sentences, CyFaq, BreachBand, useSpotlight } from '../components/CyberLandingParts';
+import { SchemaMarkup } from '../components/SchemaMarkup';
+import { faqSchema } from '../utils/schema';
 import { localizedPath } from '../utils/localizedRoutes';
 import { CyberContactSection } from '../components/CyberContactSection';
 import './cyber-offer.css';
@@ -26,8 +27,6 @@ interface CyberInsurancePageProps {
 }
 
 export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) => {
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -53,6 +52,8 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
     transition: { duration: 0.6, delay: step * 0.08, ease },
   };
   const ui = cyberLandingUi[lang];
+  const e = cyberExtra[lang];
+  useSpotlight();
   const stepsRef = useRef<HTMLDivElement>(null);
   // linia pașilor se umple pe măsură ce secțiunea trece prin ecran
   const { scrollYProgress: stepsProgress } = useScroll({ target: stepsRef, offset: ['start 85%', 'end 60%'] });
@@ -95,7 +96,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             <span className="cy-eyebrow">{ui.eyebrow}</span>
             <h1>{c.heroTitle}</h1>
             <p className="cy-hero__sub">{c.heroSubtitle}</p>
-            <p className="cy-hero__desc">{c.heroDesc}</p>
+            <p className="cy-hero__desc"><Sentences text={c.heroDesc} /></p>
             <div className="cy-hero__actions">
               <button type="button" data-cyber-quote-trigger onClick={requestQuote} className="cy-btn cy-btn--red">{c.cta}</button>
               <a href="tel:+37369526003" className="cy-btn cy-btn--glass">+373 69 526 003</a>
@@ -113,7 +114,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-risks-title">{x.risksTitle}</h2>
-            <p>{x.risksLead}</p>
+            <p><Sentences text={x.risksLead} /></p>
           </motion.div>
           <RiskTabs risks={x.risks} ui={ui} images={riskImages} label={x.risksTitle} />
         </div>
@@ -125,7 +126,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
           <motion.div {...reveal(0)} className="cy-head">
             <span className="cy-eyebrow">{ui.coverEyebrow}</span>
             <h2 id="cyber-cover-title">{x.coverTitle}</h2>
-            <p>{x.coverLead}</p>
+            <p><Sentences text={x.coverLead} /></p>
           </motion.div>
           <div className="cy-cover">
             {x.coverGroups.map((g, gi) => (
@@ -140,6 +141,29 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
               </motion.article>
             ))}
           </div>
+          <motion.div {...reveal(1)} className="cy-ext">
+            <h3>{e.extTitle}</h3>
+            <ul>{e.extensions.map((x2) => <li key={x2}>{x2}</li>)}</ul>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Ce se poate asigura azi: trei coloane egale */}
+      <section className="cy-section cy-dark" aria-labelledby="cyber-ins-title">
+        <div className="cy-wrap">
+          <motion.div {...reveal(0)} className="cy-head">
+            <h2 id="cyber-ins-title">{e.insTitle}</h2>
+            <p><Sentences text={e.insLead} /></p>
+          </motion.div>
+          <div className="cy-ins">
+            {e.insCols.map((col, i) => (
+              <motion.div key={col.title} {...reveal(i)} className={`cy-ins__col cy-spot is-${col.tone}`}>
+                <h3><span className="cy-ins__dot" aria-hidden="true" />{col.title}</h3>
+                <ul>{col.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              </motion.div>
+            ))}
+          </div>
+          <motion.p {...reveal(2)} className="cy-ins__rule">{e.insRule}</motion.p>
         </div>
       </section>
 
@@ -148,7 +172,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-response-title">{x.responseTitle}</h2>
-            <p>{x.responseLead}</p>
+            <p><Sentences text={x.responseLead} /></p>
           </motion.div>
           <motion.div {...reveal(1)} className="cy-response__media">
             <img src={cyberImages.response} alt={x.responseAlt} width={1920} height={1280} loading="lazy" decoding="async" />
@@ -170,16 +194,42 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         </div>
       </section>
 
+      {/* Cum ajută polița fiecare decident: trei carduri cu fotografie */}
+      <section className="cy-section cy-soft" aria-labelledby="cyber-roles-title">
+        <div className="cy-wrap">
+          <motion.div {...reveal(0)} className="cy-head">
+            <h2 id="cyber-roles-title">{e.rolesTitle}</h2>
+            <p><Sentences text={e.rolesLead} /></p>
+          </motion.div>
+          <div className="cy-cover">
+            {e.roles.map((r, i) => (
+              <motion.article key={r.role} {...reveal(i)} className="cy-role">
+                <div className="cy-role__media">
+                  <img src={roleImages[i]} alt={r.alt} width={1600} height={1067} loading="lazy" decoding="async" />
+                  <span className="cy-role__tag">{r.role}</span>
+                </div>
+                <div className="cy-role__body">
+                  <h3>{r.title}</h3>
+                  <ul>{r.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <BreachBand text={e.bandText} image={bandImage} alt={e.bandAlt} />
+
       {/* Scenarii ilustrative: șase carduri egale */}
       <section className="cy-section cy-dark" aria-labelledby="cyber-cases-title">
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-cases-title">{x.casesTitle}</h2>
-            <p>{x.casesLead}</p>
+            <p><Sentences text={x.casesLead} /></p>
           </motion.div>
           <div className="cy-cases">
             {x.cases.map((k, i) => (
-              <motion.article key={k.title} {...reveal(i % 3)} className="cy-case">
+              <motion.article key={k.title} {...reveal(i % 3)} className="cy-case cy-spot">
                 <div className="cy-case__top"><span className="cy-chip">{k.sector}</span><span className="cy-case__tag">{ui.caseLabel}</span></div>
                 <h3>{k.title}</h3>
                 <dl>
@@ -197,7 +247,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-excl-title">{x.exclTitle}</h2>
-            <p>{x.exclLead}</p>
+            <p><Sentences text={x.exclLead} /></p>
           </motion.div>
           <motion.ol {...reveal(1)} className="cy-excl">
             {x.exclusions.map((e, i) => (
@@ -215,7 +265,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-who-title">{x.whoTitle}</h2>
-            <p>{x.whoLead}</p>
+            <p><Sentences text={x.whoLead} /></p>
           </motion.div>
           <div className="cy-who">
             {x.who.map((w, i) => (
@@ -226,6 +276,14 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
               </motion.div>
             ))}
           </div>
+          <motion.div {...reveal(1)} className="cy-questions">
+            <div>
+              <h3>{e.qTitle}</h3>
+              <p>{e.qLead}</p>
+              <button type="button" data-cyber-quote-trigger onClick={requestQuote} className="cy-btn cy-btn--red">{c.cta}</button>
+            </div>
+            <ol>{e.questions.map((q, i) => <li key={q}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{q}</li>)}</ol>
+          </motion.div>
         </div>
       </section>
 
@@ -234,11 +292,11 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-services-title">{x.servicesTitle}</h2>
-            <p>{x.servicesLead}</p>
+            <p><Sentences text={x.servicesLead} /></p>
           </motion.div>
           <div className="cy-services">
             {x.services.map((s, i) => (
-              <motion.div key={s.title} {...reveal(i % 4)} className="cy-service">
+              <motion.div key={s.title} {...reveal(i % 4)} className="cy-service cy-spot">
                 <span className="cy-service__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
@@ -253,7 +311,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-assess-title">{c.assessTitle}</h2>
-            <p>{c.assessDesc}</p>
+            <p><Sentences text={c.assessDesc} /></p>
           </motion.div>
           <div className="cy-who">
             {c.assessItems.map((item, i) => (
@@ -275,7 +333,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
             <h2 id="cyber-pricing-title">{c.pricingTitle}</h2>
-            <p>{c.pricingDesc}</p>
+            <p><Sentences text={c.pricingDesc} /></p>
           </motion.div>
           <div className="cy-cover">
             {c.pricingItems.map((plan, i) => (
@@ -295,7 +353,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             <h3>{c.discountTitle}</h3>
             <ul>{c.discounts.map((d) => <li key={d}>{d}</li>)}</ul>
           </div>
-          <p className="cy-pricing-note">{c.pricingNote}</p>
+          <p className="cy-pricing-note"><Sentences text={c.pricingNote} /></p>
         </div>
       </section>
 
@@ -304,40 +362,15 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap cy-london">
           <div>
             <h2 id="cyber-london-title">{londonBand[lang].title}</h2>
-            <p>{londonBand[lang].text}</p>
+            <p><Sentences text={londonBand[lang].text} /></p>
           </div>
           <a href={localizedPath('/reinsurance/london-market', lang)} className="cy-btn cy-btn--ink">{londonBand[lang].cta}</a>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="cyber-faq bg-slate-50" aria-labelledby="cyber-faq-title">
-        <div className="cyber-faq__inner">
-          <h2 id="cyber-faq-title" className="text-4xl font-bold text-slate-900 tracking-tight">{c.faqTitle}</h2>
-          <div>
-            {c.faqs.map((faq, i) => (
-              <div key={i} className="cyber-faq__item">
-                <button
-                  onClick={() => setActiveIdx(activeIdx === i ? null : i)}
-                  aria-expanded={activeIdx === i}
-                  aria-controls={`cyber-answer-${i}`}
-                  id={`cyber-question-${i}`}
-                  type="button"
-                  className="cyber-faq__question"
-                >
-                  <span>
-                    {faq.q}
-                  </span>
-                  <div className="cyber-faq__icon" aria-hidden="true">
-                    <Plus size={16} />
-                  </div>
-                </button>
-                <div id={`cyber-answer-${i}`} role="region" aria-labelledby={`cyber-question-${i}`} hidden={activeIdx !== i} className="cyber-faq__answer">{faq.a}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Întrebări frecvente: același acordeon ca pe pagina principală; schema folosește exact textul vizibil */}
+      <SchemaMarkup schemas={[faqSchema(e.faq.map((f) => ({ question: f.q, answer: f.a })))]} />
+      <CyFaq title={e.faqTitle} lead={e.faqLead} items={e.faq} />
 
       {/* CTA */}
       <CyberContactSection lang={lang} description={c.ctaDesc} />

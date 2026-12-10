@@ -15,11 +15,11 @@ for(const lang of ['ro','ru','en'] as const){
  assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/37369526003');assert.deepEqual([...url.searchParams.keys()],['text']);assert.equal(url.hash,'');
  const text=url.searchParams.get('text')!;assert.ok(text.includes(values.company));assert.ok(text.includes(values.contact));assert.ok(text.includes(values.details));assert.ok(!text.includes('undefined'));
 }
-const page=readFileSync('src/pages/CyberInsurancePage.tsx','utf8');
+const page=readFileSync('src/pages/CyberInsurancePage.tsx','utf8'),parts=readFileSync('src/components/CyberLandingParts.tsx','utf8');
 assert.equal((page.match(/<CyberContactSection /g)||[]).length,1);
 assert.ok(!page.includes('<footer'), 'The page contact strip must not add a second site footer');
 assert.ok(!page.includes('cyber-contact-strip'));
-assert.ok(page.includes('className="cyber-faq__question"'));
+assert.ok(parts.includes('className="cyber-faq__question"')&&page.includes('<CyFaq '));
 for(const lang of ['ro','ru','en']){
  const file=`dist/_pages/${lang}/servicii/asigurare-cyber-moldova.html`,html=readFileSync(file,'utf8');
  assert.equal((html.match(/id="solicita-oferta"/g)||[]).length,1,file);

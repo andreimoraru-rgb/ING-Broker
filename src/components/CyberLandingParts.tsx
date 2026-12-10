@@ -1,8 +1,9 @@
 // 09.12.2026: piese animate ale landingului cyber. Fără iconițe clasice (scut, cheie, plic):
 // vizualurile sunt interfețe mici construite în cod, plus fotografii reale.
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { CyberItem, CyberLandingUi } from '../data/cyberCoverageContent';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { ChevronDown } from 'lucide-react';
+import type { CyberItem, CyberLandingUi, CyberQa } from '../data/cyberCoverageContent';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -165,3 +166,108 @@ export const SectorMarquee: React.FC<{ items: string[]; label: string }> = ({ it
     </div>
   </div>
 );
+
+/** Fiecare propoziție începe pe rând nou: nu rămâne niciun cuvânt singur după punct, la capăt de rând. */
+export const Sentences: React.FC<{ text: string }> = ({ text }) => (
+  <>{text.split(/(?<=[.!?])\s+(?=[A-ZĂÂÎȘȚА-ЯЁ0-9])/u).map((s, i) => <span key={i} className="cy-sentence">{s}</span>)}</>
+);
+
+/** Întrebări frecvente în același stil cu FAQ-ul de pe pagina principală: titlu fix în stânga, acordeon în dreapta. */
+export const CyFaq: React.FC<{ title: string; lead: string; items: CyberQa[] }> = ({ title, lead, items }) => {
+  const [open, setOpen] = useState<number | null>(0);
+  const reduce = useReducedMotion();
+  return (
+    <section className="cy-faq" aria-labelledby="cyber-faq-title">
+      <div className="cy-faq__grid">
+        <div className="cy-faq__intro">
+          <h2 id="cyber-faq-title">{title}</h2>
+          <p><Sentences text={lead} /></p>
+        </div>
+        <div className="cy-faq__list">
+          {items.map((f, i) => (
+            <div key={f.q} className={`cy-faq__item ${open === i ? 'is-open' : ''}`}>
+              <h3>
+                <button
+                  type="button"
+                  id={`cyber-question-${i}`}
+                  className="cyber-faq__question"
+                  aria-expanded={open === i}
+                  aria-controls={`cyber-answer-${i}`}
+                  onClick={() => setOpen(open === i ? null : i)}
+                >
+                  <span>{f.q}</span>
+                  <span className="cy-faq__icon" aria-hidden="true"><ChevronDown size={16} /></span>
+                </button>
+              </h3>
+              <AnimatePresence initial={false}>
+                {open === i && (
+                  <motion.div
+                    id={`cyber-answer-${i}`}
+                    role="region"
+                    aria-labelledby={`cyber-question-${i}`}
+                    className="cy-faq__answer"
+                    initial={reduce ? false : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1, transition: { height: { duration: 0.5, ease: [0.04, 0.62, 0.23, 0.98] }, opacity: { duration: 0.3, delay: 0.1 } } }}
+                    exit={{ height: 0, opacity: 0, transition: { height: { duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }, opacity: { duration: 0.2 } } }}
+                  >
+                    <p><Sentences text={f.a} /></p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Word: React.FC<{ word: string; progress: MotionValue<number>; range: [number, number] }> = ({ word, progress, range }) => {
+  const opacity = useTransform(progress, range, [0.18, 1]);
+  return <motion.span style={{ opacity }}>{word} </motion.span>;
+};
+
+/** Bandă foto care se deschide pe tot ecranul la derulare; textul se aprinde cuvânt cu cuvânt. */
+export const BreachBand: React.FC<{ text: string; image: string; alt: string }> = ({ text, image, alt }) => {
+  const ref = React.useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const inset = useTransform(scrollYProgress, [0, 0.35], ['8%', '0%']);
+  const radius = useTransform(scrollYProgress, [0, 0.35], [32, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.15, 1]);
+  const { scrollYProgress: words } = useScroll({ target: ref, offset: ['start 70%', 'center 45%'] });
+  // fiecare propoziție pe rândul ei; cuvintele se aprind în ordine, de la prima la ultima propoziție
+  const sentences = text.split(/(?<=[.!?])\s+/).map((s) => s.split(' '));
+  const total = sentences.reduce((n, s) => n + s.length, 0);
+  let k = 0;
+  return (
+    <section ref={ref} className="cy-band" aria-label={text}>
+      <motion.div className="cy-band__frame" style={reduce ? undefined : { marginInline: inset, borderRadius: radius }}>
+        <motion.img src={image} alt={alt} width={2000} height={1333} loading="lazy" decoding="async" style={reduce ? undefined : { scale }} />
+        <p className="cy-band__text" aria-hidden="true">
+          {sentences.map((s, si) => (
+            <span key={si} className="cy-sentence">
+              {reduce ? s.join(' ') : s.map((w) => { const i = k++; return <Word key={i} word={w} progress={words} range={[i / total, (i + 1) / total]} />; })}
+            </span>
+          ))}
+        </p>
+      </motion.div>
+    </section>
+  );
+};
+
+/** Lumina care urmărește cursorul pe cardurile marcate cu .cy-spot (doar pe dispozitive cu mouse). */
+export const useSpotlight = () => {
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    const move = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.('.cy-spot') as HTMLElement | null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+};

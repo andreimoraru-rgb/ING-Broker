@@ -72,8 +72,3 @@
 @media(prefers-reduced-motion:reduce){.cyber-page .cyber-icon-tile,.cyber-page .cyber-action,.cyber-page .cyber-faq__icon{transition:none}.cyber-page .cyber-action:hover,.cyber-page .cyber-action:active,.cyber-page .cyber-risk-card:hover .cyber-icon-tile{transform:none}}
 
 /* Keep the shared scroll action usable without an arrow on the Cyber page. */
-body:has(.cyber-page) button:is([aria-label="Înapoi sus"],[aria-label="Наверх"],[aria-label="Back to top"]){color:#334155;background:#fff;border-color:#dce4eb;box-shadow:0 3px 10px #14141414;font-size:11px;font-weight:600}
-body:has(.cyber-page) button:is([aria-label="Înapoi sus"],[aria-label="Наверх"],[aria-label="Back to top"]) svg{display:none}
-body:has(.cyber-page) button[aria-label="Înapoi sus"]::after{content:"Sus"}
-body:has(.cyber-page) button[aria-label="Наверх"]::after{content:"Наверх"}
-body:has(.cyber-page) button[aria-label="Back to top"]::after{content:"Top"}

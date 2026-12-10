@@ -367,3 +367,128 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
   },
 };
+
+// 10.12.2026: conținut GEO/AEO suplimentar, pe structura pieței internaționale cyber (acoperire de bază, extinderi,
+// limite de asigurabilitate, roluri, întrebări de calificare). Legea nr. 48/2023 verificată pe legis.md (în vigoare din 01.01.2025).
+export type CyberQa = { q: string; a: string };
+export type CyberExtra = {
+  bandText: string; bandAlt: string;
+  extTitle: string; extensions: string[];
+  insTitle: string; insLead: string; insCols: { title: string; tone: 'yes' | 'limited' | 'no'; items: string[] }[]; insRule: string;
+  rolesTitle: string; rolesLead: string; roles: { role: string; title: string; items: string[]; alt: string }[];
+  qTitle: string; qLead: string; questions: string[];
+  faqTitle: string; faqLead: string; faq: CyberQa[];
+};
+export const roleImages = ['rack-server', 'juridic-contract', 'financiar-grafice'].map(img);
+export const bandImage = img('cod-binar');
+
+export const cyberExtra: Record<Language, CyberExtra> = {
+  ro: {
+    bandText: 'Un atac nu vine cu preaviz. Vine vineri seara, cu serverul de facturare blocat și clienții la telefon luni dimineață.',
+    bandAlt: 'Cod binar verde care curge pe un ecran întunecat',
+    extTitle: 'Extinderi care pot fi negociate',
+    extensions: ['Gestionarea crizei', 'Frauda pe liniile de telecomunicații', 'Costuri de îmbunătățire a sistemelor', 'Cryptojacking, adică folosirea ascunsă a serverelor', 'Recompensă pentru informații', 'Inginerie socială și fraudă cibernetică', 'Înlocuirea echipamentelor blocate (bricking)', 'Prejudiciul de imagine'],
+    insTitle: 'Ce se poate asigura azi și ce nu',
+    insLead: 'Piața de asigurări cyber s-a maturizat, dar are limite clare. Ce intră până la urmă în poliță depinde de textul contractului, de sublimite și de măsurile IT ale companiei.',
+    insCols: [
+      { title: 'De regulă asigurabil', tone: 'yes', items: ['Ransomware și șantaj cibernetic', 'Întreruperea activității, inclusiv căderea unui furnizor cloud sau IT', 'Scurgerea de date și răspunderea pentru confidențialitate', 'Investigațiile autorităților; amenzile doar unde legea permite', 'Frauda prin inginerie socială sau deepfake, de obicei cu sublimită', 'Atacurile făcute cu ajutorul inteligenței artificiale, tratate ca orice atac'] },
+      { title: 'Limitat sau în schimbare', tone: 'limited', items: ['Erorile propriilor sisteme de inteligență artificială', 'Litigiile legate de urmărirea vizitatorilor pe site (pixeli de tracking)', 'Evenimentele de amploare și atacurile susținute de state', 'Îmbunătățirea sistemelor peste sublimita convenită', 'Daunele materiale și vătămările corporale'] },
+      { title: 'De regulă neasigurabil', tone: 'no', items: ['Căderea infrastructurii generale: energie, internet', 'Pierderea profiturilor viitoare sau a valorii proprietății intelectuale', 'Amenzile pe care legea nu permite să fie asigurate', 'Lipsa măsurilor minime: MFA, EDR, copii de rezervă offline'] },
+    ],
+    insRule: 'Regula simplă: asigurabilitatea depinde de textul poliței, de sublimite și de controalele IT ale clientului.',
+    rolesTitle: 'Cum ajută polița fiecare decident',
+    rolesLead: 'Un incident cyber lovește trei birouri deodată. Fiecare are nevoie de altceva din poliță.',
+    roles: [
+      { role: 'Director IT', title: 'Răspuns imediat la incident', items: ['Echipă de intervenție: criminaliști IT, avocați, comunicare', 'Gestionarea comunicării de criză', 'Restaurare rapidă, cu oprire cât mai scurtă'], alt: 'Rack de echipamente de rețea într-o cameră de servere întunecată' },
+      { role: 'Juridic și conformitate', title: 'Protecție față de terți', items: ['Pretențiile clienților și ale partenerilor', 'Apărarea juridică', 'Investigațiile autorităților și, unde legea permite, amenzile'], alt: 'Persoană care semnează documente contractuale la un birou' },
+      { role: 'Director financiar și administrator', title: 'Acoperirea pierderilor financiare', items: ['Profitul pierdut din întrerupere și cheltuielile fixe', 'Costurile de restaurare a datelor și sistemelor', 'Plata răscumpărării, doar unde este legală și aprobată'], alt: 'Laptop întredeschis, luminat într-un birou întunecat' },
+    ],
+    qTitle: 'Cinci întrebări pentru firma ta',
+    qLead: 'Dacă răspunsul la una dintre ele te pune pe gânduri, merită o analiză cyber.',
+    questions: ['Cât timp poți lucra fără sistemele IT?', 'Pe cine suni primul după un atac ransomware?', 'Îți cer clienții, băncile sau licitațiile o asigurare cyber?', 'Ți se aplică Legea nr. 48/2023 privind securitatea cibernetică?', 'Polița ta de bunuri sau de răspundere exclude riscul cyber?'],
+    faqTitle: 'Întrebări frecvente despre asigurarea cyber',
+    faqLead: 'Răspunsuri scurte despre ce acoperă o poliță cyber în Moldova, ce cer asigurătorii și ce rămâne în afara contractului.',
+    faq: [
+      { q: 'Ce acoperă asigurarea cyber pentru companii în Moldova?', a: 'Polița cyber poate plăti costurile de după un atac informatic: investigația IT, restaurarea datelor, pierderea din oprirea activității și pretențiile clienților pentru date expuse. Ce intră concret în contract stabilesc secțiunile alese și limitele negociate cu asigurătorul.' },
+      { q: 'Asigurarea cyber plătește răscumpărarea în caz de ransomware?', a: 'Unele polițe pot rambursa suma cerută de atacatori, dar numai unde legea permite și doar cu acordul prealabil al asigurătorului. De cele mai multe ori, valoarea reală vine din restaurarea sistemelor, din negociatori și din specialiștii care opresc atacul.' },
+      { q: 'Sunt acoperite amenzile pentru încălcarea protecției datelor?', a: 'Amenzile pot intra în poliță doar acolo unde legea permite asigurarea lor, iar multe nu sunt asigurabile. Apărarea juridică în fața autorității și costurile de notificare a persoanelor afectate sunt incluse mai des.' },
+      { q: 'Ce măsuri IT cer asigurătorii înainte de o ofertă cyber?', a: 'Aproape toți întreabă de autentificarea cu mai mulți factori (MFA), de copiile de rezervă ținute separat de rețea și de protecția dispozitivelor (EDR). Lipsa lor poate duce la refuz, la o franșiză mai mare sau la limite reduse.' },
+      { q: 'Este acoperită frauda prin e-mail sau plata către un cont fals?', a: 'Frauda prin inginerie socială, inclusiv mesajele sau apelurile cu voce falsificată, se acoperă de regulă printr-o extindere separată, cu limită mai mică. Fără această clauză, un transfer făcut de un angajat păcălit poate rămâne neacoperit.' },
+      { q: 'Are sens asigurarea cyber pentru o firmă mică?', a: 'Contează cât depinzi de sisteme și de date, nu numărul de angajați: o firmă de 10 oameni care nu poate factura o săptămână pierde bani reali. Analiza pornește de la ce s-ar opri primul și cât timp poți lucra fără IT.' },
+      { q: 'Ce cere Legea nr. 48/2023 privind securitatea cibernetică?', a: 'Legea, în vigoare din 1 ianuarie 2025, cere furnizorilor de servicii identificați de Agenția pentru Securitate Cibernetică măsuri minime de securitate și raportarea incidentelor. Polița cyber nu înlocuiește aceste obligații, dar poate acoperi costurile unui incident care apare totuși.' },
+      { q: 'Cât durează până primesc oferta și polița cyber?', a: 'Durata depinde de chestionarul completat, de mărimea companiei și de decizia asigurătorului, așa că nu promitem un termen fix. Data de la care începe protecția se verifică separat, în contract.' },
+    ],
+  },
+  ru: {
+    bandText: 'Атака не предупреждает заранее. Она приходит в пятницу вечером, а в понедельник сервер счетов заблокирован и клиенты звонят.',
+    bandAlt: 'Зеленый двоичный код на темном экране',
+    extTitle: 'Расширения, которые можно согласовать',
+    extensions: ['Управление кризисом', 'Мошенничество на линиях связи', 'Расходы на улучшение систем', 'Криптоджекинг, скрытое использование серверов', 'Вознаграждение за информацию', 'Социальная инженерия и кибермошенничество', 'Замена заблокированного оборудования (bricking)', 'Репутационный ущерб'],
+    insTitle: 'Что можно застраховать сегодня, а что нет',
+    insLead: 'Рынок киберстрахования стал зрелым, но у него есть четкие границы. Что попадет в полис, зависит от текста договора, сублимитов и IT мер компании.',
+    insCols: [
+      { title: 'Обычно страхуется', tone: 'yes', items: ['Ransomware и кибершантаж', 'Перерыв в деятельности, включая сбой облачного или IT поставщика', 'Утечка данных и ответственность за конфиденциальность', 'Проверки регуляторов; штрафы только там, где это разрешает закон', 'Мошенничество через социальную инженерию или deepfake, обычно с сублимитом', 'Атаки с использованием искусственного интеллекта, как любые другие атаки'] },
+      { title: 'Ограниченно или меняется', tone: 'limited', items: ['Ошибки собственных систем искусственного интеллекта', 'Иски из за отслеживания посетителей сайта (пиксели)', 'Масштабные события и атаки при поддержке государств', 'Улучшение систем сверх согласованного сублимита', 'Материальный ущерб и телесные повреждения'] },
+      { title: 'Обычно не страхуется', tone: 'no', items: ['Сбой общей инфраструктуры: энергия, интернет', 'Потеря будущей прибыли или стоимости интеллектуальной собственности', 'Штрафы, которые закон не позволяет страховать', 'Отсутствие минимальных мер: MFA, EDR, резервные копии офлайн'] },
+    ],
+    insRule: 'Простое правило: страхуемость зависит от текста полиса, сублимитов и IT контроля клиента.',
+    rolesTitle: 'Как полис помогает каждому руководителю',
+    rolesLead: 'Киберинцидент бьет сразу по трем отделам. Каждому из них нужно от полиса свое.',
+    roles: [
+      { role: 'IT директор', title: 'Немедленное реагирование', items: ['Команда реагирования: IT криминалисты, юристы, коммуникации', 'Кризисные коммуникации', 'Быстрое восстановление и минимальный простой'], alt: 'Стойка сетевого оборудования в темной серверной' },
+      { role: 'Юристы и комплаенс', title: 'Защита от претензий третьих лиц', items: ['Претензии клиентов и партнеров', 'Юридическая защита', 'Проверки регуляторов и, где позволяет закон, штрафы'], alt: 'Человек подписывает договорные документы за столом' },
+      { role: 'Финансовый директор и руководитель', title: 'Покрытие финансовых потерь', items: ['Упущенная прибыль от простоя и постоянные расходы', 'Расходы на восстановление данных и систем', 'Выплата выкупа, только если она законна и согласована'], alt: 'Приоткрытый ноутбук со светящимся экраном в темном офисе' },
+    ],
+    qTitle: 'Пять вопросов для вашей компании',
+    qLead: 'Если хотя бы один ответ заставляет задуматься, стоит провести киберанализ.',
+    questions: ['Сколько вы сможете работать без IT систем?', 'Кому вы позвоните первым после атаки ransomware?', 'Требуют ли клиенты, банки или тендеры киберстрахование?', 'Распространяется ли на вас Закон № 48/2023 о кибербезопасности?', 'Исключает ли ваш полис имущества или ответственности киберриск?'],
+    faqTitle: 'Частые вопросы о киберстраховании',
+    faqLead: 'Короткие ответы о том, что покрывает киберполис в Молдове, что требуют страховщики и что остается за рамками договора.',
+    faq: [
+      { q: 'Что покрывает киберстрахование для компаний в Молдове?', a: 'Киберполис может оплатить расходы после атаки: IT расследование, восстановление данных, потери от остановки работы и претензии клиентов за раскрытые данные. Что именно войдет в договор, определяют выбранные разделы и лимиты, согласованные со страховщиком.' },
+      { q: 'Оплачивает ли киберстрахование выкуп при атаке ransomware?', a: 'Некоторые полисы могут возместить сумму, которую требуют злоумышленники, но только там, где это разрешает закон, и с предварительного согласия страховщика. Чаще главную пользу дают восстановление систем, переговорщики и специалисты, которые останавливают атаку.' },
+      { q: 'Покрываются ли штрафы за нарушение защиты данных?', a: 'Штрафы могут входить в полис только там, где закон разрешает их страховать, а многие штрафы не страхуются. Юридическая защита перед регулятором и расходы на уведомление пострадавших включаются чаще.' },
+      { q: 'Какие IT меры требуют страховщики перед кибер предложением?', a: 'Почти все спрашивают о многофакторной аутентификации (MFA), резервных копиях отдельно от сети и защите устройств (EDR). Без них возможен отказ, более высокая франшиза или сниженные лимиты.' },
+      { q: 'Покрывается ли мошенничество по e-mail или платеж на поддельный счет?', a: 'Мошенничество через социальную инженерию, включая сообщения и звонки с поддельным голосом, обычно покрывается отдельным расширением с меньшим лимитом. Без этой оговорки перевод, сделанный обманутым сотрудником, может остаться без покрытия.' },
+      { q: 'Нужно ли киберстрахование небольшой компании?', a: 'Важна зависимость от систем и данных, а не число сотрудников: фирма из 10 человек, которая неделю не может выставлять счета, теряет реальные деньги. Анализ начинается с того, что остановится первым и сколько вы продержитесь без IT.' },
+      { q: 'Что требует Закон № 48/2023 о кибербезопасности?', a: 'Закон действует с 1 января 2025 года и обязывает поставщиков услуг, определенных Агентством по кибербезопасности, применять минимальные меры защиты и сообщать об инцидентах. Киберполис не заменяет эти обязанности, но может покрыть расходы инцидента, который все же произошел.' },
+      { q: 'Сколько времени занимает получение предложения и полиса?', a: 'Срок зависит от заполненной анкеты, размера компании и решения страховщика, поэтому мы не обещаем фиксированный срок. Дату начала защиты нужно проверить отдельно в договоре.' },
+    ],
+  },
+  en: {
+    bandText: 'An attack gives no notice. It lands on Friday night, and by Monday morning the invoicing server is locked and clients are calling.',
+    bandAlt: 'Green binary code running down a dark screen',
+    extTitle: 'Extensions that can be negotiated',
+    extensions: ['Crisis response', 'Telecommunications fraud', 'Betterment costs', 'Cryptojacking, the hidden use of your servers', 'Reward for information', 'Social engineering and cyber crime', 'Hardware replacement (bricking)', 'Reputational harm'],
+    insTitle: 'What can be insured today and what cannot',
+    insLead: 'The cyber insurance market has matured, but it has clear limits. What ends up in the policy depends on the wording, the sublimits and the company’s IT controls.',
+    insCols: [
+      { title: 'Usually insurable', tone: 'yes', items: ['Ransomware and cyber extortion', 'Business interruption, including a cloud or IT supplier outage', 'Data breach response and privacy liability', 'Regulatory investigations; fines only where the law allows', 'Social engineering or deepfake payment fraud, usually sublimited', 'AI enabled attacks, treated like any other attack'] },
+      { title: 'Restricted or emerging', tone: 'limited', items: ['Errors of your own AI systems', 'Pixel tracking and privacy litigation', 'Widespread events and state backed attacks', 'Betterment beyond the agreed sublimit', 'Property damage and bodily injury'] },
+      { title: 'Usually not insurable', tone: 'no', items: ['Infrastructure failure: power, internet backbone', 'Loss of future profits or intellectual property value', 'Fines the law does not allow to be insured', 'Missing minimum controls: MFA, EDR, offline backups'] },
+    ],
+    insRule: 'Rule of thumb: insurability depends on the policy wording, the sublimits and the client’s IT controls.',
+    rolesTitle: 'How the policy helps each decision maker',
+    rolesLead: 'A cyber incident hits three offices at once. Each one needs something different from the policy.',
+    roles: [
+      { role: 'IT director', title: 'Immediate incident response', items: ['Response team: IT forensics, lawyers, PR', 'Crisis communication management', 'Fast recovery with minimal downtime'], alt: 'Network equipment rack in a dark server room' },
+      { role: 'Legal and compliance', title: 'Protection against third parties', items: ['Customer and partner claims', 'Legal defence', 'Regulatory investigations and, where the law allows, fines'], alt: 'Person signing contract documents at a desk' },
+      { role: 'CFO and managing director', title: 'Cover for financial losses', items: ['Lost profit and fixed costs during the outage', 'Data and system restoration costs', 'Ransom payment, only where legal and approved'], alt: 'Half-open laptop glowing in a dark office' },
+    ],
+    qTitle: 'Five questions for your company',
+    qLead: 'If any answer makes you pause, a cyber review is worth doing.',
+    questions: ['How long could you run without your IT systems?', 'Who would you call first after a ransomware attack?', 'Do your clients, banks or tenders ask for cyber cover?', 'Does Law no. 48/2023 on cybersecurity apply to you?', 'Does your property or liability policy exclude cyber?'],
+    faqTitle: 'Cyber insurance FAQ',
+    faqLead: 'Short answers on what a cyber policy covers in Moldova, what insurers ask for and what stays outside the contract.',
+    faq: [
+      { q: 'What does cyber insurance cover for companies in Moldova?', a: 'A cyber policy can pay the costs that follow an attack: IT forensics, data restoration, lost income from downtime and client claims over exposed data. What the contract actually includes depends on the sections chosen and the limits agreed with the insurer.' },
+      { q: 'Does cyber insurance pay the ransom after a ransomware attack?', a: 'Some policies can reimburse the amount the attackers demand, but only where the law allows it and with the insurer’s prior consent. Most of the real value comes from system recovery, negotiators and the specialists who stop the attack.' },
+      { q: 'Are data protection fines covered?', a: 'Fines can be covered only where the law allows them to be insured, and many cannot be. Legal defence before the regulator and the cost of notifying affected people are included more often.' },
+      { q: 'Which IT controls do insurers ask for before a cyber quote?', a: 'Almost every insurer asks about multi factor authentication (MFA), backups kept apart from the network and endpoint protection (EDR). Without them you may face a refusal, a higher deductible or lower limits.' },
+      { q: 'Is email fraud or a payment to a fake account covered?', a: 'Social engineering fraud, including messages or calls with a faked voice, is usually covered through a separate extension with a lower limit. Without that clause, a transfer made by a deceived employee may stay uncovered.' },
+      { q: 'Does cyber insurance make sense for a small business?', a: 'What matters is how much you depend on systems and data, not your headcount: a 10 person firm that cannot invoice for a week loses real money. The review starts with what would stop first and how long you could work without IT.' },
+      { q: 'What does Law no. 48/2023 on cybersecurity require?', a: 'The law, in force since 1 January 2025, requires service providers identified by the Cybersecurity Agency to apply minimum security measures and report incidents. A cyber policy does not replace these duties, but it can cover the cost of an incident that still happens.' },
+      { q: 'How long does it take to get a cyber quote and policy?', a: 'It depends on the completed questionnaire, the size of the company and the insurer’s decision, so we do not promise a fixed timeline. The date cover starts is checked separately in the contract.' },
+    ],
+  },
+};

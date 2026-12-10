@@ -30,6 +30,7 @@ import { translations, productTranslations, faqTranslations, Language } from './
 import { localBusinessSchema, faqSchema, howToSchema } from './utils/schema';
 import { SiteMetadata } from './components/SiteMetadata';
 import { SchemaMarkup } from './components/SchemaMarkup';
+import { BackToTop } from './components/BackToTop';
 import { localizedPath, splitLocale } from './utils/localizedRoutes';
 import { BusinessPage } from './pages/BusinessPage';
 import { BusinessProductPage } from './pages/BusinessProductPage';
@@ -202,7 +203,7 @@ const Navbar = ({ lang, setLang, scrolled, onOpenCalculator }: { lang: Language,
   const location = useLocation();
 
   const isEditorialArticle = lang === 'ro' && location.pathname.startsWith('/news/') && Object.hasOwn(articleMedia, location.pathname.slice(6));
-  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori', '/reinsurance/london-market', '/business/raspundere-produs', '/business/pachet-imm', '/business/raspundere-hoteluri-horeca'].includes(location.pathname);
+  const isPiLanding = ['/servicii/asigurare-raspundere-profesionala', '/servicii/asigurare-do-directori-administratori', '/reinsurance/london-market', '/business/raspundere-produs', '/business/pachet-imm', '/business/raspundere-hoteluri-horeca', '/servicii/asigurare-cyber-moldova'].includes(location.pathname);
   const isDarkHero = !isEditorialArticle && !['/termeni-si-conditii', '/politica-de-confidentialitate'].includes(location.pathname) && !isPiLanding;
   const desktopNav = isPiLanding ? (lang === 'ru' ? 'hidden min-[1360px]:flex' : 'hidden min-[1200px]:flex') : 'hidden lg:flex';
   const mobileNav = isPiLanding ? (lang === 'ru' ? 'min-[1360px]:hidden' : 'min-[1200px]:hidden') : 'lg:hidden';
@@ -1360,15 +1361,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
         <OfferReturnLink lang={lang} />
 
         {/* Back to Top */}
-        <motion.button
-          initial={{ opacity: 0, scale: 0 }}
-          aria-label={lang === 'ro' ? 'Înapoi sus' : lang === 'ru' ? 'Наверх' : 'Back to top'}
-          animate={{ opacity: scrolled ? 1 : 0, scale: scrolled ? 1 : 0 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-8 right-8 w-14 h-14 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-full flex items-center justify-center shadow-2xl z-50 hover:bg-white/20 transition-all duration-500 group"
-        >
-          <ChevronDown className="rotate-180 group-hover:-translate-y-1 transition-transform" size={24} />
-        </motion.button>
+        <BackToTop lang={lang} visible={scrolled} />
 
         <Footer lang={lang} />
       </Router>
