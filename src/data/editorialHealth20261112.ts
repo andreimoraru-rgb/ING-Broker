@@ -166,10 +166,6 @@ export const editorialHealth20261112: Record<string, ArticleRevision> = {
     ],
     "sources": [
       [
-        "INTACT: categoria răspunderii profesionale, fără confirmarea specialităților medicale",
-        "https://intact.md/ro/services/about/professional-civil-liability"
-      ],
-      [
         "BNM: elementele contractului de asigurare",
         "https://bnm.md/ro/content/care-sunt-elementele-unui-contract-de-asigurare-si-la-ce-sa-fim-atenti-cand-il-semnam"
       ]
