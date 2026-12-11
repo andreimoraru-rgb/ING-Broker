@@ -3,14 +3,13 @@ import { articles } from '../src/data/articles';
 
 // Editorial destination links only. Image delivery/CDNs are not citations.
 // Moldova's Ministry of Energy is a verified local primary source, not a foreign insurer/broker.
-// INTACT is a local insurer listed by CNPF using BNM data (list dated 31.03.2026,
-// checked 11.11.2026). This citation permission is not a claim of a current licence
-// or proof that ING Broker can place a particular product.
+// 11.12.2026: INTACT nu se mai citează și nu se numește în articole (regula proprietarului:
+// INTACT nu apare în oferte, comparative sau texte). intact.md a fost scos din lista permisă.
 // MDED and ANSA public pages were checked 12.11.2026 as Moldova official
 // sources on product safety and public recall notices, not product availability.
 // BNAA FAQ and Moldova Naval Agency services were checked 12.11.2026.
 // A permitted destination does not certify every statement on that site or product eligibility.
-const allowed = new Set(['ingbroker.md', 'easigurari.com', 'bnm.md', 'cnpf.md', 'legis.md', 'moldasig.md', 'moldcargo.md', 'grawe.md', 'asc.gov.md', 'caa.md', 'customs.gov.md', 'stisc.gov.md', 'energie.gov.md', 'intact.md', 'mded.gov.md', 'ansa.gov.md', 'bnaa.md', 'anrm.gov.md']);
+const allowed = new Set(['ingbroker.md', 'easigurari.com', 'bnm.md', 'cnpf.md', 'legis.md', 'moldasig.md', 'moldcargo.md', 'grawe.md', 'asc.gov.md', 'caa.md', 'customs.gov.md', 'stisc.gov.md', 'energie.gov.md', 'mded.gov.md', 'ansa.gov.md', 'bnaa.md', 'anrm.gov.md']);
 // Exact Moldova public-source destinations reviewed 15.11.2026 in the
 // informational article batch. No wildcard permission or product-eligibility claim.
 for (const host of ['cnam.md','donaris.md','rdp.moldelectrica.md','igsu.gov.md','gov.md','ipm.gov.md','amdm.gov.md']) allowed.add(host);
@@ -27,7 +26,7 @@ allowed.add('academy.iccwbo.org');
 // 06.12.2026: AIPA (agenție de stat din Moldova, plătește sprijinul la prima de asigurare agricolă) și
 // Agroexpert (presă agricolă din Moldova, sursă secundară), pentru articolul despre subvenția AIPA 2027.
 for (const host of ['aipa.gov.md','agroexpert.md']) allowed.add(host);
-for(const denied of ['marsh.com','allianztiriac.ro','energie.gov.md.evil.example','other-broker.md'])assert.equal(allowed.has(denied),false);
+for(const denied of ['intact.md','marsh.com','allianztiriac.ro','energie.gov.md.evil.example','other-broker.md'])assert.equal(allowed.has(denied),false);
 const links: {lang:string;slug:string;url:string;host:string}[] = [];
 const violations: typeof links = [];
 let count = 0;
@@ -46,3 +45,7 @@ for (const [lang, list] of Object.entries(articles)) for (const article of list)
 console.log(JSON.stringify({articles:count,byLanguage:Object.fromEntries(Object.entries(articles).map(([k,v])=>[k,v.length])),linkCount:links.length,domains:[...new Set(links.map(x=>x.host))],violations},null,2));
 assert.equal(violations.length,0,'Articles must not link to foreign-market or competitor pages');
 for(const article of articles.ro.filter(a=>a.reviewStatus==='approved')) assert.doesNotMatch(article.content,/marsh|allianztiriac|Allianz-Țiriac|Documentul românesc|Marsh România/i,article.slug);
+// 11.12.2026: niciun articol nu numește INTACT. Excepție temporară: 5 traduceri blocate de amprenta
+// din editorial-release-20261126.json; textul corectat așteaptă aprobarea proprietarului.
+const intactPendingApproval = new Set(['ru/asigurare-malpraxis-medical','ru/asigurare-eroare-omisiune','en/asigurare-malpraxis-medical','en/asigurare-software-as-a-service','en/asigurare-raspundere-civila-it']);
+for (const [lang, list] of Object.entries(articles)) for (const article of list) if (!intactPendingApproval.has(`${lang}/${article.slug}`)) assert.doesNotMatch(article.content, /\bINTACT\b|intact\.md|Intact Asigur/, `${lang}/${article.slug}`);
