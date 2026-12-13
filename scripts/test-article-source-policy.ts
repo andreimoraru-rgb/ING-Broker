@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { articles } from '../src/data/articles';
+import { readFileSync } from 'node:fs';
+import { prepareArticleData } from './prepare-article-data';
 
 // Editorial destination links only. Image delivery/CDNs are not citations.
 // Moldova's Ministry of Energy is a verified local primary source, not a foreign insurer/broker.
@@ -45,7 +47,45 @@ for (const [lang, list] of Object.entries(articles)) for (const article of list)
 console.log(JSON.stringify({articles:count,byLanguage:Object.fromEntries(Object.entries(articles).map(([k,v])=>[k,v.length])),linkCount:links.length,domains:[...new Set(links.map(x=>x.host))],violations},null,2));
 assert.equal(violations.length,0,'Articles must not link to foreign-market or competitor pages');
 for(const article of articles.ro.filter(a=>a.reviewStatus==='approved')) assert.doesNotMatch(article.content,/marsh|allianztiriac|Allianz-Țiriac|Documentul românesc|Marsh România/i,article.slug);
-// 11.12.2026: niciun articol nu numește INTACT. Excepție temporară: 5 traduceri blocate de amprenta
-// din editorial-release-20261126.json; textul corectat așteaptă aprobarea proprietarului.
-const intactPendingApproval = new Set(['ru/asigurare-malpraxis-medical','ru/asigurare-eroare-omisiune','en/asigurare-malpraxis-medical','en/asigurare-software-as-a-service','en/asigurare-raspundere-civila-it']);
-for (const [lang, list] of Object.entries(articles)) for (const article of list) if (!intactPendingApproval.has(`${lang}/${article.slug}`)) assert.doesNotMatch(article.content, /\bINTACT\b|intact\.md|Intact Asigur/, `${lang}/${article.slug}`);
+// Owner's exclusion applies to brand references, not ordinary English "intact".
+// Check actual generated publication bodies and selected translation sources,
+// not only the legacy catalogue (which has no JSON translation overrides).
+const excludedBrand = /\bINTACT\b|\bIntact\s+Asigur\w*|ИНТАКТ/;
+const excludedDomain = /(?:^|[^a-z0-9])intact\.md\b/i;
+function assertNoExcludedInsurer(content: string, key: string) {
+  assert.doesNotMatch(content, excludedBrand, key);
+  assert.doesNotMatch(content, excludedDomain, key);
+}
+assert.throws(() => assertNoExcludedInsurer('INTACT', 'fixture'));
+assert.throws(() => assertNoExcludedInsurer('https://www.Intact.md/ro/', 'fixture'));
+assert.doesNotThrow(() => assertNoExcludedInsurer('equipment remains intact', 'fixture'));
+for (const [lang, list] of Object.entries(articles)) for (const article of list) {
+  assertNoExcludedInsurer(article.content, `${lang}/${article.slug} (catalogue)`);
+}
+const released: string[] = JSON.parse(readFileSync('src/data/translation-release.json', 'utf8'));
+for (const key of released) {
+  const payload = JSON.parse(readFileSync(`src/data/article-content/${key}.json`, 'utf8'));
+  assertNoExcludedInsurer(payload.content, key + ' (translation source)');
+}
+const diagnostics: string[] = [];
+const resolved = prepareArticleData({log: message => diagnostics.push(message)});
+assert.deepEqual(JSON.parse(diagnostics[0]).heldTranslations, [], 'No approved translation may fall out of publication');
+const correctedTranslations = [
+  'ru/asigurare-malpraxis-medical', 'en/asigurare-malpraxis-medical',
+  'ru/asigurare-eroare-omisiune', 'en/asigurare-software-as-a-service',
+  'en/asigurare-raspundere-civila-it',
+];
+for (const [lang, list] of Object.entries(resolved)) for (const article of list.filter(a => a.reviewStatus === 'approved')) {
+  const key = `${lang}/${article.slug}`;
+  const body = JSON.parse(readFileSync(`src/data/article-content-published/${key}.json`, 'utf8'));
+  assertNoExcludedInsurer(body.content, key + ' (published body)');
+  if (correctedTranslations.includes(key)) {
+    const source = JSON.parse(readFileSync(`src/data/article-content/${key}.json`, 'utf8'));
+    assert.equal(body.content, source.content, key + ' corrected body must be published');
+  }
+}
+for (const key of correctedTranslations) {
+  const [lang, slug] = key.split('/');
+  assert.ok(resolved[lang].some(a => a.slug === slug && a.reviewStatus === 'approved'), key);
+}
+console.log(JSON.stringify({excludedInsurer: 'PASS', selectedTranslationSources: released.length, correctedTranslations: correctedTranslations.length, heldTranslations: []}));
