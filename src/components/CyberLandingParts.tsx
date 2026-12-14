@@ -93,8 +93,8 @@ export const RiskTabs: React.FC<{ risks: CyberItem[]; ui: CyberLandingUi; images
               key={images[active]}
               src={images[active]}
               alt={ui.riskImageAlt[active]}
-              width={1920}
-              height={1280}
+              width={1280}
+              height={853}
               loading="lazy"
               decoding="async"
               initial={reduce ? false : { opacity: 0, scale: 1.06 }}
@@ -233,7 +233,7 @@ export const BreachBand: React.FC<{ text: string; image: string; alt: string }> 
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const inset = useTransform(scrollYProgress, [0, 0.35], ['8%', '0%']);
-  const radius = useTransform(scrollYProgress, [0, 0.35], [32, 0]);
+  const radius = useTransform(scrollYProgress, [0, 0.35], [8, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [1.15, 1]);
   const { scrollYProgress: words } = useScroll({ target: ref, offset: ['start 70%', 'center 45%'] });
   // fiecare propoziție pe rândul ei; cuvintele se aprind în ordine, de la prima la ultima propoziție
@@ -243,7 +243,7 @@ export const BreachBand: React.FC<{ text: string; image: string; alt: string }> 
   return (
     <section ref={ref} className="cy-band" aria-label={text}>
       <motion.div className="cy-band__frame" style={reduce ? undefined : { marginInline: inset, borderRadius: radius }}>
-        <motion.img src={image} alt={alt} width={2000} height={1333} loading="lazy" decoding="async" style={reduce ? undefined : { scale }} />
+        <motion.img src={image} alt={alt} width={1280} height={720} loading="lazy" decoding="async" style={reduce ? undefined : { scale }} />
         <p className="cy-band__text" aria-hidden="true">
           {sentences.map((s, si) => (
             <span key={si} className="cy-sentence">

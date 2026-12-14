@@ -16,23 +16,25 @@ export type CyberCoverage = {
   heroAlt: string;
 };
 
-// 09.12.2026: fotografii reale de pe Unsplash (licență Unsplash, uz comercial gratuit), autori în comentariu.
-// hero (mâini în mănuși): Towfiqu barbhuiya; siluetă cu cod: Kevin Horvat; ransomware: Michael Geiger; phishing: Le Vu; cod: Markus Spiske;
-// operator: Jefferson Santos; rack: Tyler; cabluri: Albert Stoynov; ventilatoare: Winston Chen;
-// hacker cu mască: Clint Patterson; laptop în lumină roșie: Fili Santillán.
+// 14.12.2026: fotografii de pe Pixabay (licență de conținut Pixabay, uz comercial gratuit), autor și număr în comentariu.
+// tehnician-rack: roddiyguy 7483084; centru-date: MightyFineBros 7388620; linie-urgenta: telesolutionscallcentr 8754751; ecran-alerta: jackson_893 4282377;
+// tastare-laptop: meminsito 4208112; server-discuri: ColossusCloud 1235959; server-cabluri: dlohner 3100049; telefon-laptop: kaboompics 791029;
+// furnizor-cloud: 8118374; tehnician-laptop: iamfranklifestyle 6217525; tasta-virus: feworave 4133876; birou-design: snapwiresnaps 597178;
+// inginer-retea: StockSnap 2558705; semnare-contract: maximilianovich 5710164; grafice-laptop: Lalmch 767776.
 const img = (name: string) => `/images/cyber-landing/${name}.webp`;
 export const cyberImages = {
-  hero: img('atacator-manusi'),
-  response: img('operator-casti'),
+  hero: img('tehnician-rack'),
+  response: img('linie-urgenta'),
 };
 // O fotografie pe fiecare tip de risc, în ordinea din risks: ransomware, phishing, date, DDoS, parole, furnizor, eroare, șantaj, conținut.
-export const riskImages = ['ransomware-laptop', 'plicuri-phishing', 'hacker-masca', 'cod-binar', 'laptop-rosu', 'cabluri-retea', 'ventilatoare-server', 'rack-server', 'hero-silueta-cod'].map(img);
+export const riskImages = ['ecran-alerta', 'tastare-laptop', 'server-discuri', 'server-cabluri', 'telefon-laptop', 'furnizor-cloud', 'tehnician-laptop', 'tasta-virus', 'birou-design'].map(img);
 
 export type CyberLandingUi = {
   eyebrow: string; consoleTitle: string; consoleBadge: string; consoleStatus: string; console: [string, string][];
   alertLabel: string; alerts: string[]; riskImageAlt: string[];
   coverEyebrow: string; caseLabel: string; caseStory: string; caseResponse: string;
   callTitle: string; callStatus: string; marquee: string; callNow: string;
+  giant: [string, string]; stats: [string, string][];
 };
 // Texte de interfață pentru landing. Consola și alertele sunt exemple ilustrative, marcate ca atare pe pagină.
 export const cyberLandingUi: Record<Language, CyberLandingUi> = {
@@ -41,33 +43,36 @@ export const cyberLandingUi: Record<Language, CyberLandingUi> = {
     console: [['22:14', 'Fișiere criptate pe serverul de facturare'], ['22:16', 'Apel la linia de urgență'], ['22:40', 'Consultantul de incident preia cazul'], ['23:30', 'Rețeaua este izolată, copiile sunt verificate'], ['09:00', 'Facturarea pornește din copii curate']],
     alertLabel: 'Alertă',
     alerts: ['Server criptat · cerere de răscumpărare', 'Autentificare pe o pagină falsă', 'Export neautorizat de date ale clienților', 'Trafic anormal · site indisponibil', 'Login din altă țară cu parola unui angajat', 'Platforma cloud nu răspunde', 'Actualizare eșuată · servicii oprite', 'Amenințare cu publicarea datelor', 'Reclamație pentru drept de autor'],
-    riskImageAlt: ['Laptop cu ecran roșu și steag de pirat, semn de program malițios', 'Plicuri luminoase pe fundal întunecat', 'Persoană cu glugă și mască, la un laptop într-o cameră întunecată', 'Cod binar verde pe un ecran întunecat', 'Laptop întredeschis, luminat roșu în întuneric', 'Cabluri de rețea conectate la un switch', 'Ventilatoarele serverelor dintr-un centru de date', 'Rack de echipamente de rețea într-o cameră întunecată', 'Siluetă în fața monitoarelor cu linii de cod'],
+    riskImageAlt: ['Laptop pe un birou alb, cu ecran roșu și semn de avertizare', 'Mâini care tastează pe un laptop, într-un birou luminos', 'Servere montate în rack, într-un centru de date', 'Servere cu cabluri de rețea conectate', 'Laptop, telefon și tabletă pe o masă de lucru', 'Unități de stocare ale unui furnizor de cloud', 'Specialist IT cu laptopul în mână, la un dulap de rețea', 'Tastatură cu o tastă roșie pe care scrie virus', 'Angajat concentrat la birou, lângă un monitor'],
     coverEyebrow: 'Trei părți ale poliței', caseLabel: 'Scenariu ilustrativ', caseStory: 'Ce s-a întâmplat', caseResponse: 'Ce poate răspunde polița',
     callTitle: 'Linie de urgență', callStatus: 'Disponibilă 24/7', marquee: 'Pentru cine lucrăm', callNow: 'Sună acum',
+    giant: ['Cyber', 'Asigurat.'], stats: [['3', 'părți ale poliței'], ['24/7', 'linie de urgență'], ['9', 'tipuri de risc analizate']],
   },
   ru: {
     eyebrow: 'Киберстрахование для компаний', consoleTitle: 'Инцидент · дистрибьютор из Кишинева', consoleBadge: 'Иллюстративный пример', consoleStatus: 'В работе',
     console: [['22:14', 'Файлы на сервере счетов зашифрованы'], ['22:16', 'Звонок на экстренную линию'], ['22:40', 'Консультант по инцидентам берет дело'], ['23:30', 'Сеть изолирована, копии проверяются'], ['09:00', 'Счета снова выставляются из чистых копий']],
     alertLabel: 'Тревога',
     alerts: ['Сервер зашифрован · требование выкупа', 'Вход на поддельной странице', 'Несанкционированная выгрузка данных клиентов', 'Аномальный трафик · сайт недоступен', 'Вход из другой страны с паролем сотрудника', 'Облачная платформа не отвечает', 'Неудачное обновление · сервисы остановлены', 'Угроза публикации данных', 'Претензия по авторскому праву'],
-    riskImageAlt: ['Ноутбук с красным экраном и пиратским флагом, признак вредоносной программы', 'Светящиеся конверты на темном фоне', 'Человек в капюшоне и маске за ноутбуком в темной комнате', 'Зеленый двоичный код на темном экране', 'Приоткрытый ноутбук в красной подсветке в темноте', 'Сетевые кабели, подключенные к коммутатору', 'Вентиляторы серверов в дата-центре', 'Стойка сетевого оборудования в темной комнате', 'Силуэт перед мониторами со строками кода'],
+    riskImageAlt: ['Ноутбук на белом столе с красным экраном и знаком предупреждения', 'Руки печатают на ноутбуке в светлом офисе', 'Серверы в стойке дата-центра', 'Серверы с подключенными сетевыми кабелями', 'Ноутбук, телефон и планшет на рабочем столе', 'Накопители облачного провайдера', 'IT специалист с ноутбуком у сетевого шкафа', 'Клавиатура с красной клавишей virus', 'Сотрудник за рабочим столом у монитора'],
     coverEyebrow: 'Три части полиса', caseLabel: 'Иллюстративный сценарий', caseStory: 'Что произошло', caseResponse: 'Что может покрыть полис',
     callTitle: 'Экстренная линия', callStatus: 'Доступна 24/7', marquee: 'Для кого мы работаем', callNow: 'Позвонить',
+    giant: ['Киберриск', 'застрахован.'], stats: [['3', 'части полиса'], ['24/7', 'экстренная линия'], ['9', 'видов риска в анализе']],
   },
   en: {
     eyebrow: 'Cyber insurance for companies', consoleTitle: 'Incident · distributor in Chișinău', consoleBadge: 'Illustrative example', consoleStatus: 'In progress',
     console: [['22:14', 'Files encrypted on the invoicing server'], ['22:16', 'Call to the emergency line'], ['22:40', 'Incident consultant takes the case'], ['23:30', 'Network isolated, backups checked'], ['09:00', 'Invoicing restarts from clean backups']],
     alertLabel: 'Alert',
     alerts: ['Server encrypted · ransom demand', 'Login on a fake page', 'Unauthorised export of client data', 'Abnormal traffic · site unavailable', 'Login from abroad with an employee password', 'Cloud platform not responding', 'Failed update · services stopped', 'Threat to publish data', 'Copyright complaint'],
-    riskImageAlt: ['Laptop with a red screen and a pirate flag, a sign of malware', 'Glowing envelopes on a dark background', 'Hooded person in a mask at a laptop in a dark room', 'Green binary code on a dark screen', 'Half-open laptop lit red in the dark', 'Network cables plugged into a switch', 'Server fans in a data centre', 'Rack of network equipment in a dark room', 'Silhouette in front of monitors with lines of code'],
+    riskImageAlt: ['Laptop on a white desk with a red screen and a warning sign', 'Hands typing on a laptop in a bright office', 'Rack servers in a data centre', 'Servers with network cables connected', 'Laptop, phone and tablet on a work table', 'Storage units at a cloud provider', 'IT specialist holding a laptop at a network cabinet', 'Keyboard with a red key labelled virus', 'Employee focused at a desk next to a monitor'],
     coverEyebrow: 'Three parts of the policy', caseLabel: 'Illustrative scenario', caseStory: 'What happened', caseResponse: 'What the policy can respond to',
     callTitle: 'Emergency line', callStatus: 'Available 24/7', marquee: 'Who we work with', callNow: 'Call now',
+    giant: ['Cyber', 'Insured.'], stats: [['3', 'parts of the policy'], ['24/7', 'emergency line'], ['9', 'risk types reviewed']],
   },
 };
 
 export const cyberCoverage: Record<Language, CyberCoverage> = {
   ro: {
-    heroAlt: 'Mâini în mănuși tastează pe un laptop, într-o cameră întunecată',
+    heroAlt: 'Specialist IT verifică un rack de rețea într-un birou luminos',
     risksTitle: 'Tipuri de riscuri cibernetice',
     risksLead: 'Majoritatea incidentelor încep banal: un e-mail, o parolă reutilizată, o actualizare ratată. Iată ce întâlnesc cel mai des companiile.',
     risks: [
@@ -109,7 +114,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
     responseTitle: 'Primele ore după un incident',
     responseLead: 'Viteza contează mai mult decât orice. De aceea programele cyber internaționale includ un serviciu de prim răspuns, activat printr-un singur apel.',
-    responseAlt: 'Specialist cu căști lucrează noaptea la un incident, pe mai multe monitoare',
+    responseAlt: 'Consultante cu căști preiau apeluri într-un birou luminos',
     responseSteps: [
       { title: 'Suni la numărul de urgență', text: 'Oricând, zi și noapte. Nu trebuie să dovedești că a avut loc un atac: suspiciunea ajunge.' },
       { title: 'Consultantul preia cazul', text: 'Un consultant pentru incidente te contactează în scurt timp și stabilește pașii următori.' },
@@ -167,7 +172,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
   },
   ru: {
-    heroAlt: 'Руки в перчатках печатают на ноутбуке в темной комнате',
+    heroAlt: 'IT специалист проверяет сетевую стойку в светлом офисе',
     risksTitle: 'Виды киберрисков',
     risksLead: 'Большинство инцидентов начинается банально: письмо, повторно использованный пароль, пропущенное обновление. Вот с чем компании сталкиваются чаще всего.',
     risks: [
@@ -209,7 +214,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
     responseTitle: 'Первые часы после инцидента',
     responseLead: 'Скорость важнее всего. Поэтому международные киберпрограммы включают услугу первого реагирования, которая запускается одним звонком.',
-    responseAlt: 'Специалист в наушниках ночью работает над инцидентом за несколькими мониторами',
+    responseAlt: 'Консультанты в гарнитурах принимают звонки в светлом офисе',
     responseSteps: [
       { title: 'Звонок на экстренный номер', text: 'В любое время дня и ночи. Не нужно доказывать, что атака была: достаточно подозрения.' },
       { title: 'Консультант берет дело', text: 'Консультант по инцидентам связывается с вами в короткий срок и определяет следующие шаги.' },
@@ -267,7 +272,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
   },
   en: {
-    heroAlt: 'Gloved hands typing on a laptop in a dark room',
+    heroAlt: 'IT specialist checking a network rack in a bright office',
     risksTitle: 'Types of cyber risk',
     risksLead: 'Most incidents start with something ordinary: an email, a reused password, a missed update. These are the ones companies meet most often.',
     risks: [
@@ -309,7 +314,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
     ],
     responseTitle: 'The first hours after an incident',
     responseLead: 'Speed matters most. That is why international cyber programmes include a first response service you start with one call.',
-    responseAlt: 'Specialist with headphones working on an incident at night across several monitors',
+    responseAlt: 'Advisers with headsets taking calls in a bright office',
     responseSteps: [
       { title: 'Call the emergency number', text: 'Day or night. You do not need to prove an attack happened: suspicion is enough.' },
       { title: 'An adviser takes the case', text: 'An incident adviser contacts you shortly and sets the next steps.' },
@@ -379,13 +384,13 @@ export type CyberExtra = {
   qTitle: string; qLead: string; questions: string[];
   faqTitle: string; faqLead: string; faq: CyberQa[];
 };
-export const roleImages = ['rack-server', 'juridic-contract', 'financiar-grafice'].map(img);
-export const bandImage = img('cod-binar');
+export const roleImages = ['inginer-retea', 'semnare-contract', 'grafice-laptop'].map(img);
+export const bandImage = img('centru-date');
 
 export const cyberExtra: Record<Language, CyberExtra> = {
   ro: {
     bandText: 'Un atac nu vine cu preaviz. Vine vineri seara, cu serverul de facturare blocat și clienții la telefon luni dimineață.',
-    bandAlt: 'Cod binar verde care curge pe un ecran întunecat',
+    bandAlt: 'Coridor luminos într-un centru de date',
     extTitle: 'Extinderi care pot fi negociate',
     extensions: ['Gestionarea crizei', 'Frauda pe liniile de telecomunicații', 'Costuri de îmbunătățire a sistemelor', 'Cryptojacking, adică folosirea ascunsă a serverelor', 'Recompensă pentru informații', 'Inginerie socială și fraudă cibernetică', 'Înlocuirea echipamentelor blocate (bricking)', 'Prejudiciul de imagine'],
     insTitle: 'Ce se poate asigura azi și ce nu',
@@ -399,9 +404,9 @@ export const cyberExtra: Record<Language, CyberExtra> = {
     rolesTitle: 'Cum ajută polița fiecare decident',
     rolesLead: 'Un incident cyber lovește trei birouri deodată. Fiecare are nevoie de altceva din poliță.',
     roles: [
-      { role: 'Director IT', title: 'Răspuns imediat la incident', items: ['Echipă de intervenție: criminaliști IT, avocați, comunicare', 'Gestionarea comunicării de criză', 'Restaurare rapidă, cu oprire cât mai scurtă'], alt: 'Rack de echipamente de rețea într-o cameră de servere întunecată' },
-      { role: 'Juridic și conformitate', title: 'Protecție față de terți', items: ['Pretențiile clienților și ale partenerilor', 'Apărarea juridică', 'Investigațiile autorităților și, unde legea permite, amenzile'], alt: 'Persoană care semnează documente contractuale la un birou' },
-      { role: 'Director financiar și administrator', title: 'Acoperirea pierderilor financiare', items: ['Profitul pierdut din întrerupere și cheltuielile fixe', 'Costurile de restaurare a datelor și sistemelor', 'Plata răscumpărării, doar unde este legală și aprobată'], alt: 'Laptop întredeschis, luminat într-un birou întunecat' },
+      { role: 'Director IT', title: 'Răspuns imediat la incident', items: ['Echipă de intervenție: criminaliști IT, avocați, comunicare', 'Gestionarea comunicării de criză', 'Restaurare rapidă, cu oprire cât mai scurtă'], alt: 'Inginer conectează cabluri la un switch de rețea' },
+      { role: 'Juridic și conformitate', title: 'Protecție față de terți', items: ['Pretențiile clienților și ale partenerilor', 'Apărarea juridică', 'Investigațiile autorităților și, unde legea permite, amenzile'], alt: 'Persoană care semnează un document la birou' },
+      { role: 'Director financiar și administrator', title: 'Acoperirea pierderilor financiare', items: ['Profitul pierdut din întrerupere și cheltuielile fixe', 'Costurile de restaurare a datelor și sistemelor', 'Plata răscumpărării, doar unde este legală și aprobată'], alt: 'Laptop cu grafice financiare pe ecran' },
     ],
     qTitle: 'Cinci întrebări pentru firma ta',
     qLead: 'Dacă răspunsul la una dintre ele te pune pe gânduri, merită o analiză cyber.',
@@ -421,7 +426,7 @@ export const cyberExtra: Record<Language, CyberExtra> = {
   },
   ru: {
     bandText: 'Атака не предупреждает заранее. Она приходит в пятницу вечером, а в понедельник сервер счетов заблокирован и клиенты звонят.',
-    bandAlt: 'Зеленый двоичный код на темном экране',
+    bandAlt: 'Светлый коридор дата-центра',
     extTitle: 'Расширения, которые можно согласовать',
     extensions: ['Управление кризисом', 'Мошенничество на линиях связи', 'Расходы на улучшение систем', 'Криптоджекинг, скрытое использование серверов', 'Вознаграждение за информацию', 'Социальная инженерия и кибермошенничество', 'Замена заблокированного оборудования (bricking)', 'Репутационный ущерб'],
     insTitle: 'Что можно застраховать сегодня, а что нет',
@@ -435,9 +440,9 @@ export const cyberExtra: Record<Language, CyberExtra> = {
     rolesTitle: 'Как полис помогает каждому руководителю',
     rolesLead: 'Киберинцидент бьет сразу по трем отделам. Каждому из них нужно от полиса свое.',
     roles: [
-      { role: 'IT директор', title: 'Немедленное реагирование', items: ['Команда реагирования: IT криминалисты, юристы, коммуникации', 'Кризисные коммуникации', 'Быстрое восстановление и минимальный простой'], alt: 'Стойка сетевого оборудования в темной серверной' },
-      { role: 'Юристы и комплаенс', title: 'Защита от претензий третьих лиц', items: ['Претензии клиентов и партнеров', 'Юридическая защита', 'Проверки регуляторов и, где позволяет закон, штрафы'], alt: 'Человек подписывает договорные документы за столом' },
-      { role: 'Финансовый директор и руководитель', title: 'Покрытие финансовых потерь', items: ['Упущенная прибыль от простоя и постоянные расходы', 'Расходы на восстановление данных и систем', 'Выплата выкупа, только если она законна и согласована'], alt: 'Приоткрытый ноутбук со светящимся экраном в темном офисе' },
+      { role: 'IT директор', title: 'Немедленное реагирование', items: ['Команда реагирования: IT криминалисты, юристы, коммуникации', 'Кризисные коммуникации', 'Быстрое восстановление и минимальный простой'], alt: 'Инженер подключает кабели к сетевому коммутатору' },
+      { role: 'Юристы и комплаенс', title: 'Защита от претензий третьих лиц', items: ['Претензии клиентов и партнеров', 'Юридическая защита', 'Проверки регуляторов и, где позволяет закон, штрафы'], alt: 'Человек подписывает документ за столом' },
+      { role: 'Финансовый директор и руководитель', title: 'Покрытие финансовых потерь', items: ['Упущенная прибыль от простоя и постоянные расходы', 'Расходы на восстановление данных и систем', 'Выплата выкупа, только если она законна и согласована'], alt: 'Ноутбук с финансовыми графиками на экране' },
     ],
     qTitle: 'Пять вопросов для вашей компании',
     qLead: 'Если хотя бы один ответ заставляет задуматься, стоит провести киберанализ.',
@@ -457,7 +462,7 @@ export const cyberExtra: Record<Language, CyberExtra> = {
   },
   en: {
     bandText: 'An attack gives no notice. It lands on Friday night, and by Monday morning the invoicing server is locked and clients are calling.',
-    bandAlt: 'Green binary code running down a dark screen',
+    bandAlt: 'Bright corridor in a data centre',
     extTitle: 'Extensions that can be negotiated',
     extensions: ['Crisis response', 'Telecommunications fraud', 'Betterment costs', 'Cryptojacking, the hidden use of your servers', 'Reward for information', 'Social engineering and cyber crime', 'Hardware replacement (bricking)', 'Reputational harm'],
     insTitle: 'What can be insured today and what cannot',
@@ -471,9 +476,9 @@ export const cyberExtra: Record<Language, CyberExtra> = {
     rolesTitle: 'How the policy helps each decision maker',
     rolesLead: 'A cyber incident hits three offices at once. Each one needs something different from the policy.',
     roles: [
-      { role: 'IT director', title: 'Immediate incident response', items: ['Response team: IT forensics, lawyers, PR', 'Crisis communication management', 'Fast recovery with minimal downtime'], alt: 'Network equipment rack in a dark server room' },
-      { role: 'Legal and compliance', title: 'Protection against third parties', items: ['Customer and partner claims', 'Legal defence', 'Regulatory investigations and, where the law allows, fines'], alt: 'Person signing contract documents at a desk' },
-      { role: 'CFO and managing director', title: 'Cover for financial losses', items: ['Lost profit and fixed costs during the outage', 'Data and system restoration costs', 'Ransom payment, only where legal and approved'], alt: 'Half-open laptop glowing in a dark office' },
+      { role: 'IT director', title: 'Immediate incident response', items: ['Response team: IT forensics, lawyers, PR', 'Crisis communication management', 'Fast recovery with minimal downtime'], alt: 'Engineer connecting cables to a network switch' },
+      { role: 'Legal and compliance', title: 'Protection against third parties', items: ['Customer and partner claims', 'Legal defence', 'Regulatory investigations and, where the law allows, fines'], alt: 'Person signing a document at a desk' },
+      { role: 'CFO and managing director', title: 'Cover for financial losses', items: ['Lost profit and fixed costs during the outage', 'Data and system restoration costs', 'Ransom payment, only where legal and approved'], alt: 'Laptop showing financial charts' },
     ],
     qTitle: 'Five questions for your company',
     qLead: 'If any answer makes you pause, a cyber review is worth doing.',

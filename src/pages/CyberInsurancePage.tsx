@@ -86,23 +86,26 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       {/* Back button */}
 
 
-      {/* Hero: fotografie pe tot ecranul, text în stânga, consola de incident animată în dreapta */}
+      {/* Hero editorial: titlu mare pe fundal neutru, fotografie luminoasă și consola de incident */}
       <section className="cy-hero">
-        <div className="cy-hero__bg">
-          <img src={cyberImages.hero} alt={x.heroAlt} width={1920} height={1280} fetchPriority="high" />
-        </div>
         <div className="cy-hero__grid">
           <motion.div initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-            <span className="cy-eyebrow">{ui.eyebrow}</span>
-            <h1>{c.heroTitle}</h1>
+            <h1>
+              <span className="cy-hero__kick">{c.heroTitle}</span>{' '}
+              <span className="cy-hero__giant"><span>{ui.giant[0]}{lang !== 'ru' && <i aria-hidden="true">.</i>}</span>{' '}<span>{ui.giant[1]}</span></span>
+            </h1>
             <p className="cy-hero__sub">{c.heroSubtitle}</p>
             <p className="cy-hero__desc"><Sentences text={c.heroDesc} /></p>
             <div className="cy-hero__actions">
               <button type="button" data-cyber-quote-trigger onClick={requestQuote} className="cy-btn cy-btn--red">{c.cta}</button>
-              <a href="tel:+37369526003" className="cy-btn cy-btn--glass">+373 69 526 003</a>
+              <a href="tel:+37369526003" className="cy-btn cy-btn--line">+373 69 526 003</a>
             </div>
+            <dl className="cy-stats">
+              {ui.stats.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
           </motion.div>
-          <motion.div initial={reduceMotion ? false : { opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.9, delay: 0.2, ease }}>
+          <motion.div className="cy-hero__photo" initial={reduceMotion ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease }}>
+            <img src={cyberImages.hero} alt={x.heroAlt} width={1280} height={853} fetchPriority="high" />
             <HeroConsole ui={ui} />
           </motion.div>
         </div>
@@ -175,7 +178,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             <p><Sentences text={x.responseLead} /></p>
           </motion.div>
           <motion.div {...reveal(1)} className="cy-response__media">
-            <img src={cyberImages.response} alt={x.responseAlt} width={1920} height={1280} loading="lazy" decoding="async" />
+            <img src={cyberImages.response} alt={x.responseAlt} width={1280} height={853} loading="lazy" decoding="async" />
             <div className="cy-call">
               <span className="cy-call__dot" aria-hidden="true" />
               <div><strong>{ui.callTitle}</strong><small>{ui.callStatus}</small></div>
@@ -205,7 +208,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             {e.roles.map((r, i) => (
               <motion.article key={r.role} {...reveal(i)} className="cy-role">
                 <div className="cy-role__media">
-                  <img src={roleImages[i]} alt={r.alt} width={1600} height={1067} loading="lazy" decoding="async" />
+                  <img src={roleImages[i]} alt={r.alt} width={1280} height={853} loading="lazy" decoding="async" />
                   <span className="cy-role__tag">{r.role}</span>
                 </div>
                 <div className="cy-role__body">
