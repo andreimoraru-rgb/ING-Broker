@@ -2,21 +2,21 @@
 // vizualurile sunt interfețe mici construite în cod, plus fotografii reale.
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import type { CyberItem, CyberLandingUi, CyberQa } from '../data/cyberCoverageContent';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Consola de incident din hero: rândurile apar unul câte unul, apoi ciclul reîncepe. */
+/** Consola ilustrativă de incident din hero: rândurile se evidențiază o singură dată. */
 export const HeroConsole: React.FC<{ ui: CyberLandingUi }> = ({ ui }) => {
   const reduce = useReducedMotion();
   const total = ui.console.length;
   const [shown, setShown] = useState(reduce ? total : 1);
   useEffect(() => {
     if (reduce) { setShown(total); return; }
-    // un rând nou la 1,4 s; după ultimul rând, o pauză și reluare
-    const id = window.setInterval(() => setShown((n) => (n >= total + 2 ? 1 : n + 1)), 1400);
-    return () => window.clearInterval(id);
+    // Evidențiere graduală, fără repetare automată.
+    const timers = Array.from({ length: total - 1 }, (_, i) => window.setTimeout(() => setShown(i + 2), (i + 1) * 1100));
+    return () => timers.forEach(window.clearTimeout);
   }, [reduce, total]);
   const visible = Math.min(shown, total);
   const done = visible === total;
@@ -43,17 +43,11 @@ export const HeroConsole: React.FC<{ ui: CyberLandingUi }> = ({ ui }) => {
   );
 };
 
-/** Tab-uri cu tipurile de risc: fotografie, alertă animată și text. Se schimbă singure până la primul clic. */
+/** Tab-uri cu tipurile de risc: fotografie, alertă și text. Se schimbă doar la interacțiunea vizitatorului. */
 export const RiskTabs: React.FC<{ risks: CyberItem[]; ui: CyberLandingUi; images: string[]; label: string }> = ({ risks, ui, images, label }) => {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(!reduce);
-  useEffect(() => {
-    if (!auto || reduce) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % risks.length), 5200);
-    return () => window.clearInterval(id);
-  }, [auto, reduce, risks.length]);
-  const pick = (i: number) => { setAuto(false); setActive(i); };
+  const pick = (i: number) => setActive(i);
   const listRef = useRef<HTMLDivElement>(null);
   // pe mobil lista se derulează orizontal: aducem tab-ul activ în vedere, fără să mișcăm pagina
   useEffect(() => {
@@ -75,8 +69,9 @@ export const RiskTabs: React.FC<{ risks: CyberItem[]; ui: CyberLandingUi; images
             tabIndex={i === active ? 0 : -1}
             onClick={() => pick(i)}
             onKeyDown={(e) => {
-              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-              const next = (active + (e.key === 'ArrowRight' ? 1 : risks.length - 1)) % risks.length;
+              if (!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(e.key)) return;
+              e.preventDefault();
+              const next = e.key === 'Home' ? 0 : e.key === 'End' ? risks.length - 1 : (active + (['ArrowRight','ArrowDown'].includes(e.key) ? 1 : risks.length - 1)) % risks.length;
               pick(next);
               document.getElementById(`cy-tab-${next}`)?.focus({ preventScroll: true });
             }}
@@ -117,7 +112,7 @@ export const RiskTabs: React.FC<{ risks: CyberItem[]; ui: CyberLandingUi; images
               <span className="cy-alert__text">{ui.alerts[active]}</span>
             </motion.div>
           </AnimatePresence>
-          {auto && !reduce && <span key={`bar-${active}`} className="cy-tabs__timer" aria-hidden="true" />}
+
         </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -140,21 +135,7 @@ export const RiskTabs: React.FC<{ risks: CyberItem[]; ui: CyberLandingUi; images
 
 /** Mini-vizualuri animate pentru cele trei părți ale poliței. */
 export const MiniVisual: React.FC<{ kind: 'liability' | 'loss' | 'response' }> = ({ kind }) => {
-  if (kind === 'loss') return (
-    <div className="cy-mini cy-mini--bars" aria-hidden="true">
-      {[62, 70, 66, 74, 18, 12, 40, 68].map((h, i) => <span key={i} style={{ '--h': `${h}%`, '--d': `${i * 90}ms` } as React.CSSProperties} className={i === 4 || i === 5 ? 'is-down' : ''} />)}
-    </div>
-  );
-  if (kind === 'response') return (
-    <div className="cy-mini cy-mini--rings" aria-hidden="true">
-      <span /><span /><span /><b>24/7</b>
-    </div>
-  );
-  return (
-    <div className="cy-mini cy-mini--doc" aria-hidden="true">
-      <span /><span className="is-mark" /><span /><span className="is-short" />
-    </div>
-  );
+  return <div className={`cy-product-visual cy-product-visual--${kind}`} aria-hidden="true"><img src={`/images/cyber-premium/${kind}.webp`} alt="" width={520} height={520} loading="lazy" decoding="async" /></div>;
 };
 
 /** Bandă derulantă cu sectoarele; se oprește la hover și când utilizatorul cere mișcare redusă. */
@@ -172,10 +153,9 @@ export const Sentences: React.FC<{ text: string }> = ({ text }) => (
   <>{text.split(/(?<=[.!?])\s+(?=[A-ZĂÂÎȘȚА-ЯЁ0-9])/u).map((s, i) => <span key={i} className="cy-sentence">{s}</span>)}</>
 );
 
-/** Întrebări frecvente în același stil cu FAQ-ul de pe pagina principală: titlu fix în stânga, acordeon în dreapta. */
+/** Întrebări frecvente în carduri individuale; răspunsurile rămân în DOM. */
 export const CyFaq: React.FC<{ title: string; lead: string; items: CyberQa[] }> = ({ title, lead, items }) => {
-  const [open, setOpen] = useState<number | null>(0);
-  const reduce = useReducedMotion();
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="cy-faq" aria-labelledby="cyber-faq-title">
       <div className="cy-faq__grid">
@@ -196,24 +176,12 @@ export const CyFaq: React.FC<{ title: string; lead: string; items: CyberQa[] }> 
                   onClick={() => setOpen(open === i ? null : i)}
                 >
                   <span>{f.q}</span>
-                  <span className="cy-faq__icon" aria-hidden="true"><ChevronDown size={16} /></span>
+                  <span className="cy-faq__icon" aria-hidden="true"><Plus size={17} strokeWidth={1.65} /></span>
                 </button>
               </h3>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div
-                    id={`cyber-answer-${i}`}
-                    role="region"
-                    aria-labelledby={`cyber-question-${i}`}
-                    className="cy-faq__answer"
-                    initial={reduce ? false : { height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1, transition: { height: { duration: 0.5, ease: [0.04, 0.62, 0.23, 0.98] }, opacity: { duration: 0.3, delay: 0.1 } } }}
-                    exit={{ height: 0, opacity: 0, transition: { height: { duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }, opacity: { duration: 0.2 } } }}
-                  >
-                    <p><Sentences text={f.a} /></p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div id={`cyber-answer-${i}`} role="region" aria-labelledby={`cyber-question-${i}`} aria-hidden={open !== i} className="cy-faq__answer">
+                <div className="cy-faq__answer-inner"><p><Sentences text={f.a} /></p></div>
+              </div>
             </div>
           ))}
         </div>

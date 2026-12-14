@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
+import { Server, ShoppingCart, Code2, Stethoscope, Files, Truck, Factory, Landmark, Building2, GraduationCap, ScanLine, KeyRound, Network, Users, ClipboardList, MessagesSquare, Database, HardDrive, FileCheck2, History } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { Language } from '../translations';
 import { cyberContent, cyberSeo } from '../data/cyberPageContent';
-import { cyberCoverage, cyberImages, riskImages, cyberLandingUi, cyberExtra, roleImages, bandImage } from '../data/cyberCoverageContent';
-import { HeroConsole, RiskTabs, MiniVisual, SectorMarquee, Sentences, CyFaq, BreachBand, useSpotlight } from '../components/CyberLandingParts';
+import { cyberCoverage, riskImages, cyberLandingUi, cyberExtra, roleImages, bandImage } from '../data/cyberCoverageContent';
+import { HeroConsole, RiskTabs, MiniVisual, Sentences, CyFaq, BreachBand } from '../components/CyberLandingParts';
 import { SchemaMarkup } from '../components/SchemaMarkup';
 import { faqSchema } from '../utils/schema';
 import { localizedPath } from '../utils/localizedRoutes';
@@ -21,6 +22,29 @@ const londonBand: Record<Language, { title: string; text: string; cta: string }>
 const ease = [0.22, 1, 0.36, 1] as const;
 // ordinea urmează x.coverGroups: răspundere față de terți, pierderi proprii, gestionarea incidentului
 const coverVisuals = ['liability', 'loss', 'response'] as const;
+const sectorIcons = [ShoppingCart, Code2, Stethoscope, Files, Truck, Factory, Landmark, Building2];
+const serviceIcons = [GraduationCap, ScanLine, KeyRound, Network, Users, ClipboardList, MessagesSquare];
+const assessIcons = [Database, HardDrive, FileCheck2, History];
+const caseImages = ['caz-ransomware-depozit','caz-phishing-contabila','caz-ddos-magazin','caz-cloud-logistica','caz-laptop-furat','caz-actualizare-it'];
+const navCopy = {
+  ro: ['Riscuri cyber','Acoperiri','Scenarii','Costul poliței','Întrebări frecvente'],
+  ru: ['Киберриски','Покрытие','Примеры','Стоимость полиса','Частые вопросы'],
+  en: ['Cyber risks','Coverage','Scenarios','Policy cost','Frequently asked questions'],
+};
+const newHeroAlt = {
+  ro: 'Echipă de specialiști IT analizează un incident cibernetic într-un centru de operațiuni',
+  ru: 'Команда IT-специалистов анализирует киберинцидент в операционном центре',
+  en: 'IT specialists review a cyber incident in an operations centre',
+};
+const newResponseAlt = {
+  ro: 'Specialiști discută răspunsul la o alertă cibernetică într-un birou',
+  ru: 'Специалисты обсуждают реагирование на киберинцидент в офисе',
+  en: 'Specialists discussing the response to a cyber incident in an office',
+};
+const sectionIds = ['cyber-risks-title','cyber-cover-title','cyber-cases-title','cyber-pricing-title','cyber-faq-title'];
+function IconTile({Glyph}: {Glyph: typeof Server}) {
+  return <span className="cy-material-icon" aria-hidden="true"><Glyph size={25} strokeWidth={1.65}/></span>;
+}
 
 interface CyberInsurancePageProps {
   lang: Language;
@@ -46,14 +70,13 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
   const reduceMotion = useReducedMotion();
   // Apariție la derulare, o singură dată; fără deplasare când utilizatorul cere mișcare redusă.
   const reveal = (step: number) => reduceMotion ? {} : {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { duration: 0.6, delay: step * 0.08, ease },
+    initial: { y: 12 },
+    whileInView: { y: 0 },
+    viewport: { once: true, margin: '-25px' },
+    transition: { duration: 0.42, delay: Math.min(step, 3) * 0.045, ease },
   };
   const ui = cyberLandingUi[lang];
   const e = cyberExtra[lang];
-  useSpotlight();
   const stepsRef = useRef<HTMLDivElement>(null);
   // linia pașilor se umple pe măsură ce secțiunea trece prin ecran
   const { scrollYProgress: stepsProgress } = useScroll({ target: stepsRef, offset: ['start 85%', 'end 60%'] });
@@ -86,31 +109,27 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       {/* Back button */}
 
 
-      {/* Hero editorial: titlu mare pe fundal neutru, fotografie luminoasă și consola de incident */}
+      {/* Hero: photographic editorial stage; text remains independent of imagery. */}
       <section className="cy-hero">
         <div className="cy-hero__grid">
-          <motion.div initial={reduceMotion ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-            <h1>
-              <span className="cy-hero__kick">{c.heroTitle}</span>{' '}
-              <span className="cy-hero__giant"><span>{ui.giant[0]}{lang !== 'ru' && <i aria-hidden="true">.</i>}</span>{' '}<span>{ui.giant[1]}</span></span>
-            </h1>
+          <motion.div className="cy-hero__copy" initial={reduceMotion ? false : { y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.55, ease }}>
+            <h1>{c.heroTitle}</h1>
             <p className="cy-hero__sub">{c.heroSubtitle}</p>
-            <p className="cy-hero__desc"><Sentences text={c.heroDesc} /></p>
+            <p className="cy-hero__desc">{c.heroDesc}</p>
             <div className="cy-hero__actions">
               <button type="button" data-cyber-quote-trigger onClick={requestQuote} className="cy-btn cy-btn--red">{c.cta}</button>
               <a href="tel:+37369526003" className="cy-btn cy-btn--line">+373 69 526 003</a>
             </div>
-            <dl className="cy-stats">
-              {ui.stats.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-            </dl>
           </motion.div>
-          <motion.div className="cy-hero__photo" initial={reduceMotion ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease }}>
-            <img src={cyberImages.hero} alt={x.heroAlt} width={1280} height={853} fetchPriority="high" />
+          <div className="cy-hero__photo">
+            <img src="/images/cyber-20261208/cyber-hero-echipa-it.webp" alt={newHeroAlt[lang]} width={1536} height={864} fetchPriority="high" />
             <HeroConsole ui={ui} />
-          </motion.div>
+          </div>
         </div>
       </section>
-      <SectorMarquee items={x.who.map((w) => w.title)} label={ui.marquee} />
+      <nav className="cy-jump" aria-label={c.heroTitle}>
+        <div className="cy-wrap">{navCopy[lang].map((label, i) => <a key={label} href={'#' + sectionIds[i]}>{label}</a>)}</div>
+      </nav>
 
       {/* Tipuri de riscuri: tab-uri cu fotografie și alertă animată */}
       <section className="cy-section cy-dark" aria-labelledby="cyber-risks-title">
@@ -127,7 +146,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       <section className="cy-section cy-soft" aria-labelledby="cyber-cover-title">
         <div className="cy-wrap">
           <motion.div {...reveal(0)} className="cy-head">
-            <span className="cy-eyebrow">{ui.coverEyebrow}</span>
+            
             <h2 id="cyber-cover-title">{x.coverTitle}</h2>
             <p><Sentences text={x.coverLead} /></p>
           </motion.div>
@@ -178,7 +197,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
             <p><Sentences text={x.responseLead} /></p>
           </motion.div>
           <motion.div {...reveal(1)} className="cy-response__media">
-            <img src={cyberImages.response} alt={x.responseAlt} width={1280} height={853} loading="lazy" decoding="async" />
+            <img src="/images/cyber-20261208/cyber-prim-raspuns.webp" alt={newResponseAlt[lang]} width={1280} height={960} loading="lazy" decoding="async" />
             <div className="cy-call">
               <span className="cy-call__dot" aria-hidden="true" />
               <div><strong>{ui.callTitle}</strong><small>{ui.callStatus}</small></div>
@@ -233,12 +252,13 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
           <div className="cy-cases">
             {x.cases.map((k, i) => (
               <motion.article key={k.title} {...reveal(i % 3)} className="cy-case cy-spot">
-                <div className="cy-case__top"><span className="cy-chip">{k.sector}</span><span className="cy-case__tag">{ui.caseLabel}</span></div>
+                <div className="cy-case__media"><img src={`/images/cyber-20261208/${caseImages[i]}.webp`} alt="" width={1280} height={720} loading="lazy" decoding="async" /></div>
+                <div className="cy-case__body"><div className="cy-case__top"><span className="cy-chip">{k.sector}</span><span className="cy-case__tag">{ui.caseLabel}</span></div>
                 <h3>{k.title}</h3>
                 <dl>
                   <div><dt>{ui.caseStory}</dt><dd>{k.story}</dd></div>
                   <div><dt>{ui.caseResponse}</dt><dd className="is-answer">{k.response}</dd></div>
-                </dl>
+                </dl></div>
               </motion.article>
             ))}
           </div>
@@ -273,6 +293,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
           <div className="cy-who">
             {x.who.map((w, i) => (
               <motion.div key={w.title} {...reveal(i % 4)} className="cy-who__item">
+                <IconTile Glyph={sectorIcons[i % sectorIcons.length]} />
                 <h3>{w.title}</h3>
                 <p>{w.text}</p>
                 {i === 1 && <a href={localizedPath('/servicii/asigurare-raspundere-profesionala', lang)}>{x.whoLink}</a>}
@@ -300,7 +321,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
           <div className="cy-services">
             {x.services.map((s, i) => (
               <motion.div key={s.title} {...reveal(i % 4)} className="cy-service cy-spot">
-                <span className="cy-service__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <IconTile Glyph={serviceIcons[i % serviceIcons.length]} />
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </motion.div>
@@ -319,7 +340,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
           <div className="cy-who">
             {c.assessItems.map((item, i) => (
               <motion.div key={item.title} {...reveal(i)} className="cy-who__item">
-                <span className="cy-excl__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <IconTile Glyph={assessIcons[i % assessIcons.length]} />
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
               </motion.div>
@@ -381,3 +402,4 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
     </main>
   );
 };
+
