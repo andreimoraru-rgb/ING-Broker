@@ -25,7 +25,7 @@ export const HeroConsole: React.FC<{ ui: CyberLandingUi }> = ({ ui }) => {
       <div className="cy-console__bar">
         <span className="cy-console__dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="cy-console__title">{ui.consoleTitle}</span>
-        <span className={`cy-console__status ${done ? 'is-done' : ''}`}>{ui.consoleStatus}</span>
+        <span className={`cy-console__status ${done ? 'is-done' : ''}`}>{done ? ui.consoleBadge : ui.consoleStatus}</span>
       </div>
       <ol className="cy-console__log" aria-hidden="true">
         {ui.console.map(([time, text], i) => (
@@ -191,7 +191,7 @@ export const CyFaq: React.FC<{ title: string; lead: string; items: CyberQa[] }> 
 };
 
 const Word: React.FC<{ word: string; progress: MotionValue<number>; range: [number, number] }> = ({ word, progress, range }) => {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  const opacity = useTransform(progress, range, [0.78, 1]);
   return <motion.span style={{ opacity }}>{word} </motion.span>;
 };
 

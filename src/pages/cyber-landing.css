@@ -611,3 +611,12 @@
 .cyber-page .cy-card:hover .cy-product-visual img{transform:scale(1.045)}
 @media(max-width:760px){.cyber-page .cy-card__visual{height:196px}}
 @media(prefers-reduced-motion:reduce){.cyber-page .cy-card:hover .cy-product-visual img{transform:none}}
+/* Final visual QA: constrain image box rather than letting the square source grow
+   to the card width; the entire dimensional object stays visible at every breakpoint. */
+.cyber-page .cy-product-visual{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0}
+.cyber-page .cy-product-visual img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.cyber-page .cy-response__media{aspect-ratio:2.1/1}
+.cyber-page .cy-response__media img{object-position:center 40%}
+body:has(.cyber-page) .offer-return-link{position:absolute;border-radius:3px}
+body:has(.cyber-page) button:is([aria-label="Înapoi sus"],[aria-label="Наверх"],[aria-label="Back to top"]) svg{display:none}
+@media(max-width:760px){.cyber-page .cy-response__media{aspect-ratio:16/10}}
