@@ -66,7 +66,7 @@
     {
       "id": "36",
       "key": "ru/asigurare-malpraxis-medical",
-      "payloadSha256": "08bb802ef357a36aa8d610d8a8bbb01b21daca4893279baa64c6c5098a20ec27"
+      "payloadSha256": "b1af8ea886d197c967303cace041dad0c9fb59343c8c75846e8e6bbb41554cea"
     },
     {
       "id": "39",
@@ -196,7 +196,7 @@
     {
       "id": "36",
       "key": "en/asigurare-malpraxis-medical",
-      "payloadSha256": "b96a229f91e564e42d79e90815036d83c85ee4dcbc4e56f0c0c8692d68d1a71e"
+      "payloadSha256": "61226a448b96a6a6fd01c40e45cd540c4fc68c43f020076dc73a49d5eae2b0e0"
     },
     {
       "id": "64",
@@ -231,7 +231,7 @@
     {
       "id": "76",
       "key": "en/asigurare-software-as-a-service",
-      "payloadSha256": "27b70a2ca4e7d1ec1866e6626a7fc493bcdc74620ddd25a06d482140788a8b39"
+      "payloadSha256": "a18eb0ba09736181bb189e17c46afc020e1d9b3f506be803ac4c1681d68c9166"
     },
     {
       "id": "77",
@@ -241,7 +241,7 @@
     {
       "id": "80",
       "key": "en/asigurare-raspundere-civila-it",
-      "payloadSha256": "9c1e35b5e77954ba3b9e538db66413b25f6e8aa88f63b86737a512c6faf1d017"
+      "payloadSha256": "844dbce8fcad84a666c0698bcc21d7cd925f1b6b3a8a6725ae0f3ed27e31d34d"
     },
     {
       "id": "87",

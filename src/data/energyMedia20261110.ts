@@ -6,7 +6,7 @@ export const energyMedia20261110={
       "Фотоэлектрические панели, преобразовательная станция и ветряные турбины в сельском пейзаже",
       "Photovoltaic panels, conversion station and wind turbines in an agricultural landscape"
     ],
-    "keywords": "asigurare energie regenerabilă Moldova, proiect energetic, inventar echipamente energie, riscuri centrală, întreruperea activității"
+    "keywords": "asigurare energie regenerabilă Moldova, proiect energetic, inventar echipamente energie, riscuri centrală, întreruperea activității, biomasă, biogaz, micro-hidrocentrală Moldova"
   },
   "asigurare-parcuri-eoliene": {
     "name": "parc-eolian-mentenanta-v2",
