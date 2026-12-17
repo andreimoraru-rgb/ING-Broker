@@ -45,7 +45,7 @@ export const cyberLandingUi: Record<Language, CyberLandingUi> = {
     alerts: ['Server criptat · cerere de răscumpărare', 'Autentificare pe o pagină falsă', 'Export neautorizat de date ale clienților', 'Trafic anormal · site indisponibil', 'Login din altă țară cu parola unui angajat', 'Platforma cloud nu răspunde', 'Actualizare eșuată · servicii oprite', 'Amenințare cu publicarea datelor', 'Reclamație pentru drept de autor'],
     riskImageAlt: ['Laptop pe un birou alb, cu ecran roșu și semn de avertizare', 'Mâini care tastează pe un laptop, într-un birou luminos', 'Servere montate în rack, într-un centru de date', 'Servere cu cabluri de rețea conectate', 'Laptop, telefon și tabletă pe o masă de lucru', 'Unități de stocare ale unui furnizor de cloud', 'Specialist IT cu laptopul în mână, la un dulap de rețea', 'Tastatură cu o tastă roșie pe care scrie virus', 'Angajat concentrat la birou, lângă un monitor'],
     coverEyebrow: 'Trei părți ale poliței', caseLabel: 'Scenariu ilustrativ', caseStory: 'Ce s-a întâmplat', caseResponse: 'Ce poate răspunde polița',
-    callTitle: 'Linie de urgență', callStatus: 'Disponibilă 24/7', marquee: 'Pentru cine lucrăm', callNow: 'Sună acum',
+    callTitle: 'Linie de urgență', callStatus: 'Verifică programul din poliță', marquee: 'Pentru cine lucrăm', callNow: 'Sună acum',
     giant: ['Cyber', 'Asigurat.'], stats: [['3', 'părți ale poliței'], ['24/7', 'linie de urgență'], ['9', 'tipuri de risc analizate']],
   },
   ru: {
@@ -87,7 +87,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
       { title: 'Conținut digital', text: 'Pe site sau pe paginile firmei apare conținut care încalcă dreptul de autor, o marcă ori defăimează pe cineva, iar terțul cere despăgubiri.' },
     ],
     coverTitle: 'Ce poate acoperi o poliță cyber',
-    coverLead: 'O poliță cyber completă are trei părți: răspunderea față de alții, pierderile proprii ale companiei și ajutorul de specialitate din timpul incidentului. Secțiunile se aleg la ofertare; nu toate sunt incluse automat.',
+    coverLead: 'O companie poate avea nevoie de ajutor pentru a reporni sistemele, pentru a recupera pierderile proprii sau pentru a răspunde cererilor de despăgubire ale clienților. Verifică separat fiecare acoperire.',
     coverGroups: [
       { title: 'Răspunderea față de terți', items: [
         { title: 'Securitate și confidențialitatea datelor', text: 'Pretențiile clienților, partenerilor sau angajaților după o scurgere de date ori un incident de securitate, inclusiv costurile de apărare.' },
@@ -113,7 +113,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
       ] },
     ],
     responseTitle: 'Primele ore după un incident',
-    responseLead: 'Viteza contează mai mult decât orice. De aceea programele cyber internaționale includ un serviciu de prim răspuns, activat printr-un singur apel.',
+    responseLead: 'Când nu mai poți accesa sistemele, trebuie să știi pe cine suni și ce cheltuieli necesită aprobare. Dacă polița include asistență de urgență, verifică numărul de contact și programul echipei.',
     responseAlt: 'Consultante cu căști preiau apeluri într-un birou luminos',
     responseSteps: [
       { title: 'Suni la numărul de urgență', text: 'Oricând, zi și noapte. Nu trebuie să dovedești că a avut loc un atac: suspiciunea ajunge.' },
@@ -122,7 +122,7 @@ export const cyberCoverage: Record<Language, CyberCoverage> = {
       { title: 'Comunicare și negociere', text: 'Dacă e nevoie, se alătură consultanții de PR și de negociere în caz de șantaj. La unele programe, serviciul din primele ore nu se scade din limita poliței și nu are franșiză.' },
     ],
     exclTitle: 'Ce nu acoperă de regulă',
-    exclLead: 'Lista exactă se citește în contract. Acestea sunt excluderile care apar cel mai des în wordingurile cyber.',
+    exclLead: 'Două polițe cu aceeași limită pot avea excluderi diferite. Citește clauzele care se referă la activitatea firmei tale.',
     exclusions: [
       { title: 'Incidente cunoscute', text: 'Evenimentele și circumstanțele știute înainte de începutul poliței.' },
       { title: 'Război și atacuri statale', text: 'Operațiunile cibernetice ale statelor, în limitele clauzei de război din poliță.' },
@@ -389,40 +389,94 @@ export const bandImage = img('centru-date');
 
 export const cyberExtra: Record<Language, CyberExtra> = {
   ro: {
-    bandText: 'Un atac nu vine cu preaviz. Vine vineri seara, cu serverul de facturare blocat și clienții la telefon luni dimineață.',
+    bandText: 'Cât te-ar costa o zi fără acces la comenzi, facturi și datele clienților?',
     bandAlt: 'Coridor luminos într-un centru de date',
     extTitle: 'Extinderi care pot fi negociate',
     extensions: ['Gestionarea crizei', 'Frauda pe liniile de telecomunicații', 'Costuri de îmbunătățire a sistemelor', 'Cryptojacking, adică folosirea ascunsă a serverelor', 'Recompensă pentru informații', 'Inginerie socială și fraudă cibernetică', 'Înlocuirea echipamentelor blocate (bricking)', 'Prejudiciul de imagine'],
-    insTitle: 'Ce se poate asigura azi și ce nu',
-    insLead: 'Piața de asigurări cyber s-a maturizat, dar are limite clare. Ce intră până la urmă în poliță depinde de textul contractului, de sublimite și de măsurile IT ale companiei.',
+    insTitle: 'Ce poate acoperi asigurarea cyber și ce rămâne în sarcina firmei?',
+    insLead: 'De exemplu, polița poate acoperi recuperarea fișierelor după un atac ransomware, dar nu și venitul pierdut în perioada în care nu ai putut factura. Verifică ambele clauze.',
     insCols: [
-      { title: 'De regulă asigurabil', tone: 'yes', items: ['Ransomware și șantaj cibernetic', 'Întreruperea activității, inclusiv căderea unui furnizor cloud sau IT', 'Scurgerea de date și răspunderea pentru confidențialitate', 'Investigațiile autorităților; amenzile doar unde legea permite', 'Frauda prin inginerie socială sau deepfake, de obicei cu sublimită', 'Atacurile făcute cu ajutorul inteligenței artificiale, tratate ca orice atac'] },
-      { title: 'Limitat sau în schimbare', tone: 'limited', items: ['Erorile propriilor sisteme de inteligență artificială', 'Litigiile legate de urmărirea vizitatorilor pe site (pixeli de tracking)', 'Evenimentele de amploare și atacurile susținute de state', 'Îmbunătățirea sistemelor peste sublimita convenită', 'Daunele materiale și vătămările corporale'] },
-      { title: 'De regulă neasigurabil', tone: 'no', items: ['Căderea infrastructurii generale: energie, internet', 'Pierderea profiturilor viitoare sau a valorii proprietății intelectuale', 'Amenzile pe care legea nu permite să fie asigurate', 'Lipsa măsurilor minime: MFA, EDR, copii de rezervă offline'] },
-    ],
-    insRule: 'Regula simplă: asigurabilitatea depinde de textul poliței, de sublimite și de controalele IT ale clientului.',
-    rolesTitle: 'Cum ajută polița fiecare decident',
-    rolesLead: 'Un incident cyber lovește trei birouri deodată. Fiecare are nevoie de altceva din poliță.',
+    {
+        "title": "Ce poate fi acoperit",
+        "tone": "yes",
+        "items": [
+            "Investigația IT după un atac informatic",
+            "Recuperarea fișierelor criptate de un atac ransomware",
+            "Pierderile din întreruperea activității după un incident acoperit",
+            "Notificarea clienților ale căror date au fost expuse",
+            "Apărarea în cazul unor cereri de despăgubire pentru divulgarea datelor"
+        ]
+    },
+    {
+        "title": "Ce verifici separat",
+        "tone": "limited",
+        "items": [
+            "Întreruperea serviciilor unui furnizor IT sau cloud",
+            "Transferurile de bani făcute în urma unui e-mail fals sau a unui apel cu voce imitată",
+            "Costurile negocierii cu atacatorii și condițiile aplicabile unei răscumpărări",
+            "Erorile aplicațiilor care folosesc inteligența artificială",
+            "Cheltuielile de asistență juridică în timpul unei investigații"
+        ]
+    },
+    {
+        "title": "Excluderi posibile",
+        "tone": "no",
+        "items": [
+            "Penele generale de curent sau de internet",
+            "Costul modernizării sistemelor după incident, peste cel al readucerii lor la starea inițială",
+            "Pierderea valorii unei mărci sau a unui brevet",
+            "Daunele materiale și vătămările corporale",
+            "Evenimentele care intră sub incidența clauzelor de război cibernetic"
+        ]
+    }
+],
+    insRule: 'Întreabă cât suportă firma din fiecare daună (franșiza) și dacă pentru anumite cheltuieli se aplică o limită mai mică decât limita totală a poliței (sublimita).',
+    rolesTitle: 'Cine se ocupă de incident în companie?',
+    rolesLead: 'Echipa IT restabilește accesul la sisteme. Directorul financiar calculează pierderile, iar conducerea decide cum continuă activitatea.',
     roles: [
       { role: 'Director IT', title: 'Răspuns imediat la incident', items: ['Echipă de intervenție: criminaliști IT, avocați, comunicare', 'Gestionarea comunicării de criză', 'Restaurare rapidă, cu oprire cât mai scurtă'], alt: 'Inginer conectează cabluri la un switch de rețea' },
       { role: 'Juridic și conformitate', title: 'Protecție față de terți', items: ['Pretențiile clienților și ale partenerilor', 'Apărarea juridică', 'Investigațiile autorităților și, unde legea permite, amenzile'], alt: 'Persoană care semnează un document la birou' },
       { role: 'Director financiar și administrator', title: 'Acoperirea pierderilor financiare', items: ['Profitul pierdut din întrerupere și cheltuielile fixe', 'Costurile de restaurare a datelor și sistemelor', 'Plata răscumpărării, doar unde este legală și aprobată'], alt: 'Laptop cu grafice financiare pe ecran' },
     ],
     qTitle: 'Cinci întrebări pentru firma ta',
-    qLead: 'Dacă răspunsul la una dintre ele te pune pe gânduri, merită o analiză cyber.',
-    questions: ['Cât timp poți lucra fără sistemele IT?', 'Pe cine suni primul după un atac ransomware?', 'Îți cer clienții, băncile sau licitațiile o asigurare cyber?', 'Ți se aplică Legea nr. 48/2023 privind securitatea cibernetică?', 'Polița ta de bunuri sau de răspundere exclude riscul cyber?'],
+    qLead: 'Răspunsurile te ajută să alegi ce riscuri să discuți cu brokerul.',
+    questions: ['Cât timp poți lucra fără sistemele IT?', 'Pe cine suni primul după un atac ransomware?', 'Îți cer clienții, băncile sau licitațiile o asigurare cyber?', 'Ai testat cât durează recuperarea datelor din copiile de rezervă?', 'Polița ta de bunuri sau de răspundere exclude riscul cyber?'],
     faqTitle: 'Întrebări frecvente despre asigurarea cyber',
-    faqLead: 'Răspunsuri scurte despre ce acoperă o poliță cyber în Moldova, ce cer asigurătorii și ce rămâne în afara contractului.',
+    faqLead: 'Află cum se stabilește prețul, ce documente să pregătești și ce să verifici în ofertă.',
     faq: [
-      { q: 'Ce acoperă asigurarea cyber pentru companii în Moldova?', a: 'Polița cyber poate plăti costurile de după un atac informatic: investigația IT, restaurarea datelor, pierderea din oprirea activității și pretențiile clienților pentru date expuse. Ce intră concret în contract stabilesc secțiunile alese și limitele negociate cu asigurătorul.' },
-      { q: 'Asigurarea cyber plătește răscumpărarea în caz de ransomware?', a: 'Unele polițe pot rambursa suma cerută de atacatori, dar numai unde legea permite și doar cu acordul prealabil al asigurătorului. De cele mai multe ori, valoarea reală vine din restaurarea sistemelor, din negociatori și din specialiștii care opresc atacul.' },
-      { q: 'Sunt acoperite amenzile pentru încălcarea protecției datelor?', a: 'Amenzile pot intra în poliță doar acolo unde legea permite asigurarea lor, iar multe nu sunt asigurabile. Apărarea juridică în fața autorității și costurile de notificare a persoanelor afectate sunt incluse mai des.' },
-      { q: 'Ce măsuri IT cer asigurătorii înainte de o ofertă cyber?', a: 'Aproape toți întreabă de autentificarea cu mai mulți factori (MFA), de copiile de rezervă ținute separat de rețea și de protecția dispozitivelor (EDR). Lipsa lor poate duce la refuz, la o franșiză mai mare sau la limite reduse.' },
-      { q: 'Este acoperită frauda prin e-mail sau plata către un cont fals?', a: 'Frauda prin inginerie socială, inclusiv mesajele sau apelurile cu voce falsificată, se acoperă de regulă printr-o extindere separată, cu limită mai mică. Fără această clauză, un transfer făcut de un angajat păcălit poate rămâne neacoperit.' },
-      { q: 'Are sens asigurarea cyber pentru o firmă mică?', a: 'Contează cât depinzi de sisteme și de date, nu numărul de angajați: o firmă de 10 oameni care nu poate factura o săptămână pierde bani reali. Analiza pornește de la ce s-ar opri primul și cât timp poți lucra fără IT.' },
-      { q: 'Ce cere Legea nr. 48/2023 privind securitatea cibernetică?', a: 'Legea, în vigoare din 1 ianuarie 2025, cere furnizorilor de servicii identificați de Agenția pentru Securitate Cibernetică măsuri minime de securitate și raportarea incidentelor. Polița cyber nu înlocuiește aceste obligații, dar poate acoperi costurile unui incident care apare totuși.' },
-      { q: 'Cât durează până primesc oferta și polița cyber?', a: 'Durata depinde de chestionarul completat, de mărimea companiei și de decizia asigurătorului, așa că nu promitem un termen fix. Data de la care începe protecția se verifică separat, în contract.' },
-    ],
+    {
+        "q": "Ce acoperă asigurarea cyber pentru companii în Republica Moldova?",
+        "a": "În funcție de contract, asigurătorul poate acoperi costurile investigației IT, recuperarea datelor, pierderile din întreruperea activității și răspunderea față de clienții afectați. Oferta arată ce riscuri sunt incluse și în ce limite."
+    },
+    {
+        "q": "Cât costă o asigurare cyber în Moldova?",
+        "a": "Prețul poliței, numit primă de asigurare, depinde de activitatea firmei, cifra de afaceri, tipul datelor gestionate și măsurile de securitate. Limita cerută și franșiza influențează și ele prețul. ING Broker poate solicita o ofertă pe baza acestor informații."
+    },
+    {
+        "q": "Asigurarea acoperă răscumpărarea în cazul unui atac ransomware?",
+        "a": "Nu automat. Acoperirea cheltuielilor de recuperare a datelor nu înseamnă că asigurătorul va rambursa suma cerută de atacatori. Verifică prevederile poliței, restricțiile legale și aprobările necesare înainte de a lua o decizie."
+    },
+    {
+        "q": "Ce se întâmplă dacă un angajat plătește o factură falsă?",
+        "a": "Un mesaj care pare trimis de un furnizor poate conține alte date bancare. Pentru asemenea transferuri, caută în ofertă clauza privind frauda prin inginerie socială. Verifică limita și procedura cerută pentru confirmarea contului beneficiarului."
+    },
+    {
+        "q": "Ce informații pregătesc pentru o ofertă cyber?",
+        "a": "Descrie activitatea firmei, sistemele fără de care nu poți lucra și incidentele anterioare. Asigurătorul poate cere detalii despre autentificarea în mai mulți pași (MFA), protecția dispozitivelor și testarea copiilor de rezervă. Nu trimite parole sau datele personale ale clienților."
+    },
+    {
+        "q": "Are sens o poliță cyber pentru o firmă mică?",
+        "a": "Gândește-te câte comenzi ai pierde dacă nu ai putea factura două zile. Compară pierderea estimată cu franșiza și verifică după câte ore de întrerupere începe acoperirea."
+    },
+    {
+        "q": "Care este diferența dintre asigurarea cyber și răspunderea profesională IT?",
+        "a": "Asigurarea cyber poate acoperi costurile unui incident care îți afectează sistemele sau datele. Răspunderea profesională IT vizează pretențiile unui client care a suferit o pierdere în urma unei erori în serviciul prestat. Pentru același incident pot fi relevante ambele polițe."
+    },
+    {
+        "q": "Când începe acoperirea?",
+        "a": "Cererea de ofertă nu activează asigurarea. Verifică data de început din poliță și condițiile care trebuie îndeplinite pentru ca protecția să intre în vigoare."
+    }
+],
   },
   ru: {
     bandText: 'Атака не предупреждает заранее. Она приходит в пятницу вечером, а в понедельник сервер счетов заблокирован и клиенты звонят.',
