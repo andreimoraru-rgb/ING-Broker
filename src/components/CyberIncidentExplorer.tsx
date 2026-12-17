@@ -14,10 +14,14 @@ type ExplorerCopy = {
   note: string; extra: string; scenarios: [ScenarioCopy, ScenarioCopy, ScenarioCopy];
 };
 
+// Unsplash License, https://unsplash.com/license
+// Kseniia Ilinykh: https://unsplash.com/photos/a-yellow-forklift-in-a-large-warehouse-82ZiY5pzl1c
+// Abu Saeid: https://unsplash.com/photos/a-man-sitting-in-front-of-three-computer-monitors-fdGTi4IcaJc
+// Bernd Dittrich: https://unsplash.com/photos/an-aerial-view-of-a-parking-lot-with-cars-parked-in-it-OOW6GDsS2_w
 const sceneAlt = {
-  ro: ['Stațiile de facturare din depozit sunt blocate de un atac ransomware', 'Un atacator încearcă să copieze datele clienților de pe un laptop', 'Camioane în așteptare după întreruperea serviciului de dispecerat'],
-  ru: ['Программа выставления счетов на складе заблокирована вирусом-вымогателем', 'Злоумышленник пытается скопировать данные клиентов с ноутбука', 'Грузовики ожидают восстановления диспетчерской системы'],
-  en: ['Ransomware locks the invoicing terminals in a warehouse', 'An intruder attempts to copy customer records from a laptop', 'Trucks waiting while the dispatch platform is offline'],
+  ro: ['Stivuitor între rafturile unui depozit de mărfuri', 'Specialist IT la o stație de lucru cu mai multe monitoare', 'Vedere aeriană a rampelor de încărcare ale unui centru logistic'],
+  ru: ['Погрузчик между складскими стеллажами', 'IT-специалист за рабочим столом с несколькими мониторами', 'Вид сверху на погрузочные площадки логистического центра'],
+  en: ['Forklift in a warehouse aisle', 'IT specialist at a workstation with multiple monitors', 'Aerial view of loading bays at a logistics centre'],
 };
 
 const copy: Record<Language, ExplorerCopy> = {
@@ -127,7 +131,7 @@ export function CyberIncidentExplorer({ lang, risks }: { lang: Language; risks: 
                 aria-labelledby={id + '-tab-' + key} hidden={selected !== i} tabIndex={0}>
                 <figure className="cy-field__frame">
                   {selected === i && <img src={'/images/cyber-premium/' + image + '.jpg'}
-                    alt={sceneAlt[lang][i]} width={1254} height={1254} loading="lazy" decoding="async" />}
+                    alt={sceneAlt[lang][i]} width={[740,1100,631][i]} height={[1110,825,1110][i]} loading="lazy" decoding="async" />}
                 </figure>
                 <div className="cy-field__story">
                   <h3>{story.title}</h3>
