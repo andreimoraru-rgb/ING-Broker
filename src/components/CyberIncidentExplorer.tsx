@@ -3,9 +3,9 @@ import type { Language } from '../translations';
 import type { CyberItem } from '../data/cyberCoverageContent';
 
 const scenarios = [
-  { key: 'ransomware', riskIndex: 0, image: 'caz-ransomware-depozit' },
-  { key: 'data', riskIndex: 2, image: 'caz-laptop-furat' },
-  { key: 'supplier', riskIndex: 5, image: 'caz-cloud-logistica' },
+  { key: 'ransomware', riskIndex: 0, image: 'ransomware-depozit' },
+  { key: 'data', riskIndex: 2, image: 'acces-date-clienti' },
+  { key: 'supplier', riskIndex: 5, image: 'platforma-logistica' },
 ] as const;
 
 type ScenarioCopy = { tab: string; title: string; situation: string; cost: string; question: string };
@@ -14,26 +14,32 @@ type ExplorerCopy = {
   note: string; extra: string; scenarios: [ScenarioCopy, ScenarioCopy, ScenarioCopy];
 };
 
+const sceneAlt = {
+  ro: ['Stațiile de facturare din depozit sunt blocate de un atac ransomware', 'Un atacator încearcă să copieze datele clienților de pe un laptop', 'Camioane în așteptare după întreruperea serviciului de dispecerat'],
+  ru: ['Программа выставления счетов на складе заблокирована вирусом-вымогателем', 'Злоумышленник пытается скопировать данные клиентов с ноутбука', 'Грузовики ожидают восстановления диспетчерской системы'],
+  en: ['Ransomware locks the invoicing terminals in a warehouse', 'An intruder attempts to copy customer records from a laptop', 'Trucks waiting while the dispatch platform is offline'],
+};
+
 const copy: Record<Language, ExplorerCopy> = {
   ro: {
-    title: 'Ce se întâmplă când activitatea se oprește?',
-    intro: 'Alege un scenariu. Vezi ce impact poate avea asupra companiei și ce merită verificat înainte să alegi o poliță.',
+    title: 'Cum afectează un atac sau o pană IT activitatea firmei?',
+    intro: 'Alege un exemplu ca să vezi ce cheltuieli pot apărea și ce întrebări să pui înainte de semnare.',
     labels: ['Ce se întâmplă', 'Ce costuri pot apărea', 'Ce verifici în ofertă'],
     note: 'Scenarii ilustrative, nu dosare de daună. Acoperirea depinde de condițiile poliței, excluderi, limite și franșiză.',
     extra: 'Alte riscuri cibernetice',
     scenarios: [
-      { tab: 'Ransomware', title: 'Depozitul nu mai poate factura',
-        situation: 'Sistemul de facturare al unui distribuitor devine indisponibil. Echipa nu poate emite documentele de livrare.',
+      { tab: 'Ransomware', title: 'Un atac ransomware blochează facturarea',
+        situation: 'Atacatorii criptează fișierele și cer bani pentru deblocare. Marfa e pregătită, dar angajații nu pot emite facturile.',
         cost: 'Investigația IT, restaurarea sistemului și pierderile din comenzile care nu pot fi onorate.',
-        question: 'Sunt incluse restaurarea datelor și întreruperea activității? De când se calculează întreruperea și în ce limită?' },
+        question: 'Polița acoperă recuperarea datelor? Câte ore trebuie să dureze întreruperea ca să poți cere despăgubiri?' },
       { tab: 'Scurgere de date', title: 'Un laptop cu date despre clienți este furat',
         situation: 'Compania trebuie să afle ce date erau pe dispozitiv și dacă au putut fi accesate.',
         cost: 'Investigația tehnică, consilierea juridică și notificările, dacă sunt necesare.',
         question: 'Cum tratează polița pierderea dispozitivelor, costurile de notificare și eventualele pretenții ale persoanelor afectate?' },
-      { tab: 'Furnizor IT indisponibil', title: 'Sistemul de expediere nu mai răspunde',
-        situation: 'Platforma găzduită de un furnizor extern nu funcționează. Echipa de logistică nu mai poate programa cursele.',
-        cost: 'Lucru manual suplimentar, întârzieri și venituri pierdute cât timp serviciul rămâne indisponibil.',
-        question: 'Sunt incluse întreruperile cauzate de furnizori externi? Care furnizori, ce incidente și ce limite sunt prevăzute?' },
+      { tab: 'Furnizor IT indisponibil', title: 'Dispecerii nu mai pot programa cursele',
+        situation: 'Platforma furnizorului IT nu mai răspunde. Șoferii așteaptă la depozit, iar livrările întârzie.',
+        cost: 'Plata orelor suplimentare pentru organizarea manuală a curselor și pierderile din livrările anulate.',
+        question: 'Este inclus furnizorul tău? Polița acoperă și o defecțiune tehnică sau numai un atac informatic?' },
     ],
   },
   ru: {
@@ -120,8 +126,8 @@ export function CyberIncidentExplorer({ lang, risks }: { lang: Language; risks: 
               <div key={key} role="tabpanel" className="cy-field__panel" id={id + '-panel-' + key}
                 aria-labelledby={id + '-tab-' + key} hidden={selected !== i} tabIndex={0}>
                 <figure className="cy-field__frame">
-                  {selected === i && <img src={'/images/cyber-20261208/' + image + '.webp'}
-                    alt="" width={1280} height={720} loading="lazy" decoding="async" />}
+                  {selected === i && <img src={'/images/cyber-premium/' + image + '.jpg'}
+                    alt={sceneAlt[lang][i]} width={1254} height={1254} loading="lazy" decoding="async" />}
                 </figure>
                 <div className="cy-field__story">
                   <h3>{story.title}</h3>

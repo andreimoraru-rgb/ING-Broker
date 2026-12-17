@@ -27,14 +27,21 @@ const coverVisuals = ['liability', 'loss', 'response'] as const;
 const sectorIcons = [ShoppingCart, Code2, Stethoscope, Files, Truck, Factory, Landmark, Building2];
 const serviceIcons = [GraduationCap, ScanLine, KeyRound, Network, Users, ClipboardList, MessagesSquare];
 const assessIcons = [Database, HardDrive, FileCheck2, History];
-const caseImages = ['caz-ransomware-depozit','caz-phishing-contabila','caz-ddos-magazin','caz-cloud-logistica','caz-laptop-furat','caz-actualizare-it'];
+const caseImages = [
+  '/images/cyber-premium/ransomware-depozit.jpg',
+  '/images/cyber-20261208/caz-phishing-contabila.webp',
+  '/images/cyber-20261208/caz-ddos-magazin.webp',
+  '/images/cyber-premium/platforma-logistica.jpg',
+  '/images/cyber-premium/acces-date-clienti.jpg',
+  '/images/cyber-20261208/caz-actualizare-it.webp',
+];
 const navCopy = {
   ro: ['Riscuri cyber','Acoperiri','Scenarii','Costul poliței','Întrebări frecvente'],
   ru: ['Киберриски','Покрытие','Примеры','Стоимость полиса','Частые вопросы'],
   en: ['Cyber risks','Coverage','Scenarios','Policy cost','Frequently asked questions'],
 };
 const industrialHero = {
-  ro: { title: 'Asigurare cyber pentru companii în Moldova', lead: 'Analizăm ce s-ar întâmpla cu afacerea ta dacă sistemele se opresc, datele sunt expuse sau un furnizor IT devine indisponibil.', action: 'Explorează scenariile' },
+  ro: { title: 'Asigurare cyber pentru companii în Moldova', lead: 'Dacă un atac îți blochează facturarea sau expune datele clienților, ce costuri îți rămân de plătit? ING Broker te ajută să compari acoperirile, limitele și excluderile din ofertele de asigurare.', action: 'Explorează scenariile' },
   ru: { title: 'Киберстрахование для компаний в Молдове', lead: 'Разберём, что произойдёт с вашим бизнесом, если системы остановятся, данные станут доступны посторонним или произойдёт сбой у IT-поставщика.', action: 'Посмотреть сценарии' },
   en: { title: 'Cyber insurance for businesses in Moldova', lead: 'We help you assess what happens to your business if systems go down, data is exposed or an IT supplier becomes unavailable.', action: 'Explore scenarios' },
 };
@@ -99,6 +106,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
     },
     "areaServed": { "@type": "Country", "name": "Moldova" },
     "serviceType": "Cyber Insurance",
+    "description": seo.description,
     "url": `https://www.ingbroker.md${localizedPath('/servicii/asigurare-cyber-moldova', lang)}`
   };
 
@@ -246,7 +254,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
           <div className="cy-cases">
             {x.cases.map((k, i) => (
               <motion.article key={k.title} {...reveal(i % 3)} className="cy-case cy-spot">
-                <div className="cy-case__media"><img src={`/images/cyber-20261208/${caseImages[i]}.webp`} alt="" width={1280} height={720} loading="lazy" decoding="async" /></div>
+                <div className="cy-case__media"><img src={caseImages[i]} alt="" width={1280} height={720} loading="lazy" decoding="async" /></div>
                 <div className="cy-case__body"><div className="cy-case__top"><span className="cy-chip">{k.sector}</span><span className="cy-case__tag">{ui.caseLabel}</span></div>
                 <h3>{k.title}</h3>
                 <dl>
