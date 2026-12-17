@@ -4,14 +4,16 @@ import { Server, ShoppingCart, Code2, Stethoscope, Files, Truck, Factory, Landma
 import { SEO } from '../components/SEO';
 import { Language } from '../translations';
 import { cyberContent, cyberSeo } from '../data/cyberPageContent';
-import { cyberCoverage, riskImages, cyberLandingUi, cyberExtra, roleImages, bandImage } from '../data/cyberCoverageContent';
-import { HeroConsole, RiskTabs, MiniVisual, Sentences, CyFaq, BreachBand } from '../components/CyberLandingParts';
+import { cyberCoverage, cyberLandingUi, cyberExtra, roleImages, bandImage } from '../data/cyberCoverageContent';
+import { MiniVisual, Sentences, CyFaq, BreachBand } from '../components/CyberLandingParts';
+import { CyberIncidentExplorer } from '../components/CyberIncidentExplorer';
 import { SchemaMarkup } from '../components/SchemaMarkup';
 import { faqSchema } from '../utils/schema';
 import { localizedPath } from '../utils/localizedRoutes';
 import { CyberContactSection } from '../components/CyberContactSection';
 import './cyber-offer.css';
 import './cyber-landing.css';
+import './cyber-industrial.css';
 
 const londonBand: Record<Language, { title: string; text: string; cta: string }> = {
   ro: { title: 'Limite mai mari decât oferă piața locală?', text: 'Pentru companiile cu clienți din UE sau cu cerințe de la finanțatori, cerem cotații și în piața de asigurări din Londra, prin partenerul Gallagher Specialty.', cta: 'Riscuri speciale și piața londoneză' },
@@ -31,10 +33,10 @@ const navCopy = {
   ru: ['Киберриски','Покрытие','Примеры','Стоимость полиса','Частые вопросы'],
   en: ['Cyber risks','Coverage','Scenarios','Policy cost','Frequently asked questions'],
 };
-const newHeroAlt = {
-  ro: 'Echipă de specialiști IT analizează un incident cibernetic într-un centru de operațiuni',
-  ru: 'Команда IT-специалистов анализирует киберинцидент в операционном центре',
-  en: 'IT specialists review a cyber incident in an operations centre',
+const industrialHero = {
+  ro: { title: 'Asigurare cyber pentru companii în Moldova', lead: 'Analizăm ce s-ar întâmpla cu afacerea ta dacă sistemele se opresc, datele sunt expuse sau un furnizor IT devine indisponibil.', action: 'Explorează scenariile' },
+  ru: { title: 'Киберстрахование для компаний в Молдове', lead: 'Разберём, что произойдёт с вашим бизнесом, если системы остановятся, данные станут доступны посторонним или произойдёт сбой у IT-поставщика.', action: 'Посмотреть сценарии' },
+  en: { title: 'Cyber insurance for businesses in Moldova', lead: 'We help you assess what happens to your business if systems go down, data is exposed or an IT supplier becomes unavailable.', action: 'Explore scenarios' },
 };
 const newResponseAlt = {
   ro: 'Specialiști discută răspunsul la o alertă cibernetică într-un birou',
@@ -52,7 +54,10 @@ interface CyberInsurancePageProps {
 
 export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) => {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const anchor = window.location.hash.slice(1);
+    const target = anchor ? document.getElementById(anchor) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, []);
 
   const content = cyberContent;
@@ -67,6 +72,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
   };
 
   const x = cyberCoverage[lang];
+  const hero = industrialHero[lang];
   const reduceMotion = useReducedMotion();
   // Apariție la derulare, o singură dată; fără deplasare când utilizatorul cere mișcare redusă.
   const reveal = (step: number) => reduceMotion ? {} : {
@@ -109,21 +115,18 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
       {/* Back button */}
 
 
-      {/* Hero: photographic editorial stage; text remains independent of imagery. */}
-      <section className="cy-hero">
-        <div className="cy-hero__grid">
-          <motion.div className="cy-hero__copy" initial={reduceMotion ? false : { y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.55, ease }}>
-            <h1>{c.heroTitle}</h1>
-            <p className="cy-hero__sub">{c.heroSubtitle}</p>
-            <p className="cy-hero__desc">{c.heroDesc}</p>
+      <section className="cy-hero cy-industrial" aria-labelledby="cy-industrial-title">
+        <picture className="cy-industrial__art" aria-hidden="true">
+          <img src="/images/cyber-premium/cyber-infrastructure-v2.jpg" alt="" width={1600} height={900} fetchPriority="high" />
+        </picture>
+        <div className="cy-industrial__inner">
+          <div className="cy-hero__copy cy-industrial__copy">
+            <h1 id="cy-industrial-title">{hero.title}</h1>
+            <p>{hero.lead}</p>
             <div className="cy-hero__actions">
               <button type="button" data-cyber-quote-trigger onClick={requestQuote} className="cy-btn cy-btn--red">{c.cta}</button>
-              <a href="tel:+37369526003" className="cy-btn cy-btn--line">+373 69 526 003</a>
+              <a href="#cyber-risks-title" className="cy-btn cy-btn--line">{hero.action}</a>
             </div>
-          </motion.div>
-          <div className="cy-hero__photo">
-            <img src="/images/cyber-20261208/cyber-hero-echipa-it.webp" alt={newHeroAlt[lang]} width={1536} height={864} fetchPriority="high" />
-            <HeroConsole ui={ui} />
           </div>
         </div>
       </section>
@@ -131,16 +134,7 @@ export const CyberInsurancePage: React.FC<CyberInsurancePageProps> = ({ lang }) 
         <div className="cy-wrap">{navCopy[lang].map((label, i) => <a key={label} href={'#' + sectionIds[i]}>{label}</a>)}</div>
       </nav>
 
-      {/* Tipuri de riscuri: tab-uri cu fotografie și alertă animată */}
-      <section className="cy-section cy-dark" aria-labelledby="cyber-risks-title">
-        <div className="cy-wrap">
-          <motion.div {...reveal(0)} className="cy-head">
-            <h2 id="cyber-risks-title">{x.risksTitle}</h2>
-            <p><Sentences text={x.risksLead} /></p>
-          </motion.div>
-          <RiskTabs risks={x.risks} ui={ui} images={riskImages} label={x.risksTitle} />
-        </div>
-      </section>
+      <CyberIncidentExplorer lang={lang} risks={x.risks} />
 
       {/* Ce poate acoperi: trei carduri egale, fiecare cu un mini-vizual animat */}
       <section className="cy-section cy-soft" aria-labelledby="cyber-cover-title">
