@@ -1,12 +1,12 @@
 // Reviewed 2026-11-16: guidance for reviewing proposals, not policy wording.
 export const cyberSeo = {
-  ro: { title: 'Asigurare cyber în Moldova: analiza riscului | ING Broker', description: 'Pregătește analiza cyber: sisteme critice, date, backup, MFA, limite și excluderi. Disponibilitatea și condițiile se confirmă individual.', keywords: 'asigurare cyber Moldova, risc cibernetic, ransomware, breșă de date, întrerupere activitate IT' },
+  ro: { title: 'Asigurare cyber pentru companii în Moldova | ING Broker', description: 'Ce poate acoperi asigurarea cyber în Republica Moldova? Vezi exemple de ransomware, scurgeri de date și întreruperi IT. Solicită o ofertă de la ING Broker.', keywords: 'asigurare cyber Moldova, risc cibernetic, ransomware, breșă de date, întrerupere activitate IT' },
   ru: { title: 'Киберстрахование в Молдове: анализ рисков | ING Broker', description: 'Подготовьте анализ киберрисков: системы, данные, резервные копии, MFA, лимиты и исключения. Доступность и условия проверяются отдельно.', keywords: 'киберстрахование Молдова, киберриски, ransomware, утечка данных, простой IT' },
   en: { title: 'Cyber insurance in Moldova: risk review | ING Broker', description: 'Prepare a cyber review: critical systems, data, backups, MFA, limits and exclusions. Availability and terms require individual confirmation.', keywords: 'cyber insurance Moldova, cyber risk, ransomware, data breach, IT interruption' },
 };
 const copy = {
   ro: {
-    badge: 'Riscuri cyber', heroTitle: 'Asigurare cyber în Moldova', heroSubtitle: 'Începe cu riscurile reale ale companiei', heroDesc: 'Analiza compară incidentele posibile, măsurile IT și condițiile propuse. Nu orice incident este asigurat. Disponibilitatea, limitele și excluderile se confirmă individual.', cta: 'Discută riscul cyber',
+    badge: 'Riscuri cyber', heroTitle: 'Asigurare cyber în Moldova', heroSubtitle: 'Începe cu riscurile reale ale companiei', heroDesc: 'Analiza compară incidentele posibile, măsurile IT și condițiile propuse. Nu orice incident este asigurat. Disponibilitatea, limitele și excluderile se confirmă individual.', cta: 'Solicită o ofertă cyber',
     stats: [['Date', 'Ce trebuie protejat'], ['Sisteme', 'Dependențe și continuitate'], ['Condiții', 'Ce verifici în poliță']],
     whyTitle: 'Ce impact poate avea un incident?', whyItems: [
       ['alert', 'Ransomware', 'Sisteme blocate', 'Descrie cum ar continua activitatea fără aplicații și ce copii pot fi restaurate. Nu presupune că răscumpărarea va fi plătită prin asigurare.'],
@@ -27,21 +27,21 @@ const copy = {
     ],
     assessTitle: 'Ce informații pregătești?', assessDesc: 'Descrie compania și dependențele IT. Nu trimite parole, chei de acces, date ale clienților sau copii ale bazelor de date.', assess: [
       ['Expunerea', 'Tipurile de date, serviciile critice, veniturile relevante și furnizorii de care depinzi.'],
-      ['Controalele IT', 'Autentificare cu mai mulți factori (MFA), backup testat, actualizări și protecția dispozitivelor. Nu sunt promise reduceri.'],
+      ['Controalele IT', 'Autentificare cu mai mulți factori (MFA), backup testat, actualizări și protecția dispozitivelor. Descrie cum verifici că datele pot fi recuperate.'],
       ['Limita și franșiza', 'Limita este plafonul contractual; franșiza este partea din daună suportată de asigurat. Compară ambele, nu doar prima.'],
       ['Incidente cunoscute', 'Descrie incidentele și măsurile luate. Nu presupune că o problemă cunoscută devine acoperită printr-o poliță nouă.'],
     ],
-    pricingTitle: 'De ce depinde prima cyber?', pricingDesc: 'Prima este suma plătită pentru poliță. Nu afișăm un tarif neverificat. Propunerea necesită analiza activității și acceptarea asigurătorului.', pricing: [
+    pricingTitle: 'Cum se stabilește prețul asigurării cyber?', pricingDesc: 'Un magazin online poate pierde comenzi când site-ul nu funcționează. Un furnizor IT poate primi cereri de despăgubire de la mai mulți clienți pentru aceeași întrerupere. Asigurătorul ține cont de aceste riscuri când stabilește prețul poliței.', pricing: [
       ['Servicii și comerț', 'Sisteme și operațiuni critice', 'Analiză individuală', 'Date și furnizori declarați'],
       ['IT și prelucrarea datelor', 'Contracte și acces la date', 'Condiții de verificat', 'Limite, franșiză și excluderi'],
-      ['Organizații complexe', 'Dependențe și continuitate', 'Evaluarea asigurătorului', 'Fără termen garantat de emitere'],
-    ], discountTitle: 'Controale de documentat, nu reduceri promise', discounts: ['MFA și administrarea accesului', 'Backup separat și restaurare testată', 'Actualizări și protecția dispozitivelor', 'Plan de răspuns și responsabilități clare'], pricingNote: 'Cererea nu confirmă acceptarea sau acoperirea. Brokerul sprijină analiza; asigurătorul stabilește propunerea și examinează dauna potrivit contractului.',
+      ['Organizații complexe', 'Dependențe și continuitate', 'Evaluarea asigurătorului', 'Plan de reluare a activității'],
+    ], discountTitle: 'Ce măsuri de securitate ai deja?', discounts: ['MFA și administrarea accesului', 'Backup separat și restaurare testată', 'Actualizări și protecția dispozitivelor', 'Plan de răspuns și responsabilități clare'], pricingNote: 'ING Broker te ajută să compari ofertele. Asigurătorul decide dacă preia riscul și stabilește despăgubirea potrivit contractului. Solicitarea unei oferte nu activează acoperirea.',
     faqTitle: 'Întrebări despre cyber', faq: [
       ['Este relevantă analiza pentru o firmă mică?', 'Pornește de la dependența de IT și date, nu doar de la mărime. Compară prevenirea, recuperarea și condițiile eventualei propuneri.'],
       ['Lucrul de acasă este inclus?', 'Nu automat. Verifică dispozitivele, accesul la distanță, rețelele și obligațiile de securitate din propunere.'],
       ['Ce nu este acoperit?', 'Lista exactă rezultă din excluderile contractului. Citește circumstanțele cunoscute, cerințele de securitate, frauda și restricțiile pentru anumite evenimente.'],
       ['Cât durează emiterea?', 'Nu promitem un termen înaintea analizei. Durata depinde de documentație, complexitate și decizia asigurătorului. Verifică separat data efectivă de început.'],
-    ], ctaTitle: 'Pregătește analiza cyber a companiei', ctaDesc: 'Descrie activitatea, sistemele critice și măsurile existente, fără informații confidențiale inutile. Clarificăm datele necesare pentru următorul pas.', ctaBtn: 'Discută riscul cyber', ctaPhone: 'Sună-ne',
+    ], ctaTitle: 'Pregătește analiza cyber a companiei', ctaDesc: 'Spune-ne cu ce se ocupă firma și ce activități s-ar opri dacă nu ai avea acces la sistemele IT. Nu include parole sau date personale ale clienților.', ctaBtn: 'Discută riscul cyber', ctaPhone: 'Sună-ne',
   },
   ru: {
     badge: 'Киберриски', heroTitle: 'Киберстрахование в Молдове', heroSubtitle: 'Начните с реальных рисков компании', heroDesc: 'Анализ сопоставляет возможные инциденты, меры IT и предложенные условия. Не каждый инцидент застрахован. Доступность, лимиты и исключения проверяют отдельно.', cta: 'Обсудить киберриски',

@@ -1,0 +1,107 @@
+/* Cyber landing v2: scoped to the service page, shared navigation remains unchanged. */
+.cyber-page .cy-hero.cy-industrial {
+  --cy-graphite:#0a1017;
+  padding:clamp(130px,14vw,185px) 36px 78px;
+  min-height: min(680px, 92svh);
+  display:grid;
+  align-items:center;
+  background:var(--cy-graphite);
+}
+.cyber-page .cy-industrial__art {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  display:block;
+  overflow:hidden;
+}
+.cyber-page .cy-industrial__art img {
+  width:100%;height:100%;object-fit:cover;object-position:68% 54%;
+  animation:cy-industrial-enter .7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes cy-industrial-enter {from {opacity:.25;transform:scale(1.018)} to {opacity:1;transform:none}}
+.cyber-page .cy-industrial.cy-hero::after {
+  background:linear-gradient(90deg,#0a1017 2%,#0a1017f7 24%,#0a1017ba 40%,#0a101729 64%,#0a101705 100%),
+             linear-gradient(0deg,#0a1017a3,transparent 26%);
+}
+.cyber-page .cy-industrial__inner {width:100%;max-width:1220px;margin:0 auto;}
+.cyber-page .cy-industrial__copy {max-width:min(54%,614px)}
+.cyber-page .cy-industrial__copy h1,
+.cyber-page .cy-industrial__copy h1:lang(ru) {
+  max-width:100%;font-size:clamp(39px,4.65vw,71px);font-weight:660;
+  letter-spacing:-.05em;line-height:1.04;text-wrap:pretty;margin:0 0 22px;
+}
+.cyber-page .cy-industrial__copy p {
+  color:#d3dce4;max-width:51ch;font-size:clamp(16px,1.45vw,19px);line-height:1.65;margin:0;
+}
+.cyber-page .cy-industrial__copy .cy-btn {min-height:50px;border-radius:2px}
+.cyber-page .cy-industrial__copy .cy-btn--line {background:#111922c4;border-color:#a5b1bf}
+.cyber-page .cy-industrial__copy .cy-btn--line:hover {background:#eef2f5;color:#111922}
+.cyber-page .cy-field {background:#f4f6f8}
+.cyber-page .cy-field__surface {background:#fff;border:1px solid #d6dee6;border-radius:5px;overflow:hidden}
+.cyber-page .cy-field__switch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #d6dee6}
+.cyber-page .cy-field__switch button {
+  border:0;border-radius:0;background:#fff;color:#192b3c;min-height:52px;min-width:0;font:inherit;
+  font-weight:650;font-size:15px;padding:13px 12px;cursor:pointer;overflow-wrap:anywhere;
+  transition:background .15s ease,color .15s ease;
+}
+.cyber-page .cy-field__switch button+button {border-inline-start:1px solid #d6dee6}
+.cyber-page .cy-field__switch button:hover {background:#e9edf2}
+.cyber-page .cy-field__switch button[aria-selected="true"] {background:#152538;color:#fff}
+.cyber-page .cy-field__switch button:focus-visible,.cyber-page .cy-field__panel:focus-visible,.cyber-page .cy-field__extra summary:focus-visible {
+  outline:3px solid #bc262e;outline-offset:-4px;
+}
+.cyber-page .cy-field__panel:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.cyber-page .cy-field__frame {position:relative;min-width:0;min-height:360px;overflow:hidden;margin:0;background:#131d27}
+.cyber-page .cy-field__frame img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  animation:cy-field-enter .2s ease-out both;
+}
+@keyframes cy-field-enter {from {opacity:.45} to {opacity:1}}
+.cyber-page .cy-field__story {min-width:0;padding:clamp(21px,3vw,40px)}
+.cyber-page .cy-field__story h3 {font-size:clamp(23px,2.5vw,35px);line-height:1.1;color:#152538;letter-spacing:-.03em;margin:0 0 21px}
+.cyber-page .cy-field__story dl {margin:0}
+.cyber-page .cy-field__story dl>div {border-top:1px solid #dde4eb;padding:12px 0;}
+.cyber-page .cy-field__story dl>div:last-child {padding-bottom:0}
+.cyber-page .cy-field__story dt {font-weight:700;font-size:14px;line-height:1.4;color:#152538}
+.cyber-page .cy-field__story dd {color:#435469;font-size:15px;line-height:1.55;margin:4px 0 0;}
+.cyber-page .cy-field__note {color:#435469;font-size:14px;line-height:1.5;margin:16px 0 20px}
+.cyber-page .cy-field__extra {border:1px solid #d6dee6;border-radius:4px;background:#fff}
+.cyber-page .cy-field__extra summary {cursor:pointer;color:#152538;padding:15px 18px;font-weight:650;}
+.cyber-page .cy-field__extra>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 21px;padding:0 18px 12px}
+.cyber-page .cy-field__extra article {border-top:1px solid #e3e8ee;padding:12px 0}
+.cyber-page .cy-field__extra h3 {font-size:16px;line-height:1.35;color:#152538;margin:0 0 7px}
+.cyber-page .cy-field__extra p {font-size:14px;line-height:1.5;color:#435469;margin:0}
+@media(max-width:1000px){
+ .cyber-page .cy-industrial__copy{max-width:61%}
+ .cyber-page .cy-industrial__copy h1,.cyber-page .cy-industrial__copy h1:lang(ru){font-size:clamp(37px,5.1vw,52px)}
+ .cyber-page .cy-hero.cy-industrial{min-height:590px;padding-inline:28px;padding-bottom:48px}
+ .cyber-page .cy-field__extra>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .cyber-page .cy-hero.cy-industrial{min-height:0;display:flex;flex-direction:column-reverse;align-items:stretch;padding:134px 18px 0;row-gap:11px}
+ .cyber-page .cy-industrial.cy-hero::after{display:none}
+ .cyber-page .cy-industrial__copy{max-width:100%}
+ .cyber-page .cy-industrial__copy h1,.cyber-page .cy-industrial__copy h1:lang(ru){font-size:clamp(32px,7.6vw,49px);margin:0 0 14px}
+ .cyber-page .cy-industrial__copy p{font-size:16px}
+ .cyber-page .cy-industrial__copy .cy-hero__actions{margin-top:22px;}
+ .cyber-page .cy-industrial__art {position:relative;inset:auto;z-index:auto;aspect-ratio:2.15/1;margin:0 -18px;}
+ .cyber-page .cy-industrial__art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a1017,transparent 30%);}
+ .cyber-page .cy-industrial__art img{object-position:right 56%;transform:scale(1.13);transform-origin:right center;animation:none;}
+ .cyber-page .cy-field__panel:not([hidden]){grid-template-columns:1fr}
+ .cyber-page .cy-field__frame{min-height:0;aspect-ratio:4/3}
+ .cyber-page .cy-field__switch button{min-height:65px;font-size:13px;padding:8px 5px}
+ .cyber-page .cy-field__extra>div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .cyber-page .cy-industrial__art img,.cyber-page .cy-field__frame img{animation:none}
+ .cyber-page .cy-field__switch button{transition:none}
+}
+
+.cyber-page .cy-ins__col li,.cyber-page .cy-role__body li,.cyber-page .cy-discounts li{padding-left:.9em}
+.cyber-page .cy-ins__col li::before,.cyber-page .cy-role__body li::before,.cyber-page .cy-discounts li::before{
+ content:"-";top:0;left:0;width:auto;height:auto;background:none;color:#637589;font:inherit;line-height:inherit;
+}
+@media(min-width:761px) and (max-width:980px){
+ .cyber-page .cy-field__panel:not([hidden]){grid-template-columns:1fr}
+ .cyber-page .cy-field__frame{min-height:0;aspect-ratio: 3/2}
+}
