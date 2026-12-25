@@ -385,7 +385,7 @@ export const translations = {
           { title: "Sprijin pentru decizie", desc: "Discutăm riscurile, costurile și limitările relevante înainte să alegi o variantă." }
         ]
       },
-      corporate: { title: 'Datele companiei', content: "Denumire: Insurance ING Broker SRL,\\nIDNO: 1017600019386,\\nAdresă: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova,\\nCEO: Dascalu Ion" },
+      corporate: { title: 'Datele companiei', content: "Denumire: Insurance ING Broker SRL\nIDNO: 1017600019386\nAdresă: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova\nCEO: Dascalu Ion" },
       cta: { title: 'Discută cu noi', subtitle: 'Spune-ne ce vrei să asiguri. Te ajutăm să înțelegi opțiunile și informațiile necesare pentru o ofertă.', btn: 'Cere o consultație' }
     },
     propertyAssets: {
@@ -729,7 +729,7 @@ export const translations = {
           { title: "Помощь в принятии решения", desc: "До выбора обсуждаем соответствующие риски, расходы и ограничения." }
         ]
       },
-      corporate: { title: 'Реквизиты и Корпоративные Данные', content: "Наименование: Insurance ING Broker SRL,\\nIDNO: 1017600019386,\\nАдрес: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova,\\nCEO: Dascalu Ion" },
+      corporate: { title: 'Реквизиты и Корпоративные Данные', content: "Наименование: Insurance ING Broker SRL\nIDNO: 1017600019386\nАдрес: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova\nCEO: Dascalu Ion" },
       cta: { title: 'Стратегическое Партнерство', subtitle: "Расскажите, что вы хотите застраховать. Обсудим варианты и сведения, необходимые для оценки.", btn: 'Запросить Стратегический Консалтинг' }
     },
     propertyAssets: {
@@ -1259,7 +1259,7 @@ export const translations = {
           { title: "Support for your decision", desc: "We discuss relevant risks, costs and limitations before you choose an option." }
         ]
       },
-      corporate: { title: 'Corporate Data & Governance', content: "Company: Insurance ING Broker SRL,\\nIDNO: 1017600019386,\\nAddress: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova,\\nCEO: Dascalu Ion" },
+      corporate: { title: 'Corporate Data & Governance', content: "Company: Insurance ING Broker SRL\nIDNO: 1017600019386\nAddress: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova\nCEO: Dascalu Ion" },
       cta: { title: 'Strategic Partnership', subtitle: "Tell us what you want to insure. We can discuss options and the information needed for an assessment.", btn: 'Request Strategic Consulting' }
     },
     propertyAssets: {
