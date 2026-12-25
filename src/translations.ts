@@ -95,6 +95,7 @@ export const translations = {
     },
     footer: {
       desc: 'ING Broker te ajută să alegi asigurări pentru tine și afacerea ta. Îți explicăm ofertele, condițiile poliței și pașii în caz de daună.',
+      status: 'Insurance ING Broker SRL (IDNO 1017600019386) este broker de asigurare și/sau reasigurare licențiat, supravegheat de Banca Națională a Moldovei.',
       sections: {
         products: 'Produse',
         company: 'Companie',
@@ -390,7 +391,7 @@ export const translations = {
           { title: "Sprijin pentru decizie", desc: "Discutăm riscurile, costurile și limitările relevante înainte să alegi o variantă." }
         ]
       },
-      corporate: { title: 'Datele companiei', content: "Denumire: Insurance ING Broker SRL,\\nIDNO: 1017600019386,\\nAdresă: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova,\\nCEO: Dascalu Ion" },
+      corporate: { title: 'Datele companiei', content: "Denumire: Insurance ING Broker SRL\nIDNO: 1017600019386\nAdresă: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova\nCEO: Dascalu Ion" },
       cta: { title: 'Discută cu noi', subtitle: 'Spune-ne ce vrei să asiguri. Te ajutăm să înțelegi opțiunile și informațiile necesare pentru o ofertă.', btn: 'Cere o consultație' }
     },
     propertyAssets: {
@@ -597,6 +598,7 @@ export const translations = {
     },
     footer: {
       desc: "ING Broker помогает выбрать страхование для вас и бизнеса. Объясняем доступные предложения, условия полиса и действия при убытке.",
+      status: 'Insurance ING Broker SRL (IDNO 1017600019386) является лицензированным брокером по страхованию и/или перестрахованию под надзором Национального банка Молдовы.',
       sections: {
         products: 'Продукты',
         company: 'Компания',
@@ -739,7 +741,7 @@ export const translations = {
           { title: "Помощь в принятии решения", desc: "До выбора обсуждаем соответствующие риски, расходы и ограничения." }
         ]
       },
-      corporate: { title: 'Реквизиты и Корпоративные Данные', content: "Наименование: Insurance ING Broker SRL,\\nIDNO: 1017600019386,\\nАдрес: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova,\\nCEO: Dascalu Ion" },
+      corporate: { title: 'Реквизиты и Корпоративные Данные', content: "Наименование: Insurance ING Broker SRL\nIDNO: 1017600019386\nАдрес: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova\nCEO: Dascalu Ion" },
       cta: { title: 'Стратегическое Партнерство', subtitle: "Расскажите, что вы хотите застраховать. Обсудим варианты и сведения, необходимые для оценки.", btn: 'Запросить Стратегический Консалтинг' }
     },
     propertyAssets: {
@@ -997,6 +999,7 @@ export const translations = {
     },
     footer: {
       desc: "ING Broker helps you consider insurance for yourself and your business. We explain available proposals, policy conditions and the steps after a loss.",
+      status: 'Insurance ING Broker SRL (IDNO 1017600019386) is a licensed insurance and/or reinsurance broker supervised by the National Bank of Moldova.',
       sections: {
         products: 'Products',
         company: 'Company',
@@ -1274,7 +1277,7 @@ export const translations = {
           { title: "Support for your decision", desc: "We discuss relevant risks, costs and limitations before you choose an option." }
         ]
       },
-      corporate: { title: 'Corporate Data & Governance', content: "Company: Insurance ING Broker SRL,\\nIDNO: 1017600019386,\\nAddress: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova,\\nCEO: Dascalu Ion" },
+      corporate: { title: 'Corporate Data & Governance', content: "Company: Insurance ING Broker SRL\nIDNO: 1017600019386\nAddress: municipiul Chișinău, strada Pan Halippa 9, Republica Moldova\nCEO: Dascalu Ion" },
       cta: { title: 'Strategic Partnership', subtitle: "Tell us what you want to insure. We can discuss options and the information needed for an assessment.", btn: 'Request Strategic Consulting' }
     },
     propertyAssets: {
