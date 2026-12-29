@@ -70,7 +70,7 @@ export const editorialSectors20261107: Record<string, ArticleRevision> = {
       bnm,
       ['MOLDASIG: răspunderea transportatorilor și expeditorilor CMR', 'https://moldasig.md/liability-insurance-for-auto-carriers-and-forwarders-%28CMR%29'],
     ],
-    body: `<p>Asigurarea CMR poate acoperi sumele pe care transportatorul le datorează pentru pierderea sau avarierea mărfii, în limitele răspunderii sale și ale poliței. Se analizează pentru transportatorii care preiau marfa altor firme în transport rutier internațional. Dacă vrei să asiguri marfa propriei companii, verifică separat asigurarea CARGO.</p>
+    body: `<p>Asigurarea CMR poate acoperi sumele pe care transportatorul le datorează pentru pierderea sau avarierea mărfii, în limitele răspunderii sale și ale poliței. Se analizează pentru transportatorii care preiau marfa altor firme în transport rutier internațional. Dacă vrei să asiguri marfa propriei companii, verifică separat asigurarea CARGO.</p><p>Pentru o ofertă adaptată activității companiei, rutelor și tipului de marfă transportată, <a href="/contact">solicită o discuție despre asigurarea CMR cu ING Broker</a>.</p>
 
 <h2>Convenția CMR și aplicarea ei în Republica Moldova</h2>
 <p>Convenția referitoare la contractul de transport internațional de mărfuri pe șosele (Convenția CMR) a fost semnată la Geneva la 19 mai 1956. Republica Moldova a aderat prin Hotărârea Parlamentului nr. 1318-XII din 2 martie 1993. Convenția se aplică oricărui contract de transport rutier de mărfuri cu plată, atunci când locul preluării și locul prevăzut pentru livrare se află în state diferite, dintre care cel puțin unul este parte la Convenție (art. 1 alin. (1)).</p>
