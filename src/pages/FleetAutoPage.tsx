@@ -91,7 +91,7 @@ const faqs = [
     a: 'Programul de flotă discutat aici pornește de la minimum 5 vehicule. Centralizarea prin broker nu înseamnă că RCA, Carte Verde, CASCO, CMR și Cargo sunt incluse automat într-o singură poliță. Selectăm produsele necesare după vehicule, activitate și rute, iar asigurătorul confirmă fiecare risc și condițiile sale.',
   },
   {
-    q: 'Cât costă asigurarea de flotă auto în Moldova în 2026?',
+    q: 'Cât costă asigurarea de flotă auto în Moldova?',
     a: 'Prima de asigurare, adică suma plătită pentru poliță, depinde de produs, vehicule, utilizare, rute, istoricul daunelor și condițiile acceptate. Programul de flotă pornește de la minimum 5 vehicule. Eventualele economii se evaluează prin compararea ofertelor pe aceleași limite, franșize și perioade; nu folosi un tarif istoric drept ofertă actuală.',
   },
   {
@@ -169,7 +169,7 @@ export const FleetAutoPage: React.FC<FleetAutoPageProps> = ({ lang }) => {
       },
       {
         "@type": "Service",
-        "name": "Asigurare Flotă Auto Companii Moldova 2026",
+        "name": "Asigurare Flotă Auto Companii Moldova",
         "description": "Program de analiză a asigurărilor de flotă pentru companii din Moldova. Produsele, acceptarea riscului, primele și limitele se confirmă separat cu asigurătorul.",
         "areaServed": [
           { "@type": "Country", "name": "Moldova" },
@@ -214,9 +214,9 @@ export const FleetAutoPage: React.FC<FleetAutoPageProps> = ({ lang }) => {
   return (
     <main className="bg-white min-h-screen">
       <SEO
-        title="Asigurare Flotă Auto Companii Moldova 2026 - RCA, CASCO, CMR, Carte Verde | ING Broker"
+        title="Asigurare flotă auto pentru companii în Moldova: RCA, CASCO, CMR, Carte Verde | ING Broker"
         description="Asigurare flotă auto pentru companii din Moldova: RCA, Carte Verde, CASCO, CMR și Cargo. Vezi informațiile, limitele și condițiile de verificat înainte de ofertare."
-        keywords="asigurare flota auto moldova, asigurare flota companii moldova, rca flota moldova, carte verde flota moldova, casco flota moldova, cmr moldova, asigurare transport moldova, broker asigurari flota chisinau, asigurare auto corporativa moldova, program asigurare flota 2026, asigurare camioane moldova, analiza riscuri transport, asigurare vehicule companie"
+        keywords="asigurare flota auto moldova, asigurare flota companii moldova, rca flota moldova, carte verde flota moldova, casco flota moldova, cmr moldova, asigurare transport moldova, broker asigurari flota chisinau, asigurare auto corporativa moldova, program asigurare flota, asigurare camioane moldova, analiza riscuri transport, asigurare vehicule companie"
         lang={lang}
         includeLanguageAlternates={false}
         schema={schema}
@@ -252,7 +252,7 @@ export const FleetAutoPage: React.FC<FleetAutoPageProps> = ({ lang }) => {
             </div>
             <h1 className="text-6xl md:text-8xl font-black uppercase text-white tracking-tighter mb-8 leading-[0.9]">
               Asigurare Flotă <br />
-              <span className="text-primary italic font-serif normal-case">Auto Moldova 2026</span>
+              <span className="text-primary italic font-serif normal-case">Auto Moldova</span>
             </h1>
             <p className="text-2xl text-white/80 font-light leading-relaxed mb-4 max-w-2xl">
               Trimiteți lista flotei și rutele. Verificăm documentele și ofertele disponibile; termenul și condițiile se confirmă după analiza informațiilor.
