@@ -102,7 +102,7 @@ export const translations = {
       },
       legal: ['Oferte', 'Termeni și Condiții', 'Politica de Confidențialitate'],
       designBy: 'Design de',
-      rights: '© 2026 Insurance ING Broker SRL. Toate drepturile rezervate.'
+      rights: `© ${new Date().getFullYear()} Insurance ING Broker SRL. Toate drepturile rezervate.`
     },
     insights: {
       label: 'Articole și sfaturi',
@@ -604,7 +604,7 @@ export const translations = {
       },
       legal: ['Предложения', 'Условия использования', 'Политика конфиденциальности'],
       designBy: 'Дизайн от',
-      rights: '© 2026 Insurance ING Broker SRL. Все права защищены.'
+      rights: `© ${new Date().getFullYear()} Insurance ING Broker SRL. Все права защищены.`
     },
     insights: {
       label: 'Ресурсы и инсайты',
@@ -1004,7 +1004,7 @@ export const translations = {
       },
       legal: ['Offers', 'Terms and Conditions', 'Privacy Policy'],
       designBy: 'Design by',
-      rights: '© 2026 Insurance ING Broker SRL. All rights reserved.'
+      rights: `© ${new Date().getFullYear()} Insurance ING Broker SRL. All rights reserved.`
     },
     insights: {
       label: 'Resources & Insights',
